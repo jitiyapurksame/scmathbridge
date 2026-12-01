@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Math Mission Bridge — Mission Control</title>
+<title>Math Mission Bridge — Bus Garage</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
 
 :root {
-  --map-bg: #131C35;
-  --map-bg2: #060A18;
+  --map-bg: #F6F0DC;
+  --map-bg2: #F6F0DC;
   --ink: #161B2E;
   --ink-soft: #4A5578;
   --paper: #FBF7EA;
@@ -19,8 +19,11 @@
   --sg-tint: #F6DCE0;
   --cam: #123C6B;
   --cam-tint: #D9E4EC;
-  --gold: #D9A32B;
-  --gold-tint: #F6E7BE;
+  --gold: #F5B700;
+  --gold-tint: #FFF0B8;
+  --orange: #E8702A;
+  --garage: #E3DCC3;
+  --floor: #C9C0A2;
   --green: #3E8E4F;
   --green-tint: #DCEBE1;
   --red-hp: #D3402A;
@@ -32,7 +35,7 @@
 html, body {
   margin: 0; padding: 0;
   color: var(--ink);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
   line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
 }
@@ -40,19 +43,12 @@ html, body {
 body {
   padding-bottom: 84px;
   min-height: 100vh;
-  background-color: var(--map-bg2);
-  background-image:
-    radial-gradient(1.6px 1.6px at 22px 34px, rgba(255,255,255,0.55), transparent 100%),
-    radial-gradient(1.2px 1.2px at 96px 82px, rgba(255,255,255,0.4), transparent 100%),
-    radial-gradient(1.6px 1.6px at 152px 46px, rgba(255,255,255,0.35), transparent 100%),
-    radial-gradient(1.2px 1.2px at 64px 128px, rgba(255,255,255,0.5), transparent 100%),
-    radial-gradient(1.4px 1.4px at 178px 138px, rgba(255,255,255,0.3), transparent 100%),
-    linear-gradient(180deg, var(--map-bg), var(--map-bg2));
-  background-repeat: repeat, repeat, repeat, repeat, repeat, no-repeat;
-  background-size: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 100% 100%;
+  background-color: var(--map-bg);
+  background-image: repeating-linear-gradient(0deg, rgba(28,34,54,0.045) 0 2px, transparent 2px 30px);
+  font-size: 17px;
 }
 
-.pixel-font { font-family: 'Space Grotesk', sans-serif; }
+.pixel-font { font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif; }
 
 /* ---------- Header ---------- */
 
@@ -63,7 +59,7 @@ header.app-header {
   position: sticky; top: 0; z-index: 20;
 }
 .app-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -95,7 +91,7 @@ nav.bottom-nav {
   padding: 10px 4px 12px;
   display: flex; flex-direction: column; align-items: center; gap: 3px;
   cursor: pointer;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
 }
 .navbtn .navicon { font-size: 19px; }
 .navbtn.active { color: #FBF7EA; }
@@ -164,12 +160,66 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
   border-radius: 8px 8px 0 0;
 }
 .world-node-icon { font-size: 30px; margin-top: 4px; }
-.world-node-code { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.04em; font-size: 10px; color: var(--wcolor); margin-top: 6px; }
+.world-node-code { font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif; font-weight: 700; letter-spacing: 0.04em; font-size: 10px; color: var(--wcolor); margin-top: 6px; }
 .world-node-name { font-size: 12.5px; font-weight: 700; margin-top: 4px; line-height: 1.3; }
 .world-node-stars { margin-top: 6px; font-size: 13px; color: var(--gold); }
 .world-node-soon { margin-top: 6px; font-size: 10.5px; color: var(--ink-soft); font-weight: 600; }
 .world-node.world-locked { opacity: 0.55; cursor: not-allowed; }
 .world-node.world-soon { opacity: 0.7; }
+
+
+/* ================= BUS GARAGE HOME ================= */
+.garage-hero { background: var(--garage); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; cursor: pointer; }
+.garage-hero svg { display: block; width: 100%; height: auto; }
+.garage-hero-foot { padding: 10px 14px 14px; background: var(--paper-raised); }
+.gh-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 21px; }
+.gh-wr { background: var(--gold); color: #1c2236; font-weight: 700; border-radius: 20px; padding: 2px 12px; font-size: 15px; }
+.gh-sub { font-size: 15px; color: var(--ink-soft); }
+.gh-bar { height: 12px; border-radius: 7px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.gh-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); border-radius: 7px; transition: width 0.5s; }
+.bus { transition: transform 1.6s ease-in; }
+.bus.go { transform: translateX(380px); }
+.big-btn { display: block; width: 100%; margin-top: 12px; border: 0; border-radius: 14px; background: var(--ink); color: #FFF6D6; font: 700 21px 'Barlow Semi Condensed', system-ui, sans-serif; padding: 15px; box-shadow: 0 4px 0 rgba(0,0,0,0.25); cursor: pointer; min-height: 56px; }
+.big-btn small { display: block; font-size: 14px; font-weight: 600; opacity: 0.8; margin-top: 2px; }
+.big-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+.big-btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); box-shadow: none; }
+.home-h2 { font-size: 21px; font-weight: 700; margin: 20px 0 8px; }
+.home-h1 { font-size: 25px; font-weight: 700; margin: 4px 0 2px; }
+.floor-title { border-left: 6px solid var(--gold); padding-left: 10px; margin: 18px 0 8px; font-size: 19px; font-weight: 700; }
+.bay-list { display: grid; gap: 8px; }
+.bay-card { display: flex; flex-direction: column; gap: 6px; text-align: left; width: 100%; font: inherit; color: var(--ink); background: var(--paper-raised); border: 2px solid var(--line); border-left: 8px solid var(--wcolor, var(--gold)); border-radius: 14px; padding: 12px 14px; cursor: pointer; min-height: 64px; }
+.bay-top { display: flex; align-items: center; gap: 12px; }
+.bay-ic { font-size: 32px; width: 44px; text-align: center; flex: none; }
+.bay-ic.grey { filter: grayscale(1) opacity(0.55); }
+.bay-ic.half { filter: grayscale(0.5); }
+.bay-mid { flex: 1; }
+.bay-mid b { display: block; font-size: 18px; }
+.bay-mid span { font-size: 14.5px; color: var(--ink-soft); }
+.bay-wr { font-size: 22px; }
+
+
+.specials { margin-top: 12px; background: var(--paper-raised); border: 2px solid var(--line); border-left: 8px solid var(--gold); border-radius: 14px; padding: 10px 12px 8px; }
+.specials-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 19px; }
+.specials-head span { font-size: 14px; color: var(--ink-soft); text-align: right; }
+.special-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: transparent; border: 0; border-top: 1px solid var(--line); padding: 9px 2px; cursor: pointer; min-height: 52px; }
+.special-check { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.special-row.done .special-check { background: var(--green, #2F9E6B); border-color: var(--green, #2F9E6B); color: #fff; }
+.special-text b { display: block; font-size: 17px; }
+.special-text small { font-size: 14px; color: var(--ink-soft); }
+.special-note { font-weight: 700; }
+
+
+.gh-chips { display: flex; gap: 6px; }
+.gh-co { background: #FFE38A; }
+.shop-hero { cursor: default; margin-bottom: 4px; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.shop-item { display: flex; flex-direction: column; align-items: center; gap: 3px; font: inherit; color: var(--ink); background: var(--paper-raised); border: 2px solid var(--line); border-radius: 14px; padding: 10px 6px; cursor: pointer; min-height: 96px; text-align: center; }
+.shop-item b { font-size: 15.5px; line-height: 1.15; }
+.shop-item small { font-size: 13.5px; color: var(--ink-soft); font-weight: 600; }
+.shop-item.on { border-color: var(--gold); background: var(--gold-tint); }
+.shop-item.locked { opacity: 0.6; }
+.shop-ic { font-size: 30px; line-height: 1.2; }
+.shop-swatch { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--ink); margin: 3px 0; }
 
 /* ================= WORLD DETAIL ================= */
 
@@ -285,7 +335,18 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
 
 .mission-player { --wcolor: #999; }
 .mission-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
-.mission-progress { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.mission-progress { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.job-step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.job-step .stage-dot { width: 40px; height: 40px; font-size: 19px; }
+.job-step.now .stage-dot { transform: scale(1.12); box-shadow: 0 0 0 3px var(--gold-tint); }
+.job-step-label { font-size: 11.5px; font-weight: 700; text-align: center; opacity: 0.5; }
+.job-step.now .job-step-label, .job-step.past .job-step-label { opacity: 1; }
+.job-recap { margin: 10px 0 12px; padding: 12px; border: 2px dashed var(--line); border-radius: 10px; }
+.job-recap-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; color: var(--wcolor, var(--gold)); }
+.job-extras { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 14px; }
+.job-extra-btn { text-align: left; padding: 12px 14px; font-size: 14.5px; font-weight: 600; font-family: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 10px; cursor: pointer; min-height: 48px; }
+.job-extra-btn:active { transform: translateY(1px); }
+.job-extra-icon { display: inline-block; width: 26px; }
 .stage-dot {
   width: 30px; height: 30px;
   border-radius: 50%;
@@ -306,7 +367,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
   animation: popin 0.2s ease;
 }
 .stage-heading-big { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--wcolor, var(--gold)); margin-bottom: 10px; }
-.stage-text { font-size: 14.5px; line-height: 1.6; margin-bottom: 14px; }
+.stage-text { font-size: 16.5px; line-height: 1.6; margin-bottom: 14px; }
 .warmup-visual {
   font-size: 54px; text-align: center; margin: 4px 0 14px;
   filter: drop-shadow(0 3px 3px rgba(0,0,0,0.3));
@@ -316,7 +377,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
 .choice-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
 .choice-btn {
   text-align: left;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 600;
   padding: 12px 14px;
@@ -335,7 +396,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
 
 #singapore-choices.choice-list { flex-direction: row; flex-wrap: wrap; gap: 8px; }
 .choice-chip {
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   padding: 8px 12px;
@@ -355,7 +416,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
 
 .think-input, .challenge-input {
   width: 100%;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
   font-size: 14.5px;
   padding: 10px 11px;
   border: 2px solid var(--line);
@@ -374,7 +435,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
   box-shadow: var(--shadow-pixel);
 }
 .stage-btn:active { transform: translateY(2px); box-shadow: none; }
@@ -451,7 +512,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
 }
 .build-input { flex: none; width: 100%; text-align: left; }
 .invent-textarea {
-  width: 100%; min-height: 90px; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px;
+  width: 100%; min-height: 90px; font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif; font-size: 14px;
   padding: 10px; border: 2.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
   margin-bottom: 10px; resize: vertical;
 }
@@ -465,7 +526,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
 
 .tool-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .tool-chip {
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   padding: 9px 13px;
@@ -484,7 +545,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
 .strategy-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 6px; }
 .strategy-card {
   text-align: left;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
   padding: 12px 14px;
   border: 2.5px solid var(--line);
   background: var(--paper);
@@ -766,7 +827,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 10px; }
 }
 .word-pill:active { background: var(--cam); color: #fff; }
 .explain-textarea {
-  width: 100%; box-sizing: border-box; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px;
+  width: 100%; box-sizing: border-box; font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif; font-size: 14px;
   padding: 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
   resize: vertical; margin-bottom: 10px;
 }
@@ -905,7 +966,7 @@ mark { padding: 1px 3px; border-radius: 3px; font-weight: 700; }
 .boss-cheer { font-size: 12.5px; font-weight: 700; color: var(--green); margin-bottom: 8px; min-height: 16px; }
 
 .victory-box { text-align: center; padding: 10px 0; }
-.victory-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.02em; font-size: 18px; color: var(--gold); margin-bottom: 10px; }
+.victory-title { font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif; font-weight: 700; letter-spacing: 0.02em; font-size: 18px; color: var(--gold); margin-bottom: 10px; }
 .victory-star { font-size: 44px; animation: popin 0.4s ease; }
 
 /* ================= SPELLBOOK (dictionary) ================= */
@@ -942,7 +1003,7 @@ mark { padding: 1px 3px; border-radius: 3px; font-weight: 700; }
 .field-block { margin-bottom: 15px; }
 .field-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--ink-soft); }
 textarea, input[type=text] {
-  width: 100%; font-family: 'IBM Plex Sans', sans-serif; font-size: 14.5px;
+  width: 100%; font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif; font-size: 14.5px;
   padding: 10px 11px; border: 2px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); resize: vertical;
 }
 #input-working { font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; }
@@ -1009,7 +1070,7 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
   box-shadow: var(--shadow-pixel);
 }
 .hero-panel-avatar { font-size: 48px; }
-.hero-panel-level { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 0.03em; font-size: 16px; color: var(--gold-tint); margin-top: 8px; }
+.hero-panel-level { font-family: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif; font-weight: 700; letter-spacing: 0.03em; font-size: 16px; color: var(--gold-tint); margin-top: 8px; }
 .hero-panel-xptrack { height: 10px; border-radius: 6px; background: #232B47; overflow: hidden; margin-top: 12px; border: 2px solid #34406B; }
 .hero-panel-xpfill { height: 100%; background: linear-gradient(90deg, var(--gold), #F0C860); }
 .hero-panel-xplabel { font-size: 11px; margin-top: 6px; color: #B7C0DE; }
@@ -1065,11 +1126,11 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 <header class="app-header">
   <div class="app-title">
     <span class="flag-chip flag-chip-sg">SG</span>
-    🚀
+    🚌
     <span class="flag-chip flag-chip-cam">CAM</span>
     MATH MISSION BRIDGE
   </div>
-  <div class="app-subtitle">Mission Control: Think Singapore → Write Cambridge → Score Cambridge</div>
+  <div class="app-subtitle">Garage Rules: Think Singapore → Write Cambridge → Score Cambridge</div>
 </header>
 
 <main>
@@ -1079,7 +1140,7 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 
   <!-- ============ SPELLBOOK (dictionary) ============ -->
   <section id="panel-dict" class="panel">
-    <div class="section-heading">📘 Manual</div>
+    <div class="section-heading">📖 Workshop Manual</div>
     <div class="section-sub">Technical reference — how each Singapore method translates into Cambridge notation.</div>
     <div id="dict-subnav" class="subnav"></div>
     <div id="dict-body"></div>
@@ -1087,7 +1148,7 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 
   <!-- ============ WORKSHOP (My Lab) ============ -->
   <section id="panel-mybridge" class="panel">
-    <div class="section-heading">📐 My Lab</div>
+    <div class="section-heading">🔧 My Toolbox</div>
     <div class="section-sub">Work through your own question, step by step. Earns XP too!</div>
 
     <div class="field-block">
@@ -1159,18 +1220,23 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
   </section>
 
   <!-- ============ HERO (stats) ============ -->
+  <section id="panel-shop" class="panel">
+    <div class="section-heading">🛍️ Shop</div>
+    <div id="shop-root"></div>
+  </section>
+
   <section id="panel-hero" class="panel">
     <div class="hero-panel-header">
       <div class="hero-panel-avatar">🏆</div>
-      <div class="hero-panel-level">CLEARANCE LEVEL <span id="hero-level">1</span></div>
+      <div class="hero-panel-level">MECHANIC RANK: <span id="hero-level">Apprentice</span></div>
       <div class="hero-panel-xptrack"><div class="hero-panel-xpfill" id="hero-xp-fill" style="width:0%"></div></div>
-      <div class="hero-panel-xplabel" id="hero-xp-label">0 / 100 XP to next level</div>
+      <div class="hero-panel-xplabel" id="hero-xp-label">Keep fixing jobs to rank up</div>
     </div>
 
     <div class="stat-row">
       <div class="stat-card"><div class="stat-card-num" id="hero-total-xp">0</div><div class="stat-card-label">Total XP</div></div>
-      <div class="stat-card"><div class="stat-card-num" id="hero-missions">0</div><div class="stat-card-label">Missions Done</div></div>
-      <div class="stat-card"><div class="stat-card-num" id="hero-stars">0</div><div class="stat-card-label">Stars</div></div>
+      <div class="stat-card"><div class="stat-card-num" id="hero-missions">0</div><div class="stat-card-label">Jobs Fixed</div></div>
+      <div class="stat-card"><div class="stat-card-num" id="hero-stars">0</div><div class="stat-card-label">Wrenches</div></div>
     </div>
 
     <div class="section-heading" style="font-size:16px; margin-bottom:10px;">🎖️ Badges</div>
@@ -1178,8 +1244,8 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 
     <hr class="divider">
 
-    <div class="section-heading" style="font-size:16px; margin-bottom:4px;">🧰 Your Toolbox</div>
-    <div class="section-sub">Tools you've reached for in missions so far — there's no "right" tool, just what you notice.</div>
+    <div class="section-heading" style="font-size:16px; margin-bottom:4px;">🧰 Tools you've used</div>
+    <div class="section-sub">Tools you've reached for in jobs so far — there's no "right" tool, just what you notice.</div>
     <div id="hero-toolbox" class="toolbox-stats"></div>
 
     <hr class="divider">
@@ -1210,16 +1276,19 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 
 <nav class="bottom-nav">
   <button id="nav-map" class="navbtn active" onclick="switchTab('map')">
-    <span class="navicon">🛰️</span> Map
+    <span class="navicon">🚌</span> Garage
+  </button>
+  <button id="nav-shop" class="navbtn" onclick="switchTab('shop')">
+    <span class="navicon">🛍️</span> Shop
   </button>
   <button id="nav-dict" class="navbtn" onclick="switchTab('dict')">
-    <span class="navicon">📡</span> Manual
+    <span class="navicon">📖</span> Workshop Manual
   </button>
   <button id="nav-mybridge" class="navbtn" onclick="switchTab('mybridge')">
-    <span class="navicon">📐</span> My Lab
+    <span class="navicon">🔧</span> My Toolbox
   </button>
   <button id="nav-hero" class="navbtn" onclick="switchTab('hero')">
-    <span class="navicon">🏆</span> Trophies
+    <span class="navicon">🏆</span> Trophy Shelf
   </button>
 </nav>
 
@@ -3374,6 +3443,172 @@ const WORLDS = [
         { prompt: "3/4 of the crew is 60. Find the total crew.", answer: "80" }
       ]
     }
+  },
+  {
+    id: 13, chain: 12, code: "Bay 13", icon: "🧮", name: "Algebra Tricks", color: "#B4561F", status: "ready", extra: true,
+    tagline: "ASEAN exam bay: factorising, squares and clever shortcuts",
+    missions: [
+      {
+        id: "13-1", title: "🔧 Four Terms, Two Brackets",
+        warmup: "A mechanic's parts list reads 21ax − 35ab − 9x + 15b. Four terms look messy, but they can be packed into two brackets. The trick: group the terms in pairs.",
+        thinking: {
+          prompt: "How would you start factorising 21ax − 35ab − 9x + 15b?",
+          choices: ["Group the terms in pairs and take a common factor out of each pair", "Take out one common factor from all four terms at once", "Expand it first"]
+        },
+        picture: {
+          type: "buildSteps", given: "21ax − 35ab − 9x + 15b",
+          steps: [
+            { prompt: "Group the first two terms: 21ax − 35ab. Take out their biggest common factor. What is it?", answer: "7a", note: "21ax − 35ab = 7a(3x − 5b)" },
+            { prompt: "Now the last two terms: −9x + 15b. Which number must you take out so the bracket is (3x − 5b) again? (Include the sign.)", answer: "-3", note: "−9x + 15b = −3(3x − 5b)" },
+            { prompt: "Both groups now share the bracket (3x − 5b), so the answer is (7a − 3)(3x − 5b). Check with a = 1, b = 1, x = 1: (7 − 3)(3 − 5) = ?", answer: "-8", note: "The original gives 21 − 35 − 9 + 15 = −8 too ✓" }
+          ]
+        },
+        explainIt: {
+          prompt: "You just built the model below. Now explain it in your own words — how did grouping the terms in pairs help you factorise?",
+          markPoints: [
+            { terms: ["group", "grouped", "grouping", "groups", "pairs", "pair", "first two", "last two"], label: "grouping in pairs" },
+            { terms: ["same bracket", "matching bracket", "common factor", "common", "take out", "took out", "factor out", "both brackets"], label: "the same bracket appears" }
+          ],
+          hintSequence: [
+            "Try mentioning that you grouped the four terms into two pairs.",
+            "Now mention that both pairs gave the same bracket, so you could take that bracket out as a common factor."
+          ]
+        },
+        algebra: "21ax − 35ab − 9x + 15b = (7a − 3)(3x − 5b)",
+        working: ["21ax − 35ab − 9x + 15b", "= 7a(3x − 5b) − 3(3x − 5b)", "= (7a − 3)(3x − 5b)"],
+        challenge: { prompt: "Your turn: 4px + 8py + 3qx + 6qy = (x + 2y)(4p + ?q). What number replaces ?", answer: "3", hint: "Group in pairs: 4p(x + 2y) + 3q(x + 2y)" }
+      },
+      {
+        id: "13-2", title: "🔩 Nine Apart: Big Numbers, No Calculator",
+        warmup: "The bolt counter shows 17948² − 17945 × 17951. No calculator! Look closely: 17945 and 17951 sit 3 below and 3 above 17948.",
+        thinking: {
+          prompt: "What could make this big sum easy?",
+          choices: ["Call 17948 'n' and write the other numbers using n", "Multiply out 17945 × 17951 by hand", "Use long division"]
+        },
+        picture: {
+          type: "buildSteps", given: "17948² − 17945 × 17951",
+          steps: [
+            { prompt: "Try small numbers first. 7 and 13 sit 3 below and 3 above 10. 10² − 7 × 13 = 100 − 91 = ?", answer: "9", note: "10² − (10 − 3)(10 + 3) = 9" },
+            { prompt: "Now use a letter n. (n − 3)(n + 3) = n² − ?", answer: "9", note: "difference of squares: (n − 3)(n + 3) = n² − 9" },
+            { prompt: "So with n = 17948: n² − (n² − 9) = ?", answer: "9" }
+          ]
+        },
+        explainIt: {
+          prompt: "You just built the model below. Now explain it in your own words — why does the answer stay 9 however big n is?",
+          markPoints: [
+            { terms: ["letter", "let", "call", "called", "variable", "represent", "represented"], label: "using a letter n" },
+            { terms: ["cancel", "cancels", "cancelled", "difference of squares", "n squared", "disappears", "goes away", "minus nine", "nine"], label: "the n squared parts cancel" }
+          ],
+          hintSequence: [
+            "Try mentioning that you called the middle number n and wrote the other two numbers using n.",
+            "Now mention that the n squared parts cancel, so only 9 is left."
+          ]
+        },
+        algebra: "n² − (n − 3)(n + 3) = n² − (n² − 9) = 9",
+        working: ["Let n = 17948", "17945 = n − 3 and 17951 = n + 3", "n² − (n − 3)(n + 3)", "= n² − (n² − 9)", "= 9"],
+        challenge: { prompt: "Your turn: 505² − 500 × 510 = ?", answer: "25", hint: "Let n = 505. Then 500 = n − 5 and 510 = n + 5, so the answer is 5²." }
+      },
+      {
+        id: "13-3", title: "🛞 When a Square Equals Zero",
+        warmup: "A gauge reads x² − 6xy + 9y² = 0 and you need the ratio x ÷ y. It looks like a perfect square hiding in plain sight.",
+        thinking: {
+          prompt: "What is the smartest first move for x² − 6xy + 9y² = 0?",
+          choices: ["Spot that it is a perfect square and factorise it", "Guess numbers for x and y", "Divide every term by y² and use the quadratic formula"]
+        },
+        picture: {
+          type: "buildSteps", given: "x² − 6xy + 9y² = 0",
+          steps: [
+            { prompt: "It matches (x − ?y)². Which number goes in place of ?", answer: "3", note: "(x − 3y)² = x² − 6xy + 9y² ✓ (3 × 3 = 9 and 2 × 3 = 6)" },
+            { prompt: "So (x − 3y)² = 0. A square is zero only when the bracket is zero: x − 3y = 0, so x = ?", answer: "3y", note: "x = 3y" },
+            { prompt: "Divide both sides by y (y is not 0). x ÷ y = ?", answer: "3" }
+          ]
+        },
+        explainIt: {
+          prompt: "You just built the model below. Now explain it in your own words — why did spotting a perfect square lead straight to x ÷ y?",
+          markPoints: [
+            { terms: ["perfect square", "square", "squared", "factorise", "factorised", "factorising", "bracket", "pattern"], label: "spotting the perfect square" },
+            { terms: ["zero", "nothing", "must be zero", "bracket itself"], label: "a square is zero only if the bracket is zero" }
+          ],
+          hintSequence: [
+            "Try mentioning that you spotted x² − 6xy + 9y² is a perfect square.",
+            "Now mention that a square can only be zero if the bracket inside it is zero, which gives x = 3y."
+          ]
+        },
+        algebra: "x² − 6xy + 9y² = (x − 3y)² = 0, so x = 3y and x ÷ y = 3",
+        working: ["x² − 6xy + 9y² = 0", "(x − 3y)² = 0", "x − 3y = 0", "x = 3y", "x ÷ y = 3"],
+        challenge: { prompt: "Your turn: x² − 8xy + 16y² = 0. Find x ÷ y.", answer: "4", hint: "(x − 4y)² = 0, so x = 4y." }
+      },
+      {
+        id: "13-4", title: "⚙️ Two Squares Linked by 4xy",
+        warmup: "Two gauges give 2(x − y)² = 128 and xy = 20. You need 5(x + y)². There is a secret link between (x − y)² and (x + y)²: they differ by exactly 4xy.",
+        thinking: {
+          prompt: "What is your plan?",
+          choices: ["Find (x − y)² first, then use the link to get (x + y)²", "Solve for x and y separately", "Guess whole numbers"]
+        },
+        picture: {
+          type: "buildSteps", given: "2(x − y)² = 128, xy = 20",
+          steps: [
+            { prompt: "Divide both sides by 2: (x − y)² = ?", answer: "64" },
+            { prompt: "The link is (x + y)² = (x − y)² + 4xy. What is 4xy when xy = 20?", answer: "80" },
+            { prompt: "(x + y)² = 64 + 80 = ?", answer: "144" },
+            { prompt: "5(x + y)² = 5 × 144 = ?", answer: "720" }
+          ]
+        },
+        explainIt: {
+          prompt: "You just built the model below. Now explain it in your own words — how did you get from (x − y)² to (x + y)²?",
+          markPoints: [
+            { terms: ["divide", "divided", "halve", "halved", "half", "64", "sixty four"], label: "finding (x − y) squared first" },
+            { terms: ["4xy", "four xy", "four times", "add", "added", "adding", "plus", "link", "identity", "relationship"], label: "adding 4xy" }
+          ],
+          hintSequence: [
+            "Try mentioning that you divided by 2 to find that (x − y) squared is 64.",
+            "Now mention that (x + y) squared is (x − y) squared plus 4xy, so you added 4 times 20."
+          ]
+        },
+        algebra: "(x + y)² = (x − y)² + 4xy",
+        working: ["2(x − y)² = 128", "(x − y)² = 64", "(x + y)² = (x − y)² + 4xy", "= 64 + 4(20) = 144", "5(x + y)² = 5 × 144 = 720"],
+        challenge: { prompt: "Your turn: (x − y)² = 25 and xy = 6. Find (x + y)².", answer: "49", hint: "(x + y)² = (x − y)² + 4xy = 25 + 24" }
+      },
+      {
+        id: "13-5", title: "🔧 Squaring to Flip x − 2/x",
+        warmup: "A gear ratio gives x − 2/x = 5. You want x² + 4/x². Can you get there without ever finding x? Try squaring both sides.",
+        thinking: {
+          prompt: "What is your plan for x − 2/x = 5?",
+          choices: ["Square both sides and tidy up", "Multiply by x and solve the quadratic equation for x", "Guess x"]
+        },
+        picture: {
+          type: "buildSteps", given: "x − 2/x = 5",
+          steps: [
+            { prompt: "Square the right side first: 5² = ?", answer: "25" },
+            { prompt: "Square the left side: (x − 2/x)² = x² − 2 × x × (2/x) + 4/x². The middle term simplifies to what number? (Include the sign.)", answer: "-4", note: "x × 2/x = 2, so −2 × 2 = −4" },
+            { prompt: "Now x² − 4 + 4/x² = 25. Add 4 to both sides: x² + 4/x² = ?", answer: "29" }
+          ]
+        },
+        explainIt: {
+          prompt: "You just built the model below. Now explain it in your own words — why did squaring both sides help?",
+          markPoints: [
+            { terms: ["square", "squared", "squaring"], label: "squaring both sides" },
+            { terms: ["cancel", "cancels", "cancelled", "middle", "number", "disappears", "gone", "simplifies"], label: "the middle term becomes a number" }
+          ],
+          hintSequence: [
+            "Try mentioning that you squared both sides of the equation.",
+            "Now mention that the middle term turns into a plain number because the x's cancel."
+          ]
+        },
+        algebra: "(x − 2/x)² = x² − 4 + 4/x², so x² + 4/x² = 25 + 4 = 29",
+        working: ["x − 2/x = 5", "(x − 2/x)² = 5²", "x² − 4 + 4/x² = 25", "x² + 4/x² = 29"],
+        challenge: { prompt: "Your turn: x − 1/x = 3. Find x² + 1/x².", answer: "11", hint: "Square both sides: x² − 2 + 1/x² = 9" }
+      }
+    ],
+    boss: {
+      name: "The Tangled Wiring", icon: "🔌", hp: 100,
+      questions: [
+        { prompt: "Fill in the number: 6px + 9py + 2qx + 3qy = (2x + 3y)(3p + ?q)", answer: "1" },
+        { prompt: "99² − 98 × 100 = ?", answer: "1" },
+        { prompt: "x² − 10xy + 25y² = 0. Find x ÷ y.", answer: "5" },
+        { prompt: "x + y = 7 and xy = 10. Find (x − y)².", answer: "9" }
+      ]
+    }
   }
 ];
 
@@ -3497,6 +3732,203 @@ const PATTERN_CATEGORIES = [
   { id: "mod_pattern", icon: "🔁", label: "Mod Pattern" }
 ];
 
+/* ---------- BUS GARAGE THEME (names/icons only; the maths content is unchanged) ---------- */
+
+const BAY_THEME = {
+  1:  { icon: "🔧", name: "Engine Bay", tagline: "Number bonds and compensation: quick mental-maths checks", boss: ["The Stuck Starter Motor", "🔧"] },
+  2:  { icon: "🛣️", name: "Road & Route Map", tagline: "Jump strategy and negative numbers on the road", boss: ["The Wrong-Way Detour", "🚧"] },
+  3:  { icon: "💺", name: "Seat Frame Bay", tagline: "Bars become equations: the heart of the garage", boss: ["The Wobbly Seat Frame", "💺"] },
+  4:  { icon: "📻", name: "Dispatcher Radio", tagline: "Numbers → Keywords → Model → Equation → Answer", boss: ["The Garbled Radio", "📻"] },
+  5:  { icon: "⛽", name: "Fuel Tank Bay", tagline: "Fractions: improper fractions and operations", boss: ["The Leaky Fuel Tank", "🛢️"] },
+  6:  { icon: "🛞", name: "Wheels & Tyres", tagline: "Ratio bars, rates and proportion", boss: ["The Flat Tyre", "🛞"] },
+  7:  { icon: "🕹️", name: "Dashboard", tagline: "Picture → Boxes → Letters → Solve: the most important bay", boss: ["The Flickering Dashboard", "🚨"] },
+  8:  { icon: "🛑", name: "Body & Brakes", tagline: "Angles, area, volume and Pythagoras", boss: ["The Sticky Brakes", "🛑"] },
+  9:  { icon: "🎫", name: "Ticket & Timetable Patterns", tagline: "Sequences, nth term and function machines", boss: ["The Timetable Tangle", "🎫"] },
+  10: { icon: "📊", name: "Passenger Counter", tagline: "Tables, graphs, mean, median and probability", boss: ["The Passenger Mix-up", "📊"] },
+  11: { icon: "📋", name: "Inspection Office", tagline: "How Cambridge gives marks", boss: ["The Fussy Inspector", "🧑‍🔧"] },
+  12: { icon: "🏁", name: "Road Test", tagline: "The final road test: fix the last bus and drive it out", boss: ["The Road Test Examiner", "🏁"] },
+  13: { icon: "🧮", name: "Algebra Tricks", tagline: "ASEAN exam bay: factorising, squares and clever shortcuts", boss: ["The Tangled Wiring", "🔌"] }
+};
+WORLDS.forEach(w => {
+  const t = BAY_THEME[w.id];
+  if (!t) return;
+  w.code = "Bay " + w.id; w.icon = t.icon; w.name = t.name; w.tagline = t.tagline;
+  w.boss.name = t.boss[0]; w.boss.icon = t.boss[1];
+});
+const TITLE_ICON = { "🚀": "🚌", "🧪": "🔧", "🍄": "🛞", "🛰️": "⛽", "🔬": "🔧", "☄️": "🛢️", "🧭": "🕹️", "📡": "📻", "🌙": "🚏", "🚚": "🚌" };
+WORLDS.forEach(w => w.missions.concat(w.competitionMissions || []).forEach(m => {
+  if (m.title) {
+    const tok = m.title.split(" ")[0];
+    if (TITLE_ICON[tok]) m.title = TITLE_ICON[tok] + m.title.slice(tok.length);
+  }
+  if (m.icon && TITLE_ICON[m.icon]) m.icon = TITLE_ICON[m.icon];
+}));
+
+/* Mechanic Rank is based on how many of the core jobs are fixed */
+const RANKS = [["Apprentice", 0], ["Mechanic", 10], ["Senior Mechanic", 30], ["Chief Mechanic", 55]];
+function coreJobIds() { return WORLDS.filter(w => !w.extra).flatMap(w => w.missions.map(m => m.id)); }
+function coreDone() { const ids = new Set(coreJobIds()); return store.completedMissions.filter(id => ids.has(id)).length; }
+function rankInfo(n) {
+  let i = 0;
+  RANKS.forEach((r, k) => { if (n >= r[1]) i = k; });
+  const next = RANKS[i + 1];
+  return { name: RANKS[i][0], next: next ? next[1] : null, left: next ? next[1] - n : 0,
+           pct: next ? Math.round(100 * (n - RANKS[i][1]) / (next[1] - RANKS[i][1])) : 100 };
+}
+// Which part of the bus the next restore step switches on
+const BUS_PARTS = [[6, "wheels"], [14, "windows"], [24, "doors"], [34, "headlights"], [44, "stripe"], [54, "paint"], [64, "roof sign"], [70, "drive out!"]];
+function nextBusPart(n) {
+  for (const [at, name] of BUS_PARTS) if (n < at) return `${name} (in ${at - n} job${at - n === 1 ? "" : "s"})`;
+  return "all done";
+}
+/* ---------- COINS, SHOP AND BUS CUSTOMISATION ----------
+   Coins: +1 per newly finished job, +5 when a bay is fully restored. Never expire, never taken away.
+   Free rewards (requiredBay) unlock by restoring that bay: no extra saved state needed.
+   Customising never changes the restore progress; it only changes how the bus looks. */
+const ITEMS = [
+  { id: "paint-yellow", slot: "paint", name: "Sunny yellow", icon: "🟡", price: 0, color: "#f5b700" },
+  { id: "paint-red",    slot: "paint", name: "Fire red",     icon: "🔴", price: 3, color: "#e03b3b" },
+  { id: "paint-blue",   slot: "paint", name: "Sky blue",     icon: "🔵", price: 3, color: "#3b8fe0" },
+  { id: "paint-green",  slot: "paint", name: "Leaf green",   icon: "🟢", price: 3, color: "#2f9e6b" },
+  { id: "paint-pink",   slot: "paint", name: "Candy pink",   icon: "🌸", price: 3, color: "#f078b4" },
+  { id: "paint-purple", slot: "paint", name: "Purple",       icon: "🟣", price: 3, color: "#8a4fd0" },
+  { id: "paint-gold",   slot: "paint", name: "Gold",         icon: "🥇", price: 0, color: "#d4af37", stripe: "#8a5a00", requiredBay: 3 },
+  { id: "roof-flag",    slot: "roof",  name: "Flag",         icon: "🚩", price: 4 },
+  { id: "roof-beacon",  slot: "roof",  name: "Beacon light", icon: "🚨", price: 6 },
+  { id: "stk-star",     slot: "sticker", name: "Star",       icon: "⭐", price: 2 },
+  { id: "stk-flames",   slot: "sticker", name: "Flames",     icon: "🔥", price: 4 },
+  { id: "stk-flowers",  slot: "sticker", name: "Flowers",    icon: "🌸", price: 3 },
+  { id: "stk-race",     slot: "sticker", name: "Race flag",  icon: "🏁", price: 3 },
+  { id: "hub-gold",     slot: "hub", name: "Gold hubcaps",   icon: "🟡", price: 4, color: "#e0b020" },
+  { id: "hub-red",      slot: "hub", name: "Red hubcaps",    icon: "🔴", price: 3, color: "#d33a3a" },
+  { id: "gar-plant",    slot: "garage", name: "Plant",         icon: "🪴", price: 3 },
+  { id: "gar-cabinet",  slot: "garage", name: "Tool cabinet",  icon: "🧰", price: 5 },
+  { id: "gar-neon",     slot: "garage", name: "Neon sign",     icon: "💡", price: 0, requiredBay: 4 }
+];
+const SHOP_SLOTS = [
+  { slot: "paint", title: "🎨 Paint" }, { slot: "roof", title: "🚩 Roof" }, { slot: "sticker", title: "⭐ Side stickers" },
+  { slot: "hub", title: "🛞 Hubcaps" }, { slot: "garage", title: "🏠 Garage decor" }
+];
+function ensureShop() {
+  if (!store.owned || typeof store.owned !== "object") store.owned = {};
+  if (!store.equipped || typeof store.equipped !== "object") store.equipped = {};
+  if (!store.equipped.garage || typeof store.equipped.garage !== "object") store.equipped.garage = {};
+  if (typeof store.coins !== "number") {
+    // one-time: progress made before the shop existed turns into coins
+    const restored = WORLDS.filter(w => w.missions.every(m => store.completedMissions.includes(m.id))).length;
+    store.coins = store.completedMissions.length + 5 * restored;
+    saveStore();
+  }
+}
+function bayRestored(wid) { const w = WORLDS.find(x => x.id === wid); return !!w && w.missions.every(m => store.completedMissions.includes(m.id)); }
+function itemOwned(it) {
+  if (it.requiredBay) return bayRestored(it.requiredBay);
+  return it.price === 0 || !!store.owned[it.id];
+}
+function busLook() {
+  ensureShop();
+  const eq = store.equipped;
+  const get = slot => ITEMS.find(i => i.id === eq[slot] && i.slot === slot && itemOwned(i)) || null;
+  return { paint: get("paint") || ITEMS[0], roof: get("roof"), sticker: get("sticker"), hub: get("hub"),
+           deco: ITEMS.filter(i => i.slot === "garage" && eq.garage[i.id] && itemOwned(i)).map(i => i.id) };
+}
+function busSvg(n, total) {
+  const look = busLook();
+  const paint = n >= 54, lit = n >= 34, body = look.paint.color, stripe = look.paint.stripe || "#e8702a";
+  const hubColor = look.hub ? look.hub.color : "#c9ced9";
+  let s = '<svg viewBox="0 0 360 190" role="img" aria-label="Your bus being restored">';
+  s += '<rect width="360" height="190" fill="var(--garage)"/>';
+  for (let i = 0; i < 7; i++) s += `<rect x="0" y="${8 + i * 12}" width="360" height="2" fill="var(--line)" opacity=".5"/>`;
+  s += '<rect x="0" y="150" width="360" height="40" fill="var(--floor)"/>';
+  s += `<circle cx="60" cy="14" r="${lit ? 9 : 5}" fill="${lit ? "#ffe38a" : "#4a4f60"}"/><circle cx="300" cy="14" r="${lit ? 9 : 5}" fill="${lit ? "#ffe38a" : "#4a4f60"}"/>`;
+  if (lit) s += '<path d="M50 20 L40 150 L80 150 L70 20Z M290 20 L280 150 L320 150 L310 20Z" fill="#ffe38a" opacity=".18"/>';
+  if (look.deco.includes("gar-neon")) s += '<rect x="125" y="6" width="110" height="26" rx="7" fill="#14182a" stroke="#ff4fd8" stroke-width="3"/><text x="180" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#ff7ae6">GARAGE</text>';
+  if (look.deco.includes("gar-plant")) s += '<text x="8" y="182" font-size="30">🪴</text>';
+  if (look.deco.includes("gar-cabinet")) s += '<text x="322" y="182" font-size="30">🧰</text>';
+  s += '<g class="bus" id="hero-bus-g">';
+  s += `<rect x="30" y="64" width="270" height="78" rx="14" fill="${body}" stroke="#1c2236" stroke-width="3"/>`;
+  if (!paint) s += '<rect x="30" y="64" width="270" height="78" rx="14" fill="#6f6a5e" opacity=".4"/><circle cx="80" cy="128" r="5" fill="#6b4a2f"/><circle cx="190" cy="76" r="4" fill="#6b4a2f"/><circle cx="260" cy="120" r="6" fill="#6b4a2f"/>';
+  if (n >= 44) s += `<rect x="30" y="112" width="270" height="8" fill="${stripe}"/>`;
+  for (let w = 0; w < 5; w++) {
+    const x = 46 + w * 38;
+    s += n >= 14 ? `<rect x="${x}" y="76" width="30" height="26" rx="5" fill="#9fd6ff" stroke="#1c2236" stroke-width="2"/>`
+                 : `<rect x="${x}" y="76" width="30" height="26" rx="5" fill="#222736" stroke="#1c2236" stroke-width="2"/>`;
+  }
+  if (n < 14) s += '<path d="M80 78 l8 10 l-6 8 l10 5" stroke="#9aa4c4" stroke-width="2" fill="none"/>';
+  s += n >= 24 ? '<rect x="238" y="76" width="26" height="62" rx="4" fill="#2d6fa8" stroke="#1c2236" stroke-width="2"/><line x1="251" y1="76" x2="251" y2="138" stroke="#1c2236" stroke-width="2"/>'
+               : '<rect x="238" y="76" width="26" height="62" rx="4" fill="none" stroke="#1c2236" stroke-width="2" stroke-dasharray="5 4"/>';
+  if (n >= 64) s += '<rect x="130" y="48" width="84" height="16" rx="4" fill="#1c2236"/><text x="172" y="61" font-size="13" font-weight="700" text-anchor="middle" fill="#ffe38a">BUS 12</text>';
+  if (look.roof && look.roof.id === "roof-flag") s += '<line x1="60" y1="64" x2="60" y2="36" stroke="#1c2236" stroke-width="3"/><path d="M60 36 L88 45 L60 54Z" fill="#e8702a" stroke="#1c2236" stroke-width="2"/>';
+  if (look.roof && look.roof.id === "roof-beacon") s += '<circle cx="258" cy="56" r="16" fill="#ff3b3b" opacity=".25"/><rect x="246" y="58" width="24" height="7" fill="#1c2236"/><path d="M250 58 a8 8 0 0 1 16 0z" fill="#ff3b3b" stroke="#1c2236" stroke-width="2"/>';
+  if (look.sticker) s += `<text x="164" y="139" text-anchor="middle" font-size="22">${look.sticker.icon}</text>`;
+  s += `<circle cx="296" cy="112" r="${lit ? 9 : 5}" fill="${lit ? "#fff3b0" : "#3b4050"}" stroke="#1c2236" stroke-width="2"/>`;
+  [92, 236].forEach(cx => {
+    if (n >= 6) s += `<circle cx="${cx}" cy="144" r="19" fill="#1c2236"/><circle cx="${cx}" cy="144" r="8" fill="${hubColor}"/>`;
+    else s += `<ellipse cx="${cx}" cy="152" rx="20" ry="8" fill="#1c2236"/><rect x="${cx - 18}" y="146" width="36" height="4" fill="#6b4a2f"/>`;
+  });
+  s += '</g></svg>';
+  return s;
+}
+
+function shopTap(it) {
+  ensureShop();
+  const eq = store.equipped, isGarage = it.slot === "garage";
+  const on = isGarage ? !!eq.garage[it.id] : eq[it.slot] === it.id || (it.slot === "paint" && !eq.paint && it.id === "paint-yellow");
+  let msg = "";
+  if (!itemOwned(it)) {
+    if (it.requiredBay) msg = `🔒 Restore ${WORLDS.find(w => w.id === it.requiredBay).name} to unlock this`;
+    else if (store.coins < it.price) { const need = it.price - store.coins; msg = `Need ${need} more coin${need === 1 ? "" : "s"}`; }
+    else {
+      store.coins -= it.price; store.owned[it.id] = true;
+      if (isGarage) eq.garage[it.id] = true; else eq[it.slot] = it.id;
+      msg = `Bought ${it.name}!`;
+    }
+  } else if (on) {
+    if (isGarage) delete eq.garage[it.id]; else eq[it.slot] = null;
+    msg = `${it.name} taken off`;
+  } else {
+    if (isGarage) eq.garage[it.id] = true; else eq[it.slot] = it.id;
+    msg = `${it.name} on!`;
+  }
+  saveStore();
+  renderShop();
+  showToast(msg);
+}
+
+function renderShop() {
+  ensureShop();
+  const root = document.getElementById("shop-root");
+  const look = busLook();
+  root.innerHTML = `<div class="garage-hero shop-hero">${busSvg(coreDone(), coreJobIds().length)}<div class="garage-hero-foot">
+    <div class="gh-row"><b>🪙 ${store.coins} coin${store.coins === 1 ? "" : "s"}</b><span class="gh-sub">Tap to buy. Tap again to take off.</span></div></div></div>`;
+  SHOP_SLOTS.forEach(sl => {
+    const h = document.createElement("div");
+    h.className = "floor-title";
+    h.textContent = sl.title;
+    root.appendChild(h);
+    const grid = document.createElement("div");
+    grid.className = "shop-grid";
+    ITEMS.filter(i => i.slot === sl.slot).forEach(it => {
+      const owned = itemOwned(it);
+      const on = sl.slot === "garage" ? look.deco.includes(it.id)
+        : (look[sl.slot] && look[sl.slot].id === it.id);
+      const b = document.createElement("button");
+      b.className = "shop-item" + (on ? " on" : "") + (!owned && it.requiredBay ? " locked" : "");
+      b.dataset.id = it.id;
+      const sw = it.slot === "paint" ? `<span class="shop-swatch" style="background:${it.color}"></span>` : `<span class="shop-ic">${it.icon}</span>`;
+      let tag;
+      if (on) tag = "✓ On";
+      else if (it.requiredBay) tag = owned ? "Free reward" : `🔒 Bay ${it.requiredBay}`;
+      else if (owned) tag = it.price === 0 ? "Free" : "Yours";
+      else tag = `🪙 ${it.price}`;
+      b.innerHTML = `${sw}<b>${it.name}</b><small>${tag}</small>`;
+      b.onclick = () => shopTap(it);
+      grid.appendChild(b);
+    });
+    root.appendChild(grid);
+  });
+}
+
 /* ---------- REFLECTION CHECKLIST (generic, reused everywhere) ---------- */
 
 const CHECKLIST = [
@@ -3524,9 +3956,12 @@ function loadStore() {
     s.toolUsage = s.toolUsage || {};
     s.patternProgress = s.patternProgress || {};
     s.attemptLog = s.attemptLog || [];
+    s.lastJob = s.lastJob || null;
+    s.bonusWrenches = s.bonusWrenches || 0;
+    s.dailySpecials = s.dailySpecials || null;
     return s;
   } catch (e) {
-    return { xp: 0, completedMissions: [], worldStars: {}, badges: [], notebook: [], strategyRaceDone: [], toolUsage: {}, patternProgress: {}, attemptLog: [] };
+    return { xp: 0, completedMissions: [], worldStars: {}, badges: [], notebook: [], strategyRaceDone: [], toolUsage: {}, patternProgress: {}, attemptLog: [], lastJob: null, bonusWrenches: 0, dailySpecials: null };
   }
 }
 function saveStore() {
@@ -3539,12 +3974,9 @@ function saveStore() {
 let store = loadStore();
 
 function addXP(amount) {
-  const beforeLevel = heroLevel();
   store.xp += amount;
   saveStore();
-  const afterLevel = heroLevel();
-  if (afterLevel > beforeLevel) showToast(`🚀 Clearance Level ${afterLevel} unlocked!`);
-  else showToast(`+${amount} XP`);
+  showToast(`+${amount} XP`);
 }
 function heroLevel() { return Math.floor(store.xp / 100) + 1; }
 function xpIntoLevel() { return store.xp % 100; }
@@ -5303,9 +5735,13 @@ let bossState = null;
 let activePatternId = null;
 let patternFilterCategory = "all";
 
-function goAtlas() { screen = "atlas"; renderMap(); }
+let cameFromGarage = false;
+function goAtlas() { screen = "atlas"; cameFromGarage = false; renderMap(); }
+function goGarage() { screen = "garage"; cameFromGarage = false; renderMap(); }
 function goWorld(worldId) { screen = "world"; activeWorldId = worldId; activeIsCompetition = false; renderMap(); }
 function goMission(worldId, missionIndex) {
+  const lm = (WORLDS.find(x => x.id === worldId) || { missions: [] }).missions[missionIndex];
+  if (lm) { store.lastJob = lm.id; saveStore(); }
   screen = "mission"; activeWorldId = worldId; activeMissionIndex = missionIndex; activeIsCompetition = false; missionStage = 0;
   renderMap();
 }
@@ -5338,54 +5774,182 @@ function goBoss(worldId) {
 
 /* ---------- ATLAS ---------- */
 
+/* ---------- DAILY SPECIALS: 3 jobs a day, same all day, no streaks, no penalty ---------- */
+function dateSeed(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function seededRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+// 1 recall (from a finished bay), 1 from the current bay, 1 surprise (any unfinished job)
+function pickDailySpecials(dateStr) {
+  const rng = seededRng(dateSeed(dateStr));
+  const jobs = WORLDS.flatMap(w => w.missions.map((m, i) => ({ wid: w.id, i, m })));
+  const done = id => store.completedMissions.includes(id);
+  const bayDone = w => w.missions.every(m => done(m.id));
+  const curW = WORLDS.find(w => !bayDone(w));
+  const taken = new Set(), out = [];
+  const pick = pool => {
+    const p = pool.filter(j => !taken.has(j.m.id));
+    if (!p.length) return false;
+    const j = p[Math.floor(rng() * p.length)];
+    taken.add(j.m.id); out.push(j.m.id);
+    return true;
+  };
+  const finished = new Set(WORLDS.filter(bayDone).map(w => w.id));
+  pick(jobs.filter(j => finished.has(j.wid))) || pick(jobs.filter(j => done(j.m.id)));
+  if (curW) pick(jobs.filter(j => j.wid === curW.id && !done(j.m.id)));
+  const extraBays = new Set(WORLDS.filter(w => w.extra).map(w => w.id));
+  pick(jobs.filter(j => extraBays.has(j.wid) && !done(j.m.id))) || pick(jobs.filter(j => !done(j.m.id)));
+  while (out.length < 3 && pick(jobs)) { /* top up if a pool ran dry */ }
+  return out;
+}
+function ensureDailySpecials() {
+  const t = todayStr(), ds = store.dailySpecials;
+  if (ds && ds.date === t && ds.ids && ds.ids.length) return ds;
+  store.dailySpecials = { date: t, ids: pickDailySpecials(t), done: [], bonus: false };
+  saveStore();
+  return store.dailySpecials;
+}
+// Called when a job is finished (new or replay). A replayed special still counts for the day,
+// but never adds XP or progress twice (that is handled by completedMissions).
+function recordSpecialDone(id) {
+  const ds = store.dailySpecials;
+  if (!ds || ds.date !== todayStr() || !ds.ids.includes(id)) return null;
+  if (!ds.done.includes(id)) ds.done.push(id);
+  let bonusNow = false;
+  if (ds.done.length >= ds.ids.length && !ds.bonus) { ds.bonus = true; store.bonusWrenches = (store.bonusWrenches || 0) + 1; bonusNow = true; }
+  saveStore();
+  return { done: ds.done.length, total: ds.ids.length, bonusNow };
+}
+function findJob(id) {
+  for (const w of WORLDS) { const i = w.missions.findIndex(m => m.id === id); if (i >= 0) return { world: w, i, m: w.missions[i] }; }
+  return null;
+}
+function specialsCardEl() {
+  const ds = ensureDailySpecials();
+  const card = document.createElement("div");
+  card.className = "specials";
+  const allDone = ds.done.length >= ds.ids.length;
+  card.innerHTML = `<div class="specials-head"><b>⭐ Today's Specials</b><span>${allDone ? "Bonus wrench earned! 🔧" : "Finish all 3 for a bonus wrench"}</span></div>`;
+  ds.ids.forEach(id => {
+    const j = findJob(id);
+    if (!j) return;
+    const isDone = ds.done.includes(id);
+    const row = document.createElement("button");
+    row.className = "special-row" + (isDone ? " done" : "");
+    const title = j.world.isWordProblemWorld ? `Word Problem ${j.i + 1}` : j.m.title;
+    const review = !isDone && store.completedMissions.includes(id) ? " · review" : "";
+    row.innerHTML = `<span class="special-check">${isDone ? "✓" : "○"}</span><span class="special-text"><b>${title}</b><small>${j.world.name}${review}</small></span>`;
+    row.onclick = () => goMission(j.world.id, j.i);
+    card.appendChild(row);
+  });
+  return card;
+}
+
+function nextJobToDo() {
+  const jobs = WORLDS.flatMap(w => w.missions.map((m, i) => ({ wid: w.id, i, m })));
+  let start = 0;
+  if (store.lastJob) { const k = jobs.findIndex(j => j.m.id === store.lastJob); if (k >= 0) start = k; }
+  for (let k = 0; k < jobs.length; k++) {
+    const j = jobs[(start + k) % jobs.length];
+    if (!store.completedMissions.includes(j.m.id)) return j;
+  }
+  return null;
+}
+
+function bayCardEl(world, fromGarage) {
+  const total = world.missions.length;
+  const done = world.missions.filter(m => store.completedMissions.includes(m.id)).length;
+  const p = Math.round(100 * done / total);
+  const fixed = (store.worldStars[world.id] || 0) >= 1;
+  const card = document.createElement("button");
+  card.className = "bay-card";
+  card.style.setProperty("--wcolor", world.color);
+  card.innerHTML = `<div class="bay-top"><div class="bay-ic${p === 0 ? " grey" : p < 100 ? " half" : ""}">${world.icon}</div>
+    <div class="bay-mid"><b>${world.code} · ${world.name}</b><span>${done} of ${total} jobs${p === 100 ? " · restored ✓" : ""}${world.extra ? " · ASEAN exam bay" : ""}</span></div>
+    <span class="bay-wr">${fixed ? "🔧" : ""}</span></div><div class="gh-bar"><i style="width:${p}%"></i></div>`;
+  card.onclick = () => { cameFromGarage = !!fromGarage; goWorld(world.id); };
+  return card;
+}
+
 function renderAtlas(container) {
+  ensureShop();
   const wrap = document.createElement("div");
   wrap.className = "atlas";
+  const total = coreJobIds().length, n = coreDone(), ri = rankInfo(n);
+  const wrenches = Object.values(store.worldStars).reduce((a, b) => a + b, 0) + (store.bonusWrenches || 0);
 
-  const heroBar = document.createElement("div");
-  heroBar.className = "hero-hud";
-  heroBar.innerHTML = `
-    <div class="hero-hud-avatar">🧑‍🚀</div>
-    <div class="hero-hud-mid">
-      <div class="hero-hud-level">Clearance Level ${heroLevel()}</div>
-      <div class="xp-track"><div class="xp-fill" style="width:${xpIntoLevel()}%"></div></div>
-    </div>
-    <div class="hero-hud-stars">⭐ ${Object.values(store.worldStars).reduce((a, b) => a + b, 0)}</div>
-  `;
-  wrap.appendChild(heroBar);
+  // 1. hero bus: progress = restored parts
+  const hero = document.createElement("div");
+  hero.className = "garage-hero";
+  hero.innerHTML = busSvg(n, total) + `<div class="garage-hero-foot">
+    <div class="gh-row"><b>${ri.name}</b><span class="gh-chips"><span class="gh-wr gh-co">🪙 ${store.coins}</span><span class="gh-wr">🔧 ${wrenches}</span></span></div>
+    <div class="gh-sub">${n} of ${total} jobs fixed</div>
+    <div class="gh-bar"><i style="width:${ri.pct}%"></i></div>
+    <div class="gh-sub" style="margin-top:8px">${n >= total ? "The bus is on the road! 🎉" : "Next part to fix: " + nextBusPart(n)}</div></div>`;
+  hero.onclick = () => showToast(n >= total ? "🚌 The bus is on the road!" : "🔧 Next part to fix: " + nextBusPart(n));
+  wrap.appendChild(hero);
+  if (n >= total) setTimeout(() => { const g = document.getElementById("hero-bus-g"); if (g) g.classList.add("go"); }, 500);
 
-  const title = document.createElement("div");
-  title.className = "atlas-title";
-  title.textContent = "🛰️ Mission Star Map";
-  wrap.appendChild(title);
+  // 2. today's specials, then the big Continue button
+  wrap.appendChild(specialsCardEl());
+  const nj = nextJobToDo();
+  if (nj) {
+    const w = WORLDS.find(x => x.id === nj.wid);
+    const cont = document.createElement("button");
+    cont.className = "big-btn";
+    const resumed = store.lastJob === nj.m.id;
+    cont.innerHTML = `${resumed ? "▶ Continue" : "▶ Next job"}<small>${w.name}</small>`;
+    cont.onclick = () => goMission(nj.wid, nj.i);
+    wrap.appendChild(cont);
+  }
 
-  const narrative = document.createElement("div");
-  narrative.className = "atlas-narrative";
-  narrative.textContent = "🛰️ Chart every transfer bridge, clear the anomaly guarding it, and reach Cambridge Station to rescue Princess Anna!";
-  wrap.appendChild(narrative);
+  // 3. current bay + next bay only
+  const curIdx = WORLDS.findIndex(w => w.missions.some(m => !store.completedMissions.includes(m.id)));
+  const h = document.createElement("div");
+  h.className = "home-h2";
+  h.textContent = "Your bays";
+  wrap.appendChild(h);
+  const list = document.createElement("div");
+  list.className = "bay-list";
+  const shown = curIdx < 0 ? [WORLDS[WORLDS.length - 1]] : [WORLDS[curIdx], WORLDS[curIdx + 1]].filter(Boolean);
+  shown.forEach(w => list.appendChild(bayCardEl(w, false)));
+  wrap.appendChild(list);
 
-  const grid = document.createElement("div");
-  grid.className = "world-grid";
-  WORLDS.forEach(world => {
-    const unlocked = isWorldUnlocked(world);
-    const stars = store.worldStars[world.id] || 0;
-    const node = document.createElement("button");
-    node.className = "world-node" + (unlocked ? "" : " world-locked") + (world.status === "soon" ? " world-soon" : "");
-    node.style.setProperty("--wcolor", world.color);
-    node.disabled = !unlocked && world.status !== "soon";
-    node.innerHTML = `
-      <div class="world-node-icon">${unlocked || world.status === "soon" ? world.icon : "🔒"}</div>
-      <div class="world-node-code">${world.code}</div>
-      <div class="world-node-name">${world.name}</div>
-      ${world.status === "soon" ? `<div class="world-node-soon">🚧 coming soon</div>` : `<div class="world-node-stars">${"⭐".repeat(stars)}${"☆".repeat(Math.max(0, 1 - stars))}</div>`}
-    `;
-    if (unlocked) node.onclick = () => goWorld(world.id);
-    else if (world.status === "soon") node.onclick = () => showToast("🚧 This world is still being built!");
-    else node.onclick = () => showToast("🔒 Clear the previous world's boss to unlock this one.");
-    grid.appendChild(node);
-  });
-  wrap.appendChild(grid);
+  // 4. everything else lives behind one button
+  const all = document.createElement("button");
+  all.className = "big-btn ghost";
+  all.textContent = "🗺️ Whole Garage";
+  all.onclick = goGarage;
+  wrap.appendChild(all);
   container.appendChild(wrap);
+}
+
+function renderGarage(container) {
+  const wrap = document.createElement("div");
+  wrap.className = "atlas";
+  wrap.innerHTML = `<button class="back-btn" id="back-to-home">← Garage</button><div class="home-h1">Whole Garage</div><div class="gh-sub">${WORLDS.length} bays on 3 floors. Greyed bays are still waiting.</div>`;
+  for (let f = 0; f < 3; f++) {
+    const fl = document.createElement("div");
+    fl.className = "floor-title";
+    fl.textContent = "Floor " + (f + 1);
+    wrap.appendChild(fl);
+    const list = document.createElement("div");
+    list.className = "bay-list";
+    WORLDS.slice(f * 4, f === 2 ? WORLDS.length : f * 4 + 4).forEach(w => list.appendChild(bayCardEl(w, true)));
+    wrap.appendChild(list);
+  }
+  container.appendChild(wrap);
+  document.getElementById("back-to-home").onclick = goAtlas;
 }
 
 /* ---------- WORLD DETAIL (level select) ---------- */
@@ -5399,7 +5963,7 @@ function renderWorldDetail(container) {
   wrap.style.setProperty("--wcolor", world.color);
 
   wrap.innerHTML = `
-    <button class="back-btn" id="back-to-atlas">← Atlas</button>
+    <button class="back-btn" id="back-to-atlas">← ${cameFromGarage ? "Whole Garage" : "Garage"}</button>
     <div class="world-detail-head">
       <div class="world-detail-icon">${world.icon}</div>
       <div>
@@ -5420,7 +5984,7 @@ function renderWorldDetail(container) {
     nodeWrap.appendChild(tile);
     return nodeWrap;
   };
-  const PATH_DECOS = ["✨", "🪐", "☄️", "🌟", "🛰️"];
+  const PATH_DECOS = ["🚧", "🛞", "🛢️", "🔧", "⛽"];
   const makeDecoration = (i) => {
     const d = document.createElement("div");
     d.className = "path-decoration";
@@ -5462,7 +6026,7 @@ function renderWorldDetail(container) {
   const bossTile = document.createElement("button");
   const bossDone = (store.worldStars[world.id] || 0) >= 1;
   bossTile.className = "boss-tile" + (bossDone ? " boss-done" : "");
-  bossTile.innerHTML = `<div class="boss-portrait">${world.boss.icon || "⚠️"}</div><div class="boss-tile-text"><div class="boss-tile-label">⚠️ Boss Battle</div>${world.boss.name}${bossDone ? " — Cleared!" : ""}</div>`;
+  bossTile.innerHTML = `<div class="boss-portrait">${world.boss.icon || "⚠️"}</div><div class="boss-tile-text"><div class="boss-tile-label">🧑‍🔧 Inspection Day</div>${world.boss.name}${bossDone ? " — Cleared!" : ""}</div>`;
   bossTile.onclick = () => goBoss(world.id);
   wrap.appendChild(bossTile);
 
@@ -5545,7 +6109,7 @@ function renderWorldDetail(container) {
   }
 
   container.appendChild(wrap);
-  document.getElementById("back-to-atlas").onclick = goAtlas;
+  document.getElementById("back-to-atlas").onclick = cameFromGarage ? goGarage : goAtlas;
 }
 
 /* ---------- MISSION PLAYER ---------- */
@@ -5775,39 +6339,379 @@ function renderPatternPlayer(container) {
   document.getElementById("back-to-library").onclick = backFromPattern;
 }
 
+/* ---------- JOB PLAYER (four-step flow, one player for every world) ----------
+   Every job is: Fix it -> Build it -> Explain it -> Try one.
+   (Worlds 4 and 12 have no "Try one" question yet, so their last step is "Final answer".)
+   Old extras (Toolbox, Strategy Race, Check, Spot, Reflection) are optional and only
+   appear AFTER the job is complete. Translate + Cambridge Writing are folded into a
+   recap shown after the explanation (see renderJobRecap).
+   Previously three separate screens existed; this single player replaces all three. */
+
+function getJobSteps(mission) {
+  const steps = [{ id: "fix", icon: "🔧", label: "Fix it" }];
+  // competition shortcuts already show their steps on the Fix it screen: keep them to 2 steps
+  if (mission.tier !== "competition") steps.push({ id: "build", icon: "🎨", label: "Build it" });
+  if (mission.explainIt) steps.push({ id: "explainIt", icon: "💬", label: "Explain it" });
+  steps.push(mission.challenge
+    ? { id: "try", icon: "🏁", label: "Try one" }
+    : { id: "final", icon: "🏁", label: "Final answer" });
+  return steps;
+}
+
+function getJobExtras(mission) {
+  const extras = [];
+  if (mission.toolChoice) extras.push({ id: "toolbox", icon: "🧰", label: "Toolbox: which tool fits?" });
+  if (mission.strategies && mission.strategyRace) extras.push({ id: "strategyRace", icon: "🏁", label: "Strategy Race" });
+  if (mission.checkPrompt) extras.push({ id: "check", icon: "🎯", label: "Estimate check" });
+  if (mission.spot) extras.push({ id: "spot", icon: "🔍", label: "Spot the Numbers" });
+  extras.push({ id: "reflection", icon: "⭐", label: "Reflection" });
+  return extras;
+}
+
+function jobRailHtml(steps, idx, done) {
+  return steps.map((s, i) => {
+    const past = done || i < idx;
+    const now = !done && i === idx;
+    return `<div class="job-step${past ? " past" : ""}${now ? " now" : ""}"><span class="stage-dot${past || now ? " on" : ""}">${s.icon}</span><span class="job-step-label">${s.label}</span></div>`;
+  }).join("");
+}
+
+function jobXP(mission, world) {
+  return (mission.tier === "competition" || world.isGrandChallenge) ? 15 : 10;
+}
+
 function renderMissionPlayer(container) {
   const world = WORLDS.find(w => w.id === activeWorldId);
-  if (world.isWordProblemWorld) return renderWordProblemMission(container, world);
-  if (world.isGrandChallenge) return renderGrandChallengeMission(container, world);
   const mission = activeIsCompetition ? world.competitionMissions[activeMissionIndex] : world.missions[activeMissionIndex];
+  const title = world.isWordProblemWorld ? `Word Problem ${activeMissionIndex + 1}` : mission.title;
+  const steps = getJobSteps(mission);
 
   const wrap = document.createElement("div");
   wrap.className = "mission-player";
   wrap.style.setProperty("--wcolor", world.color);
-
-  const stages = getStages(mission);
   wrap.innerHTML = `<button class="back-btn" id="back-to-world">← ${world.name}</button>
-    <div class="mission-title">${mission.title}</div>
-    <div class="mission-progress">${stages.map((s, i) => `<span class="stage-dot${i <= missionStage ? " on" : ""}">${s.icon}</span>`).join("")}</div>`;
+    <div class="mission-title">${title}</div>
+    <div class="mission-progress">${jobRailHtml(steps, missionStage, false)}</div>`;
 
-  const stageBox = document.createElement("div");
-  stageBox.className = "stage-box";
-  renderMissionStage(stageBox, mission, world);
-  wrap.appendChild(stageBox);
-
+  const box = document.createElement("div");
+  box.className = "stage-box";
+  wrap.appendChild(box);
   container.appendChild(wrap);
   document.getElementById("back-to-world").onclick = () => goWorld(world.id);
+
+  const setRail = done => { wrap.querySelector(".mission-progress").innerHTML = jobRailHtml(steps, missionStage, done); };
+  const advance = () => { missionStage++; setRail(false); renderStep(); };
+
+  function finishJob() {
+    const isNew = !store.completedMissions.includes(mission.id);
+    const xp = jobXP(mission, world);
+    ensureShop();
+    let coinsEarned = 0;
+    if (isNew) {
+      const rankBefore = rankInfo(coreDone()).name;
+      store.completedMissions.push(mission.id);
+      coinsEarned = 1;
+      if (world.missions.includes(mission) && world.missions.every(m => store.completedMissions.includes(m.id))) coinsEarned += 5;
+      store.coins += coinsEarned;
+      saveStore();
+      addXP(xp);
+      const rankAfter = rankInfo(coreDone()).name;
+      if (rankAfter !== rankBefore) showToast(`🔧 New rank: ${rankAfter}!`);
+    }
+    const sp = recordSpecialDone(mission.id);
+    let note = "";
+    if (sp) {
+      note = sp.bonusNow ? "⭐ All 3 specials done — bonus wrench earned! 🔧" : `⭐ Today's special done (${sp.done} of ${sp.total})`;
+      if (sp.bonusNow) showToast("⭐ All 3 specials done: bonus wrench! 🔧");
+    }
+    setRail(true);
+    renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned);
+  }
+
+  function renderStep() {
+    box.innerHTML = "";
+    const s = steps[missionStage];
+    const heading = document.createElement("div");
+    heading.className = "stage-heading-big";
+    heading.textContent = `${s.icon} ${s.label}`;
+    box.appendChild(heading);
+    const body = document.createElement("div");
+    body.className = "stage-body";
+    if (s.id === "fix") renderFixStep(body, mission, world, advance);
+    else if (s.id === "build") renderBuildStep(body, mission, advance);
+    else if (s.id === "explainIt") renderExplainItStage(body, mission, advance);
+    else if (s.id === "try") renderTryStep(body, mission, world, finishJob);
+    else if (s.id === "final") renderFinalAnswerStep(body, mission, finishJob);
+    box.appendChild(body);
+  }
+  renderStep();
 }
 
-const STAGE_LABELS = [
-  { id: "warmup", icon: "🎮", label: "Warm Up" },
-  { id: "thinking", icon: "🧠", label: "Singapore Thinking" },
-  { id: "draw", icon: "🎨", label: "Draw It" },
-  { id: "translate", icon: "🔄", label: "Translate" },
-  { id: "writing", icon: "✍", label: "Cambridge Writing" },
-  { id: "challenge", icon: "🏆", label: "Boss Challenge" },
-  { id: "reflection", icon: "⭐", label: "Reflection" }
-];
+/* Step 1: Fix it — read / warm up and pick how you would think about it, on one screen. */
+function renderFixStep(body, mission, world, onNext) {
+  const icon = getMissionIcon(mission) || mission.icon;
+  const iconHtml = icon ? `<div class="warmup-visual">${icon}</div>` : "";
+  if (mission.thinking) {
+    // worlds 1-3, 5-11 + competition: warm-up and Singapore Thinking merged
+    body.innerHTML = iconHtml + `<p class="stage-text">${mission.warmup}</p><p class="stage-text"><strong>${mission.thinking.prompt}</strong></p>`;
+    if (mission.picture) body.appendChild(renderPicture(mission.picture));
+    const choiceWrap = document.createElement("div");
+    choiceWrap.className = "choice-list";
+    const nextBtn = mkBtn("Next →", onNext);
+    nextBtn.disabled = true;
+    mission.thinking.choices.forEach(choiceText => {
+      const cbtn = document.createElement("button");
+      cbtn.className = "choice-btn";
+      cbtn.textContent = choiceText;
+      cbtn.onclick = () => {
+        choiceWrap.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("choice-selected"));
+        cbtn.classList.add("choice-selected");
+        nextBtn.disabled = false;
+      };
+      choiceWrap.appendChild(cbtn);
+    });
+    body.appendChild(choiceWrap);
+    body.appendChild(nextBtn);
+  } else if (world.isWordProblemWorld) {
+    // world 4: read it + important numbers + keywords on one screen
+    const nums = mission.text.match(/\d+/g) || [];
+    body.innerHTML = iconHtml +
+      `<p class="stage-text kw-text">${highlightKeywords(mission.text)}</p>` +
+      `<p class="stage-subtext">Important numbers:</p><div class="chip-row">${nums.map(n => `<span class="num-chip">${n}</span>`).join("")}</div>` +
+      `<div class="kw-legend"><span class="kw-add">add</span><span class="kw-sub">subtract</span><span class="kw-mul">multiply</span><span class="kw-div">divide</span></div>`;
+    body.appendChild(mkBtn("Next →", onNext));
+  } else {
+    // world 12: the quest text
+    body.innerHTML = iconHtml + `<p class="stage-text">${escapeHtml(mission.text)}</p>`;
+    body.appendChild(mkBtn("Next →", onNext));
+  }
+}
+
+/* Step 2: Build it — typed steps ladder, or the existing diagram. */
+function renderBuildStep(body, mission, onNext) {
+  if (mission.picture && mission.picture.type === "buildSteps") {
+    renderBuildStepsInteractive(body, mission.picture, onNext);
+  } else {
+    body.appendChild(renderPicture(mission.picture));
+    body.appendChild(mkBtn("Next →", onNext));
+  }
+}
+
+/* Recap shown after the explanation (replaces the old Translate + Cambridge Writing stages). */
+function renderJobRecap(mission) {
+  const recap = document.createElement("div");
+  recap.className = "job-recap";
+  recap.innerHTML = `<div class="job-recap-title">✍ How Cambridge writes it</div>`;
+  if (mission.algebra) {
+    const alg = document.createElement("div");
+    alg.className = "algebra-line";
+    alg.textContent = mission.algebra;
+    recap.appendChild(alg);
+  }
+  if (mission.working && mission.working.length) {
+    const scroll = document.createElement("div");
+    scroll.className = "scroll-box";
+    mission.working.forEach(line => {
+      const l = document.createElement("div");
+      l.className = "working-line";
+      l.textContent = line;
+      scroll.appendChild(l);
+    });
+    recap.appendChild(scroll);
+  }
+  return recap;
+}
+
+/* Step 4: Try one — the old Boss Challenge question. */
+function renderTryStep(body, mission, world, onFinish) {
+  body.innerHTML = `<p class="stage-text">${mission.challenge.prompt}</p>`;
+  attachScratchpad(body, mission.challenge.prompt, mission.picture && mission.picture.type === "line", false, world.id === 5);
+  const input = document.createElement("input");
+  input.type = "text"; input.className = "challenge-input"; input.placeholder = "Your answer";
+  body.appendChild(input);
+  const feedback = document.createElement("div");
+  feedback.className = "challenge-feedback";
+  body.appendChild(feedback);
+  const btnRow = document.createElement("div");
+  btnRow.className = "btn-row";
+  let finished = false;
+  const showFinish = () => {
+    if (finished) return;
+    finished = true;
+    // missions without an Explain It (competition) have not shown the Cambridge recap yet
+    if (!mission.explainIt) body.appendChild(renderJobRecap(mission));
+    body.appendChild(mkBtn("🎉 Finish job", onFinish));
+  };
+  const checkBtn = mkBtn("Check", () => {
+    if (checkAnswer(input.value, mission.challenge.answer)) {
+      feedback.innerHTML = `<span class="feedback-good">✓ Correct! Great translation.</span>`;
+      logAttempt(mission.id, "challenge", { correct: true, usedHint: false });
+      checkBtn.disabled = true; checkBtn.style.opacity = "0.5";
+      skipBtn.disabled = true; skipBtn.style.opacity = "0.5";
+      showFinish();
+    } else {
+      feedback.innerHTML = `<span class="feedback-retry">${retryFeedback(input.value, mission.challenge.answer)}</span><span class="feedback-hint">🔍 Troubleshooting tip: ${mission.challenge.hint}</span>`;
+      logAttempt(mission.id, "challenge", { correct: false, usedHint: false });
+    }
+  });
+  const skipBtn = mkBtn("Show me the answer", () => {
+    input.value = mission.challenge.answer;
+    input.disabled = true;
+    feedback.innerHTML = `<span class="feedback-good">✓ Answer: ${mission.challenge.answer}</span><span class="feedback-hint">🔍 ${mission.challenge.hint}</span>`;
+    checkBtn.disabled = true; checkBtn.style.opacity = "0.5";
+    skipBtn.disabled = true; skipBtn.style.opacity = "0.5";
+    logAttempt(mission.id, "challenge", { correct: false, usedHint: true });
+    showFinish();
+  }, true);
+  btnRow.appendChild(checkBtn); btnRow.appendChild(skipBtn);
+  body.appendChild(btnRow);
+}
+
+/* Step 4 for worlds 4 and 12 (no challenge question authored yet): show the answer. */
+function renderFinalAnswerStep(body, mission, onFinish) {
+  body.innerHTML = `<p class="stage-text">Here is where your model leads:</p>`;
+  const scroll = document.createElement("div");
+  scroll.className = "scroll-box";
+  const ans = document.createElement("div");
+  ans.className = "final-answer";
+  ans.textContent = mission.answer;
+  scroll.appendChild(ans);
+  body.appendChild(scroll);
+  body.appendChild(mkBtn("🎉 Finish job", onFinish));
+}
+
+/* After the four steps: celebration + optional extra tools. */
+function renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned) {
+  box.innerHTML = "";
+  const heading = document.createElement("div");
+  heading.className = "stage-heading-big";
+  heading.textContent = "🎉 Job complete!";
+  box.appendChild(heading);
+  const body = document.createElement("div");
+  body.className = "stage-body job-complete";
+  body.innerHTML = `<p class="stage-text">${isNew ? `+${xp} XP and +${coinsEarned} 🪙 earned${coinsEarned > 1 ? " (bay restored bonus!)" : ""}. Spend your coins in the Shop!` : "You had already finished this job — great extra practice!"}</p>${note ? `<p class="stage-text special-note">${note}</p>` : ""}
+    <p class="stage-subtext">Extra tools (optional):</p>`;
+  const list = document.createElement("div");
+  list.className = "job-extras";
+  getJobExtras(mission).forEach(ex => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "job-extra-btn";
+    b.dataset.extra = ex.id;
+    b.innerHTML = `<span class="job-extra-icon">${ex.icon}</span> ${ex.label}`;
+    b.onclick = () => openJobExtra(box, mission, world, ex, () => renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned));
+    list.appendChild(b);
+  });
+  body.appendChild(list);
+  body.appendChild(mkBtn(`← Back to ${world.name}`, () => goWorld(world.id)));
+  box.appendChild(body);
+}
+
+function openJobExtra(box, mission, world, ex, backToComplete) {
+  box.innerHTML = "";
+  const back = document.createElement("button");
+  back.className = "back-btn";
+  back.textContent = "← Extra tools";
+  back.onclick = backToComplete;
+  box.appendChild(back);
+  const heading = document.createElement("div");
+  heading.className = "stage-heading-big";
+  heading.textContent = `${ex.icon} ${ex.label}`;
+  box.appendChild(heading);
+  const body = document.createElement("div");
+  body.className = "stage-body";
+  if (ex.id === "toolbox") renderToolboxStage(body, mission, backToComplete);
+  else if (ex.id === "strategyRace") renderStrategyRaceStage(body, mission, backToComplete);
+  else if (ex.id === "check") renderCheckStage(body, mission, backToComplete);
+  else if (ex.id === "spot") renderSpotStage(body, mission, backToComplete);
+  else if (ex.id === "reflection") renderReflectionStage(body, backToComplete);
+  box.appendChild(body);
+}
+
+function renderSpotStage(body, mission, onNext) {
+  body.innerHTML = `<p class="stage-text">${mission.warmup}</p><p class="stage-subtext">Tap the numbers you actually need to solve this:</p>`;
+  const chipWrap = document.createElement("div");
+  chipWrap.className = "chip-row";
+  const selected = new Set();
+  let locked = false;
+  mission.spot.forEach((item, i) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "spot-chip";
+    chip.textContent = item.text;
+    chip.onclick = () => {
+      if (locked) return;
+      if (selected.has(i)) { selected.delete(i); chip.classList.remove("spot-selected"); }
+      else { selected.add(i); chip.classList.add("spot-selected"); }
+    };
+    chipWrap.appendChild(chip);
+  });
+  body.appendChild(chipWrap);
+  const feedback = document.createElement("div");
+  feedback.className = "challenge-feedback";
+  body.appendChild(feedback);
+  const checkBtn = mkBtn("Check my picks", () => {
+    locked = true;
+    let allCorrect = true;
+    Array.from(chipWrap.children).forEach((chip, i) => {
+      chip.classList.remove("spot-selected");
+      const isRelevant = mission.spot[i].relevant;
+      const isSelected = selected.has(i);
+      if (isRelevant && isSelected) chip.classList.add("spot-correct");
+      else if (isRelevant && !isSelected) { chip.classList.add("spot-missed"); allCorrect = false; }
+      else if (!isRelevant && isSelected) { chip.classList.add("spot-wrong"); allCorrect = false; }
+    });
+    feedback.innerHTML = allCorrect
+      ? `<span class="feedback-good">✓ Nice — those are exactly the numbers you need.</span>`
+      : `<span class="feedback-retry">Green = spot on, amber = you missed one, red = that one's a distractor.</span>`;
+    logAttempt(mission.id, "spot", { correct: allCorrect });
+    checkBtn.disabled = true; checkBtn.style.opacity = "0.5";
+    body.appendChild(mkBtn("Done →", onNext));
+  }, true);
+  body.appendChild(checkBtn);
+}
+
+function renderCheckStage(body, mission, onNext) {
+  body.innerHTML = `<p class="stage-text">${mission.checkPrompt.question}</p>`;
+  const choiceWrap = document.createElement("div");
+  choiceWrap.className = "choice-list";
+  const feedback = document.createElement("div");
+  feedback.className = "challenge-feedback";
+  let answered = false;
+  mission.checkPrompt.choices.forEach((choiceText, i) => {
+    const cbtn = document.createElement("button");
+    cbtn.className = "choice-btn";
+    cbtn.textContent = choiceText;
+    cbtn.onclick = () => {
+      if (answered) return;
+      answered = true;
+      const correct = i === mission.checkPrompt.correctIndex;
+      Array.from(choiceWrap.children).forEach(b => b.disabled = true);
+      choiceWrap.children[mission.checkPrompt.correctIndex].classList.add("choice-selected");
+      feedback.innerHTML = correct
+        ? `<span class="feedback-good">✓ Good estimate — let's see if the exact answer matches.</span>`
+        : `<span class="feedback-retry">Not quite — but an estimate is just a first guess. Let's calculate exactly.</span>`;
+      logAttempt(mission.id, "check", { correct });
+      body.appendChild(mkBtn("Done →", onNext));
+    };
+    choiceWrap.appendChild(cbtn);
+  });
+  body.appendChild(choiceWrap);
+  body.appendChild(feedback);
+}
+
+function renderReflectionStage(body, onNext) {
+  const list = document.createElement("div");
+  list.className = "mark-box";
+  CHECKLIST.forEach(text => {
+    const row = document.createElement("label");
+    row.className = "mark-row";
+    row.innerHTML = `<input type="checkbox"><span>${text}</span>`;
+    list.appendChild(row);
+  });
+  body.appendChild(list);
+  body.appendChild(mkBtn("Done →", onNext));
+}
 
 // Shared tool definitions for the Problem Solving Toolbox stage.
 const TOOLS = {
@@ -5910,39 +6814,6 @@ function renderStrategyRaceStage(body, mission, onNext) {
   body.appendChild(feedback);
 }
 
-// Missions can opt into extra stages:
-// - `toolChoice` inserts a Toolbox stage between Singapore Thinking and Draw It
-// - `strategies` inserts a Strategy Race stage between Cambridge Writing and Boss Challenge
-// Both can be present on the same mission.
-function getStages(mission) {
-  let stages = STAGE_LABELS.slice();
-  if (mission.spot) {
-    const thinkIdx = stages.findIndex(s => s.id === "thinking");
-    stages.splice(thinkIdx, 0, { id: "spot", icon: "🔍", label: "Spot the Numbers" });
-  }
-  if (mission.explainIt) {
-    const drawIdx = stages.findIndex(s => s.id === "draw");
-    stages.splice(drawIdx + 1, 0, { id: "explainIt", icon: "💬", label: "Explain It" });
-  }
-  if (mission.toolChoice) {
-    const drawIdx = stages.findIndex(s => s.id === "draw");
-    stages.splice(drawIdx, 0, { id: "toolbox", icon: "🧰", label: "Toolbox" });
-  }
-  if (mission.strategies) {
-    const challengeIdx = stages.findIndex(s => s.id === "challenge");
-    stages.splice(challengeIdx, 0, { id: "strategyRace", icon: "🏁", label: "Strategy Race" });
-  }
-  if (mission.checkPrompt) {
-    const challengeIdx = stages.findIndex(s => s.id === "challenge");
-    stages.splice(challengeIdx, 0, { id: "check", icon: "🎯", label: "Check" });
-  }
-  if (mission.explainTemplate && !mission.explainIt) {
-    const challengeIdx = stages.findIndex(s => s.id === "challenge");
-    stages.splice(challengeIdx + 1, 0, { id: "explain", icon: "💬", label: "Explain" });
-  }
-  return stages;
-}
-
 function renderExplainItStage(body, mission, onNext) {
     const ei = mission.explainIt;
     body.innerHTML = `<p class="stage-text">${ei.prompt}</p>`;
@@ -6004,6 +6875,7 @@ function renderExplainItStage(body, mission, onNext) {
       if (allDone) {
         feedback.innerHTML = `<span class="feedback-good">✓ Nice — you explained it like a real mission scientist!</span>`;
         checkBtn.disabled = true; checkBtn.style.opacity = "0.5";
+        body.appendChild(renderJobRecap(mission));
         body.appendChild(mkBtn("Next →", () => onNext()));
       } else if (ei.hintSequence && ei.hintSequence[hintIdx]) {
         feedback.innerHTML = `<span class="feedback-retry">💡 ${ei.hintSequence[hintIdx]}</span>`;
@@ -6022,481 +6894,12 @@ function getMissionIcon(mission) {
   return firstToken;
 }
 
-function renderMissionStage(box, mission, world) {
-  box.innerHTML = "";
-  const stages = getStages(mission);
-  const s = stages[missionStage];
-  const stageId = s.id;
-  const heading = document.createElement("div");
-  heading.className = "stage-heading-big";
-  heading.textContent = `${s.icon} ${s.label}`;
-  box.appendChild(heading);
-
-  const body = document.createElement("div");
-  body.className = "stage-body";
-
-  if (stageId === "warmup") {
-    const icon = getMissionIcon(mission);
-    body.innerHTML = (icon ? `<div class="warmup-visual">${icon}</div>` : "") + `<p class="stage-text">${mission.warmup}</p>`;
-    const btn = mkBtn("I'm ready →", () => nextStage(box, mission, world));
-    body.appendChild(btn);
-  } else if (stageId === "spot") {
-    body.innerHTML = `<p class="stage-text">${mission.warmup}</p><p class="stage-subtext">Tap the numbers you actually need to solve this:</p>`;
-    const chipWrap = document.createElement("div");
-    chipWrap.className = "chip-row";
-    const selected = new Set();
-    let locked = false;
-    mission.spot.forEach((item, i) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "spot-chip";
-      chip.textContent = item.text;
-      chip.onclick = () => {
-        if (locked) return;
-        if (selected.has(i)) { selected.delete(i); chip.classList.remove("spot-selected"); }
-        else { selected.add(i); chip.classList.add("spot-selected"); }
-      };
-      chipWrap.appendChild(chip);
-    });
-    body.appendChild(chipWrap);
-    const feedback = document.createElement("div");
-    feedback.className = "challenge-feedback";
-    body.appendChild(feedback);
-    const checkBtn = mkBtn("Check my picks", () => {
-      locked = true;
-      let allCorrect = true;
-      Array.from(chipWrap.children).forEach((chip, i) => {
-        chip.classList.remove("spot-selected");
-        const isRelevant = mission.spot[i].relevant;
-        const isSelected = selected.has(i);
-        if (isRelevant && isSelected) chip.classList.add("spot-correct");
-        else if (isRelevant && !isSelected) { chip.classList.add("spot-missed"); allCorrect = false; }
-        else if (!isRelevant && isSelected) { chip.classList.add("spot-wrong"); allCorrect = false; }
-      });
-      feedback.innerHTML = allCorrect
-        ? `<span class="feedback-good">✓ Nice — those are exactly the numbers you need.</span>`
-        : `<span class="feedback-retry">Green = spot on, amber = you missed one, red = that one's a distractor.</span>`;
-      logAttempt(mission.id, "spot", { correct: allCorrect });
-      checkBtn.disabled = true; checkBtn.style.opacity = "0.5";
-      body.appendChild(mkBtn("Next →", () => nextStage(box, mission, world)));
-    }, true);
-    body.appendChild(checkBtn);
-  } else if (stageId === "thinking") {
-    body.innerHTML = `<p class="stage-text">${mission.thinking.prompt}</p>`;
-    if (mission.picture) body.appendChild(renderPicture(mission.picture));
-    const choiceWrap = document.createElement("div");
-    choiceWrap.className = "choice-list";
-    const nextBtn = mkBtn("Next →", () => nextStage(box, mission, world));
-    nextBtn.disabled = true;
-    mission.thinking.choices.forEach(choiceText => {
-      const cbtn = document.createElement("button");
-      cbtn.className = "choice-btn";
-      cbtn.textContent = choiceText;
-      cbtn.onclick = () => {
-        choiceWrap.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("choice-selected"));
-        cbtn.classList.add("choice-selected");
-        nextBtn.disabled = false;
-      };
-      choiceWrap.appendChild(cbtn);
-    });
-    body.appendChild(choiceWrap);
-    body.appendChild(nextBtn);
-  } else if (stageId === "toolbox") {
-    renderToolboxStage(body, mission, () => nextStage(box, mission, world));
-  } else if (stageId === "draw") {
-    if (mission.picture && mission.picture.type === "buildSteps") {
-      renderBuildStepsInteractive(body, mission.picture, () => nextStage(box, mission, world));
-    } else {
-      body.appendChild(renderPicture(mission.picture));
-      body.appendChild(mkBtn("Next →", () => nextStage(box, mission, world)));
-    }
-  } else if (stageId === "explainIt") {
-    renderExplainItStage(body, mission, () => nextStage(box, mission, world));
-  } else if (stageId === "translate") {
-    const alg = document.createElement("div");
-    alg.className = "algebra-line";
-    alg.textContent = mission.algebra;
-    body.appendChild(alg);
-    body.appendChild(mkBtn("Next →", () => nextStage(box, mission, world)));
-  } else if (stageId === "writing") {
-    const scroll = document.createElement("div");
-    scroll.className = "scroll-box";
-    mission.working.forEach(line => {
-      const l = document.createElement("div");
-      l.className = "working-line";
-      l.textContent = line;
-      scroll.appendChild(l);
-    });
-    body.appendChild(scroll);
-    body.appendChild(mkBtn("Next →", () => nextStage(box, mission, world)));
-  } else if (stageId === "strategyRace") {
-    renderStrategyRaceStage(body, mission, () => nextStage(box, mission, world));
-  } else if (stageId === "check") {
-    body.innerHTML = `<p class="stage-text">${mission.checkPrompt.question}</p>`;
-    const choiceWrap = document.createElement("div");
-    choiceWrap.className = "choice-list";
-    const feedback = document.createElement("div");
-    feedback.className = "challenge-feedback";
-    let answered = false;
-    mission.checkPrompt.choices.forEach((choiceText, i) => {
-      const cbtn = document.createElement("button");
-      cbtn.className = "choice-btn";
-      cbtn.textContent = choiceText;
-      cbtn.onclick = () => {
-        if (answered) return;
-        answered = true;
-        const correct = i === mission.checkPrompt.correctIndex;
-        Array.from(choiceWrap.children).forEach(b => b.disabled = true);
-        choiceWrap.children[mission.checkPrompt.correctIndex].classList.add("choice-selected");
-        feedback.innerHTML = correct
-          ? `<span class="feedback-good">✓ Good estimate — let's see if the exact answer matches.</span>`
-          : `<span class="feedback-retry">Not quite — but an estimate is just a first guess. Let's calculate exactly.</span>`;
-        logAttempt(mission.id, "check", { correct });
-        body.appendChild(mkBtn("Next →", () => nextStage(box, mission, world)));
-      };
-      choiceWrap.appendChild(cbtn);
-    });
-    body.appendChild(choiceWrap);
-    body.appendChild(feedback);
-  } else if (stageId === "challenge") {
-    body.innerHTML = `<p class="stage-text">${mission.challenge.prompt}</p>`;
-    attachScratchpad(body, mission.challenge.prompt, mission.picture && mission.picture.type === "line", false, world.id === 5);
-    const input = document.createElement("input");
-    input.type = "text"; input.className = "challenge-input"; input.placeholder = "Your answer";
-    body.appendChild(input);
-    const feedback = document.createElement("div");
-    feedback.className = "challenge-feedback";
-    body.appendChild(feedback);
-    const btnRow = document.createElement("div");
-    btnRow.className = "btn-row";
-    const checkBtn = mkBtn("Check", () => {
-      if (checkAnswer(input.value, mission.challenge.answer)) {
-        feedback.innerHTML = `<span class="feedback-good">✓ Correct! Great translation.</span>`;
-        logAttempt(mission.id, "challenge", { correct: true, usedHint: false });
-        setTimeout(() => nextStage(box, mission, world), 900);
-      } else {
-        feedback.innerHTML = `<span class="feedback-retry">${retryFeedback(input.value, mission.challenge.answer)}</span><span class="feedback-hint">🔍 Troubleshooting tip: ${mission.challenge.hint}</span>`;
-        logAttempt(mission.id, "challenge", { correct: false, usedHint: false });
-      }
-    });
-    const skipBtn = mkBtn("Show me the answer", () => {
-      input.value = mission.challenge.answer;
-      input.disabled = true;
-      feedback.innerHTML = `<span class="feedback-good">✓ Answer: ${mission.challenge.answer}</span><span class="feedback-hint">🔍 ${mission.challenge.hint}</span>`;
-      checkBtn.disabled = true; checkBtn.style.opacity = "0.5";
-      skipBtn.disabled = true; skipBtn.style.opacity = "0.5";
-      logAttempt(mission.id, "challenge", { correct: false, usedHint: true });
-      body.appendChild(mkBtn("Continue →", () => nextStage(box, mission, world)));
-    }, true);
-    btnRow.appendChild(checkBtn); btnRow.appendChild(skipBtn);
-    body.appendChild(btnRow);
-  } else if (stageId === "explain") {
-    const et = mission.explainTemplate;
-    body.innerHTML = `<p class="stage-text explain-sentence">${et.before} <span class="explain-blank" id="explain-blank-slot">___</span> ${et.after}</p>`;
-    const chipWrap = document.createElement("div");
-    chipWrap.className = "chip-row";
-    const feedback = document.createElement("div");
-    feedback.className = "challenge-feedback";
-    let answered = false;
-    et.blankOptions.forEach(optText => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "choice-chip";
-      chip.textContent = optText;
-      chip.onclick = () => {
-        if (answered) return;
-        const slot = body.querySelector("#explain-blank-slot");
-        slot.textContent = optText;
-        slot.classList.remove("explain-blank-correct", "explain-blank-wrong");
-        if (optText === et.correctBlank) {
-          answered = true;
-          chip.classList.add("choice-selected");
-          slot.classList.add("explain-blank-correct");
-          feedback.innerHTML = `<span class="feedback-good">✓ That's the explanation — nice scientific communication!</span>`;
-          logAttempt(mission.id, "explain", { correct: true });
-          body.appendChild(mkBtn("Next →", () => nextStage(box, mission, world)));
-        } else {
-          slot.classList.add("explain-blank-wrong");
-          feedback.innerHTML = `<span class="feedback-retry">Not quite — try another option.</span>`;
-          logAttempt(mission.id, "explain", { correct: false });
-        }
-      };
-      chipWrap.appendChild(chip);
-    });
-    body.appendChild(chipWrap);
-    body.appendChild(feedback);
-  } else if (stageId === "reflection") {
-    const list = document.createElement("div");
-    list.className = "mark-box";
-    CHECKLIST.forEach((text, i) => {
-      const row = document.createElement("label");
-      row.className = "mark-row";
-      row.innerHTML = `<input type="checkbox"><span>${text}</span>`;
-      list.appendChild(row);
-    });
-    body.appendChild(list);
-    body.appendChild(mkBtn("🎉 Complete Mission", () => {
-      if (!store.completedMissions.includes(mission.id)) {
-        store.completedMissions.push(mission.id);
-        saveStore();
-        addXP(mission.tier === "competition" ? 15 : 10);
-      }
-      goWorld(world.id);
-    }));
-  }
-  box.appendChild(body);
-}
-
-function nextStage(box, mission, world) {
-  missionStage++;
-  const stages = getStages(mission);
-  const wrap = box.closest(".mission-player");
-  wrap.querySelector(".mission-progress").innerHTML = stages.map((s, i) => `<span class="stage-dot${i <= missionStage ? " on" : ""}">${s.icon}</span>`).join("");
-  renderMissionStage(box, mission, world);
-}
-
 function mkBtn(label, onClick, secondary) {
   const btn = document.createElement("button");
   btn.className = "stage-btn" + (secondary ? " stage-btn-secondary" : "");
   btn.textContent = label;
   btn.onclick = onClick;
   return btn;
-}
-
-/* ---------- WORD PROBLEM MISSION (World 4) ---------- */
-
-function renderWordProblemMission(container, world) {
-  const mission = world.missions[activeMissionIndex];
-  const wrap = document.createElement("div");
-  wrap.className = "mission-player";
-  wrap.style.setProperty("--wcolor", world.color);
-  wrap.innerHTML = `<button class="back-btn" id="back-to-world">← ${world.name}</button>
-    <div class="mission-title">Word Problem ${activeMissionIndex + 1}</div>`;
-
-  const BASE_STAGES = [
-    { id: "read", icon: "📄", label: "Read It" },
-    { id: "numbers", icon: "🔍", label: "Find Numbers" },
-    { id: "keywords", icon: "🏷️", label: "Find Keywords" },
-    { id: "draw", icon: "🎨", label: "Draw Model" },
-    { id: "equation", icon: "🧩", label: "Equation" },
-    { id: "answer", icon: "✍", label: "Cambridge Answer" }
-  ];
-  function getWordProblemStages() {
-    let stages = BASE_STAGES.slice();
-    if (mission.toolChoice) {
-      const idx = stages.findIndex(s => s.id === "draw");
-      stages.splice(idx, 0, { id: "toolbox", icon: "🧰", label: "Toolbox" });
-    }
-    if (mission.explainIt) {
-      const idx = stages.findIndex(s => s.id === "draw");
-      stages.splice(idx + 1, 0, { id: "explainIt", icon: "💬", label: "Explain It" });
-    }
-    if (mission.strategies) {
-      const idx = stages.findIndex(s => s.id === "answer");
-      stages.splice(idx, 0, { id: "strategyRace", icon: "🏁", label: "Strategy Race" });
-    }
-    return stages;
-  }
-
-  wrap.innerHTML += `<div class="mission-progress">${getWordProblemStages().map((s, i) => `<span class="stage-dot${i <= missionStage ? " on" : ""}">${s.icon}</span>`).join("")}</div>`;
-
-  const box = document.createElement("div");
-  box.className = "stage-box";
-
-  function render() {
-    box.innerHTML = "";
-    const stages = getWordProblemStages();
-    const s = stages[missionStage];
-    const stageId = s.id;
-    const heading = document.createElement("div");
-    heading.className = "stage-heading-big";
-    heading.textContent = `${s.icon} ${s.label}`;
-    box.appendChild(heading);
-    const body = document.createElement("div");
-    body.className = "stage-body";
-
-    if (stageId === "read") {
-      body.innerHTML = (mission.icon ? `<div class="warmup-visual">${mission.icon}</div>` : "") + `<p class="stage-text">${escapeHtml(mission.text)}</p>`;
-      if (mission.picture) body.appendChild(renderPicture(mission.picture));
-      body.appendChild(mkBtn("Next →", advance));
-    } else if (stageId === "numbers") {
-      const nums = mission.text.match(/\d+/g) || [];
-      body.innerHTML = `<p class="stage-text">The important numbers in this problem are:</p><div class="chip-row">${nums.map(n => `<span class="num-chip">${n}</span>`).join("")}</div>`;
-      body.appendChild(mkBtn("Next →", advance));
-    } else if (stageId === "keywords") {
-      body.innerHTML = `<p class="stage-text kw-text">${highlightKeywords(mission.text)}</p><div class="kw-legend"><span class="kw-add">add</span><span class="kw-sub">subtract</span><span class="kw-mul">multiply</span><span class="kw-div">divide</span></div>`;
-      body.appendChild(mkBtn("Next →", advance));
-    } else if (stageId === "toolbox") {
-      renderToolboxStage(body, mission, advance);
-    } else if (stageId === "draw") {
-      body.appendChild(renderPicture(mission.picture));
-      body.appendChild(mkBtn("Next →", advance));
-    } else if (stageId === "explainIt") {
-      renderExplainItStage(body, mission, advance);
-    } else if (stageId === "equation") {
-      const alg = document.createElement("div");
-      alg.className = "algebra-line";
-      alg.textContent = mission.algebra;
-      body.appendChild(alg);
-      body.appendChild(mkBtn("Next →", advance));
-    } else if (stageId === "strategyRace") {
-      renderStrategyRaceStage(body, mission, advance);
-    } else if (stageId === "answer") {
-      const scroll = document.createElement("div");
-      scroll.className = "scroll-box";
-      mission.working.forEach(line => {
-        const l = document.createElement("div"); l.className = "working-line"; l.textContent = line;
-        scroll.appendChild(l);
-      });
-      const ans = document.createElement("div");
-      ans.className = "final-answer";
-      ans.textContent = mission.answer;
-      scroll.appendChild(ans);
-      body.appendChild(scroll);
-      body.appendChild(mkBtn("🎉 Complete Mission", () => {
-        if (!store.completedMissions.includes(mission.id)) {
-          store.completedMissions.push(mission.id);
-          saveStore(); addXP(10);
-        }
-        goWorld(world.id);
-      }));
-    }
-    box.appendChild(body);
-  }
-  function advance() {
-    missionStage++;
-    const stages = getWordProblemStages();
-    wrap.querySelector(".mission-progress").innerHTML = stages.map((s, i) => `<span class="stage-dot${i <= missionStage ? " on" : ""}">${s.icon}</span>`).join("");
-    render();
-  }
-
-  wrap.appendChild(box);
-  container.appendChild(wrap);
-  document.getElementById("back-to-world").onclick = () => goWorld(world.id);
-  render();
-}
-
-/* ---------- GRAND CHALLENGE MISSION (World 12) ---------- */
-
-function renderGrandChallengeMission(container, world) {
-  const mission = world.missions[activeMissionIndex];
-  const wrap = document.createElement("div");
-  wrap.className = "mission-player";
-  wrap.style.setProperty("--wcolor", world.color);
-  wrap.innerHTML = `<button class="back-btn" id="back-to-world">← ${world.name}</button>
-    <div class="mission-title">${mission.title}</div>`;
-
-  const BASE_STAGES = [
-    { id: "quest", icon: "📄", label: "The Quest" },
-    { id: "picture", icon: "🎨", label: "Picture / Bar Model" },
-    { id: "equation", icon: "🧩", label: "Equation" },
-    { id: "working", icon: "✍", label: "Working" },
-    { id: "answer", icon: "🏁", label: "Final Answer" },
-    { id: "selfcheck", icon: "⭐", label: "Self Check" }
-  ];
-  function getGrandChallengeStages() {
-    let stages = BASE_STAGES.slice();
-    if (mission.toolChoice) {
-      const idx = stages.findIndex(s => s.id === "picture");
-      stages.splice(idx, 0, { id: "toolbox", icon: "🧰", label: "Toolbox" });
-    }
-    if (mission.explainIt) {
-      const idx = stages.findIndex(s => s.id === "picture");
-      stages.splice(idx + 1, 0, { id: "explainIt", icon: "💬", label: "Explain It" });
-    }
-    if (mission.strategies) {
-      const idx = stages.findIndex(s => s.id === "answer");
-      stages.splice(idx, 0, { id: "strategyRace", icon: "🏁", label: "Strategy Race" });
-    }
-    return stages;
-  }
-
-  wrap.innerHTML += `<div class="mission-progress">${getGrandChallengeStages().map((s, i) => `<span class="stage-dot${i <= missionStage ? " on" : ""}">${s.icon}</span>`).join("")}</div>`;
-
-  const box = document.createElement("div");
-  box.className = "stage-box";
-
-  function render() {
-    box.innerHTML = "";
-    const stages = getGrandChallengeStages();
-    const s = stages[missionStage];
-    const stageId = s.id;
-    const heading = document.createElement("div");
-    heading.className = "stage-heading-big";
-    heading.textContent = `${s.icon} ${s.label}`;
-    box.appendChild(heading);
-    const body = document.createElement("div");
-    body.className = "stage-body";
-
-    if (stageId === "quest") {
-      const qIcon = getMissionIcon(mission);
-      body.innerHTML = (qIcon ? `<div class="warmup-visual">${qIcon}</div>` : "") + `<p class="stage-text">${escapeHtml(mission.text)}</p>`;
-      body.appendChild(mkBtn("Next →", advance));
-    } else if (stageId === "toolbox") {
-      renderToolboxStage(body, mission, advance);
-    } else if (stageId === "picture") {
-      if (mission.picture && mission.picture.type === "buildSteps") {
-        renderBuildStepsInteractive(body, mission.picture, advance);
-      } else {
-        body.appendChild(renderPicture(mission.picture));
-        body.appendChild(mkBtn("Next →", advance));
-      }
-    } else if (stageId === "explainIt") {
-      renderExplainItStage(body, mission, advance);
-    } else if (stageId === "equation") {
-      const alg = document.createElement("div");
-      alg.className = "algebra-line";
-      alg.textContent = mission.algebra;
-      body.appendChild(alg);
-      body.appendChild(mkBtn("Next →", advance));
-    } else if (stageId === "working") {
-      const scroll = document.createElement("div");
-      scroll.className = "scroll-box";
-      mission.working.forEach(line => {
-        const l = document.createElement("div"); l.className = "working-line"; l.textContent = line;
-        scroll.appendChild(l);
-      });
-      body.appendChild(scroll);
-      body.appendChild(mkBtn("Next →", advance));
-    } else if (stageId === "strategyRace") {
-      renderStrategyRaceStage(body, mission, advance);
-    } else if (stageId === "answer") {
-      const ans = document.createElement("div");
-      ans.className = "algebra-line";
-      ans.textContent = mission.answer;
-      body.appendChild(ans);
-      body.appendChild(mkBtn("Next →", advance));
-    } else if (stageId === "selfcheck") {
-      const list = document.createElement("div");
-      list.className = "mark-box";
-      CHECKLIST.forEach(text => {
-        const row = document.createElement("label");
-        row.className = "mark-row";
-        row.innerHTML = `<input type="checkbox"><span>${text}</span>`;
-        list.appendChild(row);
-      });
-      body.appendChild(list);
-      body.appendChild(mkBtn("🎉 Complete Quest", () => {
-        if (!store.completedMissions.includes(mission.id)) {
-          store.completedMissions.push(mission.id);
-          saveStore(); addXP(15);
-        }
-        goWorld(world.id);
-      }));
-    }
-    box.appendChild(body);
-  }
-  function advance() {
-    missionStage++;
-    const stages = getGrandChallengeStages();
-    wrap.querySelector(".mission-progress").innerHTML = stages.map((s, i) => `<span class="stage-dot${i <= missionStage ? " on" : ""}">${s.icon}</span>`).join("");
-    render();
-  }
-
-  wrap.appendChild(box);
-  container.appendChild(wrap);
-  document.getElementById("back-to-world").onclick = () => goWorld(world.id);
-  render();
 }
 
 /* ---------- BOSS BATTLE ---------- */
@@ -6526,13 +6929,13 @@ function renderBossBattle(container) {
 
   if (bossState.cleared) {
     box.innerHTML = `<div class="victory-box">
-      <div class="victory-title">🏆 ${world.id === 12 ? "Transfer Bridge Complete!" : "Victory!"}</div>
+      <div class="victory-title">🏆 ${world.id === 12 ? "Road Test Passed!" : "Inspection Passed!"}</div>
       <p class="stage-text">${world.id === 12
-        ? `You cleared ${boss.name} and completed the final transfer bridge into Cambridge Station — Princess Anna is rescued! 👸🎉`
-        : `You completed the transfer bridge and cleared ${boss.name}, earning a star for ${world.name}!`}</p>
-      <div class="victory-star">${world.id === 12 ? "👸" : "⭐"}</div>
+        ? `You cleared ${boss.name} and passed the final inspection — the last bus drives out of the garage! 🚌🎉`
+        : `You cleared ${boss.name} and passed the inspection, earning a wrench for ${world.name}!`}</p>
+      <div class="victory-star">${world.id === 12 ? "🚌" : "🔧"}</div>
     </div>`;
-    box.appendChild(mkBtn("Return to Atlas", goAtlas));
+    box.appendChild(mkBtn("Return to Garage", goAtlas));
   } else {
     const q = questions[bossState.qIndex];
     box.innerHTML = `<div class="boss-q-count">Question ${bossState.qIndex + 1} of ${questions.length}</div><div class="boss-cheer">${bossState.cheer || ""}</div><p class="stage-text boss-q">${q.prompt}</p>`;
@@ -6595,6 +6998,7 @@ function renderMap() {
   const container = document.getElementById("panel-map");
   container.innerHTML = "";
   if (screen === "atlas") renderAtlas(container);
+  else if (screen === "garage") renderGarage(container);
   else if (screen === "world") renderWorldDetail(container);
   else if (screen === "mission") renderMissionPlayer(container);
   else if (screen === "boss") renderBossBattle(container);
@@ -7127,20 +7531,21 @@ function renderNotebookList() {
    ================================================================ */
 
 function renderHero() {
-  document.getElementById("hero-level").textContent = heroLevel();
-  document.getElementById("hero-xp-fill").style.width = xpIntoLevel() + "%";
-  document.getElementById("hero-xp-label").textContent = `${xpIntoLevel()} / 100 XP to next level`;
+  const ri = rankInfo(coreDone());
+  document.getElementById("hero-level").textContent = ri.name;
+  document.getElementById("hero-xp-fill").style.width = ri.pct + "%";
+  document.getElementById("hero-xp-label").textContent = ri.next ? `${ri.left} more jobs to the next rank` : "Top rank reached!";
   document.getElementById("hero-total-xp").textContent = store.xp;
   document.getElementById("hero-missions").textContent = store.completedMissions.length;
 
-  const starsTotal = Object.values(store.worldStars).reduce((a, b) => a + b, 0);
+  const starsTotal = Object.values(store.worldStars).reduce((a, b) => a + b, 0) + (store.bonusWrenches || 0);
   document.getElementById("hero-stars").textContent = starsTotal;
 
   const badgeGrid = document.getElementById("hero-badges");
   badgeGrid.innerHTML = "";
   const clearedWorlds = WORLDS.filter(w => (store.worldStars[w.id] || 0) >= 1);
   if (clearedWorlds.length === 0) {
-    badgeGrid.innerHTML = `<p class="empty-note">No badges yet — clear a World Boss to earn your first one!</p>`;
+    badgeGrid.innerHTML = `<p class="empty-note">No badges yet — pass an Inspection Day to earn your first one!</p>`;
   } else {
     clearedWorlds.forEach(w => {
       const b = document.createElement("div");
@@ -7266,6 +7671,7 @@ function switchTab(tab) {
   document.getElementById("nav-" + tab).classList.add("active");
   window.scrollTo(0, 0);
   if (tab === "hero") renderHero();
+  if (tab === "shop") renderShop();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
