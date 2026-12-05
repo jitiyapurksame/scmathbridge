@@ -1296,7 +1296,7 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 
 <script>
 /* ================================================================
-   MATH MISSION BRIDGE — Mission Control Edition (Singapore → Cambridge)
+   MATH MISSION BRIDGE — Bus Garage Edition (Singapore → Cambridge)
    ================================================================ */
 
 /* ---------- KEYWORD DICTIONARY (for Word Problem Translator) ---------- */
@@ -1360,7 +1360,7 @@ const WORLDS = [
     missions: [
       {
         id: "1-1", title: "🚀 499 Bolts + 87 More",
-        warmup: "Mission Control has already fitted 499 bolts into the rocket's hull. The crew is adding 87 more today. Try 499 + 87 in your head — give yourself 10 seconds before you look at the trick.",
+        warmup: "The garage office has already fitted 499 bolts into the bus body. The mechanics are adding 87 more today. Try 499 + 87 in your head — give yourself 10 seconds before you look at the trick.",
         thinking: { prompt: "In Singapore Math you might round 499 up to 500 to make it friendly, then fix it after. Which way would you think about it?", choices: ["Round 499 up to 500, then take away 1 at the end", "Add the numbers directly without rounding", "Count up from 499 one by one"] },
         picture: {
           type: "buildSteps",
@@ -1451,7 +1451,7 @@ const WORLDS = [
       },
       {
         id: "1-4", title: "🚀 25 × 4 × 17 — Panel Bolt Rows",
-        warmup: "A hull panel has 25 rows of bolts, 4 bolts per row, repeated across 17 panels. Multiplication can be done in any order — which two of these numbers make a really friendly pair?",
+        warmup: "A body panel has 25 rows of bolts, 4 bolts per row, repeated across 17 panels. Multiplication can be done in any order — which two of these numbers make a really friendly pair?",
         thinking: { prompt: "25 × 4 is a well-known friendly pair. What does it equal?", choices: ["Multiply 25 × 4 first because it's a friendly pair", "Multiply in the order given: 25 × 4 × 17 straight through", "Multiply 4 × 17 first"] },
         picture: {
           type: "buildSteps",
@@ -1515,8 +1515,8 @@ const WORLDS = [
         strategyRace: { prompt: "Which method gets to the answer in the fewest steps?", correctId: "s1" }
       },
       {
-        id: "1-6", title: "🚀 234 + 152 Crew Boarding",
-        warmup: "234 crew members board through the forward airlock, 152 through the aft airlock. Break both numbers into hundreds, tens, and ones before adding.",
+        id: "1-6", title: "🚀 234 + 152 Passengers Boarding",
+        warmup: "234 passengers board through the front door, 152 through the back door. Break both numbers into hundreds, tens, and ones before adding.",
         thinking: { prompt: "234 + 152 — what's a clear way to add using place value?", choices: ["Add hundreds, then tens, then ones, and combine", "Add the numbers right to left without separating place value", "Round both numbers first"] },
         toolChoice: {
           prompt: "Which tool helps you keep hundreds, tens, and ones organised?",
@@ -1546,7 +1546,7 @@ const WORLDS = [
         },
         algebra: "234 + 152 = (200+100) + (30+50) + (4+2)",
         working: ["234 + 152", "= (200 + 100) + (30 + 50) + (4 + 2)", "= 300 + 80 + 6", "= 386"],
-        challenge: { prompt: "Your turn: 341 crew members + 226 more crew members = ?", answer: "567", hint: "300+200, 40+20, 1+6" }
+        challenge: { prompt: "Your turn: 341 passengers + 226 more passengers = ?", answer: "567", hint: "300+200, 40+20, 1+6" }
       },
       {
         id: "1-7", title: "🍄 98 Coins × 5 Levels",
@@ -1678,9 +1678,9 @@ const WORLDS = [
     tagline: "Jump strategy & negative numbers → charting positions above and below the flight path",
     missions: [
       {
-        id: "2-1", title: "🛰️ A Probe Rises from the Crater",
-        warmup: "A rover probe is surveying a deep crater on the Moon. Imagine a number line running from the crater floor up to the surface.",
-        thinking: { prompt: "The probe is at −5 m and rises to 8 m. Which direction does it jump, and how far?", choices: ["Count the jump from −5 up to 8 on the number line", "Add −5 and 8 together without thinking about direction", "Subtract 8 from −5"] },
+        id: "2-1", title: "🛰️ A Lift Rises from the Pit",
+        warmup: "A service lift is rising from the bottom of a deep inspection pit up to the garage floor. Imagine a number line running from the pit floor up to the ground.",
+        thinking: { prompt: "The lift is at −5 m and rises to 8 m. Which direction does it jump, and how far?", choices: ["Count the jump from −5 up to 8 on the number line", "Add −5 and 8 together without thinking about direction", "Subtract 8 from −5"] },
         toolChoice: {
           prompt: "Which tool helps you find the distance of the jump?",
           options: ["draw_diagram", "work_backward", "guess_check"],
@@ -1688,7 +1688,7 @@ const WORLDS = [
         },
         picture: { type: "line", from: -5, to: 8, min: -8, max: 10 },
         explainIt: {
-          prompt: "You just used the number line to find how far the probe rose. Explain how you found the distance between −5 m and 8 m.",
+          prompt: "You just used the number line to find how far the lift rose. Explain how you found the distance between −5 m and 8 m.",
           markPoints: [
             { terms: ["jump", "distance", "count"], label: "counting the jump" },
             { terms: ["negative", "positive", "sign", "opposite direction"], label: "crossing zero" }
@@ -1700,11 +1700,11 @@ const WORLDS = [
         },
         algebra: "distance = 8 − (−5)",
         working: ["distance risen = 8 − (−5)", "= 8 + 5", "= 13 m"],
-        challenge: { prompt: "Your turn: a probe at −12 m rises to 3 m. How far did it rise?", answer: "15", hint: "3 − (−12)" }
+        challenge: { prompt: "Your turn: a lift at −12 m rises to 3 m. How far did it rise?", answer: "15", hint: "3 − (−12)" }
       },
       {
-        id: "2-2", title: "☄️ Comet Surface Temperature Drop",
-        warmup: "A comet's surface temperature starts at 0°C in sunlight, then drops sharply as it moves into shadow. Start at 0 on the number line.",
+        id: "2-2", title: "☄️ Night Temperature Drop",
+        warmup: "The temperature in the garage yard starts at 0°C, then drops sharply as night falls. Start at 0 on the number line.",
         thinking: { prompt: "The temperature starts at 0°C and drops 3°C. Which way do you jump?", choices: ["Start at 0 and move 3 steps left", "Start at 0 and move 3 steps right", "Add 3 to 0"] },
         picture: { type: "line", from: 0, to: -3, min: -6, max: 6 },
         explainIt: {
@@ -1720,7 +1720,7 @@ const WORLDS = [
         },
         algebra: "0 − 3 = x",
         working: ["0 − 3 = x", "x = −3°C"],
-        challenge: { prompt: "Your turn: the surface starts at 2°C and drops 7°C as the comet moves into shadow. What is the new temperature?", answer: "-5", hint: "2 − 7" }
+        challenge: { prompt: "Your turn: the yard starts at 2°C and drops 7°C as night falls. What is the new temperature?", answer: "-5", hint: "2 − 7" }
       },
       {
         id: "2-3", title: "🧪 Freezer Test, Two Cool-Downs",
@@ -1765,7 +1765,7 @@ const WORLDS = [
         },
         algebra: "distance = 5 − (−3)",
         working: ["distance = 5 − (−3)", "= 5 + 3", "= 8"],
-        challenge: { prompt: "Your turn: find the distance between the pipe at −6 and the star at 2.", answer: "8", hint: "2 − (−6)" }
+        challenge: { prompt: "Your turn: find the distance between the pipe at −6 and the lamp at 2.", answer: "8", hint: "2 − (−6)" }
       }
     ],
     boss: {
@@ -1773,8 +1773,8 @@ const WORLDS = [
       questions: [
         { prompt: "−4 + 9 = ?", answer: "5" },
         { prompt: "6 − 10 = ?", answer: "-4" },
-        { prompt: "A lift on the space station goes from deck −2 to deck 5. How many decks did it rise?", answer: "7" },
-        { prompt: "Find the distance between the crater floor at −5 m and the surface marker at 4 m.", answer: "9" }
+        { prompt: "A lift in the garage tower goes from floor −2 to floor 5. How many floors did it rise?", answer: "7" },
+        { prompt: "Find the distance between the pit floor at −5 m and the ground marker at 4 m.", answer: "9" }
       ]
     }
   },
@@ -1855,7 +1855,7 @@ const WORLDS = [
       },
       {
         id: "3-4", title: "🚀 Fuel Bay — Ratio 1 : 2",
-        warmup: "The rocket has two fuel tanks. Tank B always burns twice the fuel of Tank A — that's a ratio bar: 1 box and 2 boxes.",
+        warmup: "The bus has two fuel tanks. Tank B always burns twice the fuel of Tank A — that's a ratio bar: 1 box and 2 boxes.",
         thinking: { prompt: "Step 1 is just the drawing. Tank A and Tank B share 36 tonnes of fuel in ratio 1 : 2. What's your first move?", choices: ["Draw 1 box for Tank A and 2 boxes for Tank B, then share 36 tonnes across all 3 boxes", "Split 36 exactly in half", "Multiply 36 by 2"] },
         toolChoice: {
           prompt: "Which tool turns this fuel ratio into real tonnes?",
@@ -1879,28 +1879,28 @@ const WORLDS = [
         challenge: { prompt: "Your turn, engineer: two fuel tanks are in ratio 1 : 3, total 48 tonnes. Find the smaller tank (tonnes).", answer: "12", hint: "4x = 48" }
       },
       {
-        id: "3-5", title: "🚀 Module Count — 'more than'",
-        warmup: "Not every bar is a multiple. Sometimes one module just has a fixed number of extra bunks — same length bar, plus a chunk.",
-        thinking: { prompt: "The crew module has 45 bunks. The science module has 18 more bunks than the crew module. Step 1: how do you draw the science module's bar?", choices: ["Draw it the same length as the crew module's bar, plus an extra 18-bunk chunk", "Draw it exactly 18 units long", "Draw it twice as long as the crew module"] },
-        picture: { type: "bar", bars: [{ label: "crew mod.", units: 1, color: "sg", plusNumber: 0 }, { label: "science mod.", units: 1, color: "cam", plusNumber: 18 }], totalLabel: "crew mod. = 45" },
+        id: "3-5", title: "🚀 Garage Count — 'more than'",
+        warmup: "Not every bar is a multiple. Sometimes one garage just has a fixed number of extra bays — same length bar, plus a chunk.",
+        thinking: { prompt: "The front garage has 45 parking bays. The back garage has 18 more bays than the front garage. Step 1: how do you draw the back garage's bar?", choices: ["Draw it the same length as the front garage's bar, plus an extra 18-bay chunk", "Draw it exactly 18 units long", "Draw it twice as long as the front garage"] },
+        picture: { type: "bar", bars: [{ label: "front", units: 1, color: "sg", plusNumber: 0 }, { label: "back", units: 1, color: "cam", plusNumber: 18 }], totalLabel: "front = 45" },
         explainIt: {
-          prompt: "Explain how the bar showed the 'more than' relationship between the two modules.",
+          prompt: "Explain how the bar showed the 'more than' relationship between the two garages.",
           markPoints: [
             { terms: ["same length", "extra", "more than", "plus"], label: "same bar plus extra" },
             { terms: ["add", "18", "chunk"], label: "adding the extra amount" }
           ],
           hintSequence: [
-            "Try mentioning that the science module's bar is the same length as the crew module's, plus an extra chunk.",
-            "Now mention that you added the extra amount to find the science module's total."
+            "Try mentioning that the back garage's bar is the same length as the front garage's, plus an extra chunk.",
+            "Now mention that you added the extra amount to find the back garage's total."
           ]
         },
-        algebra: "science mod. = 45 + 18",
-        working: ["crew mod. = 45", "science mod. = crew mod. + 18", "science mod. = 45 + 18", "science mod. = 63 bunks"],
+        algebra: "back = 45 + 18",
+        working: ["front = 45", "back = front + 18", "back = 45 + 18", "back = 63 bays"],
         challenge: { prompt: "Your turn: the cargo bay stores 32 crates. The supply bay stores 15 more crates than the cargo bay. How many in the supply bay?", answer: "47", hint: "32 + 15" }
       },
       {
         id: "3-6", title: "🧪 Coolant Mix — Three-part ratio bar",
-        warmup: "Not every bar splits into just two parts. Mission Control's chief engineer mixes coolant from 3 chemicals — that's a 3-part bar.",
+        warmup: "Not every bar splits into just two parts. The garage's chief engineer mixes coolant from 3 chemicals — that's a 3-part bar.",
         thinking: { prompt: "100 litres of coolant are mixed in the ratio 2 : 3 : 5 (water : glycol : additive). Step 1: what do you find first?", choices: ["Add 2 + 3 + 5 to find the total number of boxes first", "Just divide 100 by 3 (the number of chemicals)", "Multiply 2 × 3 × 5"] },
         toolChoice: {
           prompt: "Three ingredients instead of two — which tool helps you organise the mix?",
@@ -1966,7 +1966,7 @@ const WORLDS = [
       },
       {
         id: "4-2", icon: "🧪",
-        text: "A rocket's coolant tank holds 60 litres of water. After 25 litres are used to cool the engines, how many litres remain?",
+        text: "A bus's coolant tank holds 60 litres of water. After 25 litres are used to cool the engines, how many litres remain?",
         picture: { type: "bar", bars: [{ label: "tank", units: 1, color: "sg", plusNumber: null }], totalLabel: "60 litres, 25 used" },
         explainIt: {
           prompt: "You just built the bar model below. Now explain it in your own words — how did the bar help you find how many litres remain?",
@@ -2056,7 +2056,7 @@ const WORLDS = [
       questions: [
         { prompt: "\"Twice as many\" means multiply by...?", answer: "2" },
         { prompt: "\"Altogether\" is usually a clue to which operation? (add/subtract)", answer: "add" },
-        { prompt: "A cargo hold has 90 crates, some are unloaded, 34 remain. How many were unloaded?", answer: "56" },
+        { prompt: "A parts store has 90 crates, some are unloaded, 34 remain. How many were unloaded?", answer: "56" },
         { prompt: "Three engineers share 45 bolts equally. How many each?", answer: "15" }
       ]
     }
@@ -2087,24 +2087,24 @@ const WORLDS = [
         challenge: { prompt: "Your turn: a row has 5 equal blocks, 2 are hit. What fraction is that?", answer: "2/5", hint: "shaded parts / total parts" }
       },
       {
-        id: "5-2", title: "🚀 3/4 of the Crew (60 Astronauts) On Duty",
-        warmup: "If 3 boxes out of 4 equal boxes = 60 astronauts on duty, what does 1 box equal?",
+        id: "5-2", title: "🚀 3/4 of the Team (60 Mechanics) On Duty",
+        warmup: "If 3 boxes out of 4 equal boxes = 60 mechanics on duty, what does 1 box equal?",
         thinking: { prompt: "Find the value of 1 part first, then the whole bar. What's the best order?", choices: ["Find what 1 part is worth first, then find all 4 parts", "Multiply 60 by 3/4", "Divide 60 by 4 only"] },
         picture: { type: "bar", bars: [{ label: "", units: 4, color: "sg", shaded: 3 }], totalLabel: "3 parts = 60" },
         explainIt: {
-          prompt: "You just built the bar model below. Now explain it in your own words — how did the boxes help you find the whole crew from the 60 on duty?",
+          prompt: "You just built the bar model below. Now explain it in your own words — how did the boxes help you find the whole team from the 60 on duty?",
           markPoints: [
             { terms: ["1 part", "one part", "one box", "1 box", "each box", "unit"], label: "finding 1 part" },
             { terms: ["multiply", "times", "all 4", "four boxes", "whole", "total"], label: "scaling up to the whole" }
           ],
           hintSequence: [
             "Try mentioning that you worked out what 1 part (1 box) is worth by dividing 60 by 3.",
-            "Now mention that you multiplied 1 part by 4 to get the whole crew."
+            "Now mention that you multiplied 1 part by 4 to get the whole team."
           ]
         },
         algebra: "(3/4)x = 60",
-        working: ["3 parts = 60", "1 part = 60 ÷ 3 = 20", "4 parts (whole crew) = 20 × 4 = 80"],
-        challenge: { prompt: "Your turn: 2/5 of the crew is 40 astronauts. Find the total crew.", answer: "100", hint: "1 part = 40 ÷ 2, then × 5" },
+        working: ["3 parts = 60", "1 part = 60 ÷ 3 = 20", "4 parts (whole team) = 20 × 4 = 80"],
+        challenge: { prompt: "Your turn: 2/5 of the team is 40 mechanics. Find the total team.", answer: "100", hint: "1 part = 40 ÷ 2, then × 5" },
         strategies: [
           { id: "s1", label: "Unitary method: find 1 part, then the whole", steps: ["60 ÷ 3 = 20 (1 part)", "20 × 4 = 80 (whole)"], opCount: 2 },
           { id: "s2", label: "Multiply by the reciprocal (4/3)", steps: ["60 × 4/3", "= 240/3", "= 80"], opCount: 3 },
@@ -2158,9 +2158,9 @@ const WORLDS = [
         challenge: { prompt: "Your turn: 2/7 + 3/7 = ?", answer: "5/7", hint: "Add just the top numbers." }
       },
       {
-        id: "5-5", title: "🚀 Equivalent Fractions — Escape Pod Capacity",
-        warmup: "The same fraction of escape pod capacity, split into a different number of equal seats.",
-        thinking: { prompt: "1/2 of an escape pod's capacity is the same amount as how many quarters?", choices: ["Cut each half into 2, so 1/2 = 2/4", "1/2 is always smaller than any quarter amount", "1/2 can't be written any other way"] },
+        id: "5-5", title: "🚀 Equivalent Fractions — Bus Capacity",
+        warmup: "The same fraction of a bus's capacity, split into a different number of equal seats.",
+        thinking: { prompt: "1/2 of a bus's capacity is the same amount as how many quarters?", choices: ["Cut each half into 2, so 1/2 = 2/4", "1/2 is always smaller than any quarter amount", "1/2 can't be written any other way"] },
         picture: { type: "bar", bars: [{ label: "1/2", units: 2, color: "sg", shaded: 1 }, { label: "2/4", units: 4, color: "cam", shaded: 2 }], totalLabel: "" },
         explainIt: {
           prompt: "You just built the bar model below. Now explain it in your own words — how did the two bars show that 1/2 and 2/4 are equal?",
@@ -2184,7 +2184,7 @@ const WORLDS = [
         { prompt: "5/8 of 40 coins = ?", answer: "25" },
         { prompt: "Write 11/3 as a mixed number (e.g. 3 2/3)", answer: "3 2/3" },
         { prompt: "1/2 + 1/4 = ? (as a fraction, e.g. 3/4)", answer: "3/4" },
-        { prompt: "3/5 of the crew is 24 astronauts. Find the total crew.", answer: "40" }
+        { prompt: "3/5 of the team is 24 mechanics. Find the total team.", answer: "40" }
       ]
     }
   },
@@ -2219,41 +2219,41 @@ const WORLDS = [
         challenge: { prompt: "Your turn: two piranha plant pipes drop coins in ratio 2 : 5, total 63 coins. Find the smaller pipe's coins.", answer: "18", hint: "2x + 5x = 63" }
       },
       {
-        id: "6-2", title: "⚙️ Thruster Fuel Mix — Scaling Up", 
-        warmup: "Mission Control's engineer has a fuel formula for 4 thrusters, but the rocket just added more thrusters. Time to scale the recipe.",
-        thinking: { prompt: "If 4 thrusters need 200 kg of fuel, what should you find first?", choices: ["Find how much 1 thruster needs first, then multiply by 10", "Multiply 200 by 10 directly", "Divide 200 by 10"] },
+        id: "6-2", title: "⚙️ Engine Fuel Mix — Scaling Up", 
+        warmup: "The garage engineer has a fuel formula for 4 engines, but the workshop just added more engines. Time to scale the recipe.",
+        thinking: { prompt: "If 4 engines need 200 kg of fuel, what should you find first?", choices: ["Find how much 1 engine needs first, then multiply by 10", "Multiply 200 by 10 directly", "Divide 200 by 10"] },
         picture: {
           type: "buildSteps",
-          given: "4 thrusters → 200 kg",
+          given: "4 engines → 200 kg",
           steps: [
-            { prompt: "How much fuel does 1 thruster need? 200 ÷ 4 = ?", answer: "50", note: "the fuel for one thruster" },
-            { prompt: "Now scale up to 10 thrusters: 50 × 10 = ?", answer: "500" }
+            { prompt: "How much fuel does 1 engine need? 200 ÷ 4 = ?", answer: "50", note: "the fuel for one engine" },
+            { prompt: "Now scale up to 10 engines: 50 × 10 = ?", answer: "500" }
           ]
         },
         explainIt: {
-          prompt: "You just built the model below. Now explain it in your own words — how did finding the fuel for 1 thruster first help you work out 10 thrusters?",
+          prompt: "You just built the model below. Now explain it in your own words — how did finding the fuel for 1 engine first help you work out 10 engines?",
           markPoints: [
-            { terms: ["1 thruster", "one thruster", "each thruster", "unit", "divided", "divide"], label: "finding 1 thruster" },
-            { terms: ["multiply", "multiplied", "times", "scale", "scaled", "10 thrusters"], label: "scaling up" }
+            { terms: ["1 engine", "one engine", "each engine", "unit", "divided", "divide"], label: "finding 1 engine" },
+            { terms: ["multiply", "multiplied", "times", "scale", "scaled", "10 engines"], label: "scaling up" }
           ],
           hintSequence: [
-            "Try mentioning that you first worked out how much fuel 1 thruster needs by dividing.",
-            "Now mention that you multiplied that amount to scale up to 10 thrusters."
+            "Try mentioning that you first worked out how much fuel 1 engine needs by dividing.",
+            "Now mention that you multiplied that amount to scale up to 10 engines."
           ]
         },
         algebra: "200 ÷ 4 × 10",
-        working: ["1 thruster needs 200 ÷ 4 = 50 kg", "10 thrusters need 50 × 10 = 500 kg"],
-        challenge: { prompt: "Your turn, engineer: 3 thrusters need 90 kg of fuel. How much for 7 thrusters?", answer: "210", hint: "1 thruster = 90 ÷ 3" },
+        working: ["1 engine needs 200 ÷ 4 = 50 kg", "10 engines need 50 × 10 = 500 kg"],
+        challenge: { prompt: "Your turn, engineer: 3 engines need 90 kg of fuel. How much for 7 engines?", answer: "210", hint: "1 engine = 90 ÷ 3" },
         strategies: [
-          { id: "s1", label: "Unitary method: find 1 thruster, then ×10", steps: ["200 ÷ 4 = 50 (1 thruster)", "50 × 10 = 500"], opCount: 2 },
+          { id: "s1", label: "Unitary method: find 1 engine, then ×10", steps: ["200 ÷ 4 = 50 (1 engine)", "50 × 10 = 500"], opCount: 2 },
           { id: "s2", label: "Set up a proportion and cross-multiply", steps: ["4/200 = 10/x", "4x = 2000", "x = 500"], opCount: 3 },
-          { id: "s3", label: "Repeated addition, one thruster at a time", steps: ["add 50 kg, once for each of the 10 thrusters"], opCount: 10 }
+          { id: "s3", label: "Repeated addition, one engine at a time", steps: ["add 50 kg, once for each of the 10 engines"], opCount: 10 }
         ],
         strategyRace: { prompt: "Which method gets to the answer in the fewest steps?", correctId: "s1" }
       },
       {
-        id: "6-3", title: "🧭 Star Chart Scale",
-        warmup: "Mission Control's star chart for the transit to Mars uses a scale of 1 : 100,000 — 1 cm on paper is a lot of real distance.",
+        id: "6-3", title: "🧭 Route Map Scale",
+        warmup: "The garage's route map for the long-distance coach trip uses a scale of 1 : 100,000 — 1 cm on paper is a lot of real distance.",
         thinking: { prompt: "If 1 cm on the chart = 100,000 cm of real distance, how many metres is that?", choices: ["Convert 1 cm to real-life cm first, then to metres", "Just use 100,000 as the answer in metres", "Divide 100,000 by 1,000,000"] },
         picture: {
           type: "buildSteps",
@@ -2285,7 +2285,7 @@ const WORLDS = [
       },
       {
         id: "6-4", title: "🍄 Power Meter — Percentage of an amount",
-        warmup: "Percent means 'out of 100' — like a Star Power meter that fills up in chunks of 10.",
+        warmup: "Percent means 'out of 100' — like a fuel gauge that fills up in chunks of 10.",
         thinking: { prompt: "Mario's level has 150 coins total. He's collected 20% so far — what's a clear first step?", choices: ["Find 10% first (÷10), then double it for 20%", "Multiply 150 by 20 directly", "Add 20 to 150"] },
         picture: {
           type: "buildSteps",
@@ -2349,13 +2349,13 @@ const WORLDS = [
         strategyRace: { prompt: "Which method gets to the answer in the fewest steps?", correctId: "s1" }
       },
       {
-        id: "6-6", title: "🌙 Moon Distance Detective",
-        warmup: "Mission Control needs your help. The Moon is about 384,000 km from Earth. The probe Artemis-7 travels at 8 km/s. This mission launched in March, and the probe carries 3 science instruments. How long will the trip take?",
+        id: "6-6", title: "🌙 Test Road Detective",
+        warmup: "The garage office needs your help. A super-fast test bus drives along a test road that is 384,000 km long. The bus travels at 8 km/s. This test started in March, and the bus carries 3 gauges. How long will the trip take?",
         spot: [
           { text: "384,000 km", relevant: true },
           { text: "8 km/s", relevant: true },
-          { text: "launched in March", relevant: false },
-          { text: "3 science instruments", relevant: false }
+          { text: "started in March", relevant: false },
+          { text: "3 gauges", relevant: false }
         ],
         thinking: { prompt: "You know the distance and the speed — which relationship connects them?", choices: ["time = distance ÷ speed", "time = distance × speed", "time = speed ÷ distance"] },
         toolChoice: {
@@ -2385,13 +2385,13 @@ const WORLDS = [
         algebra: "t = d ÷ v",
         working: ["t = 384,000 ÷ 8", "t = 48,000 seconds", "48,000 ÷ 3,600 ≈ 13.3 hours"],
         checkPrompt: {
-          question: "Before you calculate exactly — about how long do you think the next probe's trip will take?",
+          question: "Before you calculate exactly — about how long do you think the next test bus's trip will take?",
           choices: ["Less than 1 hour", "About half a day (around 10–12 hours)", "Several weeks"],
           correctIndex: 1
         },
-        challenge: { prompt: "Your turn, Mission Control: a probe is 216,000 km away and travels at 6 km/s. How many hours will the trip take?", answer: "10", hint: "First find seconds: 216,000 ÷ 6. Then convert seconds to hours by dividing by 3,600." },
+        challenge: { prompt: "Your turn, garage office: a test bus is 216,000 km from the finish and travels at 6 km/s. How many hours will the trip take?", answer: "10", hint: "First find seconds: 216,000 ÷ 6. Then convert seconds to hours by dividing by 3,600." },
         explainTemplate: {
-          before: "The probe takes about",
+          before: "The test bus takes about",
           blankOptions: ["10 hours", "10 minutes", "10 days"],
           correctBlank: "10 hours",
           after: "to reach its target, because distance ÷ speed gives time."
@@ -2399,7 +2399,7 @@ const WORLDS = [
       },
       {
         id: "6-7", title: "🚚 Highway Rate Check",
-        warmup: "A supply truck drives at 80 km/h along the highway from base to the launch site, a distance of 320 km. How many hours will the drive take?",
+        warmup: "A supply truck drives at 80 km/h along the highway from the depot to the bus terminal, a distance of 320 km. How many hours will the drive take?",
         thinking: { prompt: "Which relationship connects distance, speed, and time here?", choices: ["time = distance ÷ speed", "time = distance × speed", "distance = time ÷ speed"] },
         toolChoice: {
           prompt: "Which tool helps you organize distance, speed, and time?",
@@ -2430,7 +2430,7 @@ const WORLDS = [
       },
       {
         id: "6-8", title: "🚰 Tank Fill Time",
-        warmup: "A fuel tap fills the rocket's tank at 3 litres/min. The tank holds 45 litres total. How many minutes will it take to fill?",
+        warmup: "A fuel tap fills the bus's tank at 3 litres/min. The tank holds 45 litres total. How many minutes will it take to fill?",
         thinking: { prompt: "Which relationship fits this situation?", choices: ["time = amount ÷ rate", "time = amount × rate", "amount = time ÷ rate"] },
         toolChoice: {
           prompt: "Which tool helps you see the amount / rate / time relationship?",
@@ -2461,7 +2461,7 @@ const WORLDS = [
       },
       {
         id: "6-9", title: "🪜 Fuel Tank Conversion",
-        warmup: "Mission Control needs the fuel reading in a different unit before the launch checklist can be signed off. The tank holds 3.5 litres of fuel.",
+        warmup: "The garage office needs the fuel reading in a different unit before the departure checklist can be signed off. The tank holds 3.5 litres of fuel.",
         thinking: { prompt: "Converting litres to millilitres — bigger unit to smaller unit. What do you do?", choices: ["Multiply by 1000", "Divide by 1000", "Add 1000"] },
         toolChoice: {
           prompt: "Which tool helps you convert cleanly?",
@@ -2498,7 +2498,7 @@ const WORLDS = [
         { prompt: "Ratio 3 : 4, total 70. Find the smaller part.", answer: "30" },
         { prompt: "Toad's rate: 1 Gold = 1.30 Star Coins. How many Star Coins for 20 Gold?", answer: "26" },
         { prompt: "20% of 150 coins = ?", answer: "30" },
-        { prompt: "5 thrusters need 150 kg of fuel each — total for 5?", answer: "750" }
+        { prompt: "5 engines need 150 kg of fuel each — total for 5?", answer: "750" }
       ]
     }
   },
@@ -2561,8 +2561,8 @@ const WORLDS = [
         challenge: { prompt: "Your turn: solve 3x + 4 = 19", answer: "5", hint: "3x = 15" }
       },
       {
-        id: "7-3", title: "🚀 Expanding Brackets — Cargo Pod Crates",
-        warmup: "2 cargo pods each carry a crate of (x + 3) supplies. 2(x + 3) means 2 groups of (x + 3).",
+        id: "7-3", title: "🚀 Expanding Brackets — Luggage Crates",
+        warmup: "2 luggage bays each carry a crate of (x + 3) parts. 2(x + 3) means 2 groups of (x + 3).",
         thinking: { prompt: "If you have 2 groups of (x + 3), what do you get when you share the 2 into the bracket?", choices: ["Multiply 2 by both x and 3 separately", "Only multiply 2 by x", "Only multiply 2 by 3"] },
         toolChoice: {
           prompt: "Which tool shows why the 2 multiplies both terms?",
@@ -2700,7 +2700,7 @@ const WORLDS = [
     missions: [
       {
         id: "8-1", title: "🛰️ Antenna Angle on the Mast",
-        warmup: "A taut support cable runs straight along the spacecraft's hull rail — a straight line always measures 180°, no matter how it's split.",
+        warmup: "A taut support cable runs straight along the bus's roof rail — a straight line always measures 180°, no matter how it's split.",
         thinking: { prompt: "One angle on a straight line is 110°. What must the other one be?", choices: ["180° − 110°, since the two angles must add to 180°", "110° × 2, since angles double on a line", "Just guess a number less than 110°"] },
         toolChoice: {
           prompt: "Which tool helps you find the missing angle?",
@@ -2744,12 +2744,12 @@ const WORLDS = [
         challenge: { prompt: "Your turn: angles 100°, 95°, and x meet at a point. Find x.", answer: "165", hint: "360 − 100 − 95" }
       },
       {
-        id: "8-3", title: "🛰️ Solar Panel Area",
-        warmup: "A solar panel array is being tiled with cells. Area counts how many unit squares fit inside a shape.",
+        id: "8-3", title: "🛰️ Floor Panel Area",
+        warmup: "A floor panel is being tiled with square tiles. Area counts how many unit squares fit inside a shape.",
         thinking: { prompt: "A rectangle is 4 units wide and 3 units tall. How do you find the area?", choices: ["Multiply width × height: 4 × 3", "Add width + height: 4 + 3", "Count only the outside edge (perimeter)"] },
         picture: { type: "areagrid", rows: 3, cols: 4 },
         explainIt: {
-          prompt: "You just built the model below. Now explain it in your own words — how did the grid help you find the area of the solar panel?",
+          prompt: "You just built the model below. Now explain it in your own words — how did the grid help you find the area of the floor panel?",
           markPoints: [
             { terms: ["rows", "columns", "row", "column", "squares", "width", "height"], label: "rows and columns" },
             { terms: ["multiply", "multiplied", "times"], label: "multiplying" }
@@ -2764,8 +2764,8 @@ const WORLDS = [
         challenge: { prompt: "Your turn: a rectangle is 6 units by 5 units. Find its area.", answer: "30", hint: "6 × 5" }
       },
       {
-        id: "8-4", title: "🛰️ Triangular Solar Sail Area",
-        warmup: "A triangular solar sail is exactly half of the rectangular sail material it was cut from.",
+        id: "8-4", title: "🛰️ Triangular Roof Flag Area",
+        warmup: "A triangular roof flag is exactly half of the rectangular cloth it was cut from.",
         thinking: { prompt: "A right triangle has base 6 and height 4. What's a quick way to find its area?", choices: ["Find the rectangle area (6×4), then halve it", "Just multiply base × height with no halving", "Add base + height"] },
         toolChoice: {
           prompt: "Which tool connects a new shape (triangle) back to one you already know (rectangle)?",
@@ -2789,12 +2789,12 @@ const WORLDS = [
         challenge: { prompt: "Your turn: base 8, height 5. Find the triangle's area.", answer: "20", hint: "(8×5)÷2" }
       },
       {
-        id: "8-5", title: "🛰️ Cargo Bay Volume",
-        warmup: "Volume counts how many unit cubes fill the cargo bay, layer by layer.",
+        id: "8-5", title: "🛰️ Luggage Bay Volume",
+        warmup: "Volume counts how many unit cubes fill the luggage bay, layer by layer.",
         thinking: { prompt: "A box is 3 wide, 2 deep, and 2 tall. What's a clear way to find the volume?", choices: ["Find one layer's area (3×2), then multiply by the height (2 layers)", "Just add 3+2+2", "Multiply only two of the three numbers"] },
         picture: { type: "areagrid", rows: 2, cols: 3 },
         explainIt: {
-          prompt: "You just built the model below. Now explain it in your own words — how did the layer picture help you find the volume of the cargo bay?",
+          prompt: "You just built the model below. Now explain it in your own words — how did the layer picture help you find the volume of the luggage bay?",
           markPoints: [
             { terms: ["layer", "layers", "base", "bottom"], label: "the area of one layer" },
             { terms: ["multiply", "multiplied", "times", "height"], label: "multiplying by the height" }
@@ -2810,7 +2810,7 @@ const WORLDS = [
       },
       {
         id: "8-6", title: "🛰️ Antenna Mast Height — Pythagoras' Theorem",
-        warmup: "A support cable runs from the top of the antenna mast to the hull. In a right triangle, the two shorter sides are the legs; the longest side is the hypotenuse.",
+        warmup: "A support cable runs from the top of the radio mast to the ground. In a right triangle, the two shorter sides are the legs; the longest side is the hypotenuse.",
         thinking: { prompt: "A right triangle has legs 3 and 4. How does Pythagoras find the hypotenuse?", choices: ["Square both legs, add them, then square root the result", "Add the two legs together directly", "Multiply the two legs together"] },
         toolChoice: {
           prompt: "Which tool helps you keep the three steps (square, add, root) in order?",
@@ -2852,7 +2852,7 @@ const WORLDS = [
     missions: [
       {
         id: "9-1", title: "📡 Fuel Loaded Each Day",
-        warmup: "The crew logs fuel loaded each day: 3, 7, 11, 15 tonnes. Look at the jumps between terms to find the pattern.",
+        warmup: "The mechanics log fuel loaded each day: 3, 7, 11, 15 tonnes. Look at the jumps between terms to find the pattern.",
         thinking: { prompt: "3, 7, 11, 15, ... what's the pattern?", choices: ["Each term adds 4 to the one before", "Each term doubles", "Each term adds a different amount each time"] },
         toolChoice: {
           prompt: "Which tool helps you spot the rule behind these numbers?",
@@ -2917,7 +2917,7 @@ const WORLDS = [
       },
       {
         id: "9-4", title: "⚙️ Engine Function Machine",
-        warmup: "The rocket's engine control system takes an input, applies steps in order, and gives an output — just like a function machine.",
+        warmup: "The bus's engine control system takes an input, applies steps in order, and gives an output — just like a function machine.",
         thinking: { prompt: "Input 5 → add 3 → multiply by 2 → output. What happens first?", choices: ["Add 3 to the input before multiplying", "Multiply first, then add 3", "Add 3 and multiply 2 at the same time"] },
         picture: { type: "chain", items: [{ type: "value", text: "5" }, { type: "op", text: "+3" }, { type: "value", text: "8" }, { type: "op", text: "×2" }, { type: "value", text: "16" }] },
         explainIt: {
@@ -2937,7 +2937,7 @@ const WORLDS = [
       },
       {
         id: "9-5", title: "📡 Missing Bolt Count",
-        warmup: "The bolt log shows 6, 11, __, 21, 26 for five hull sections. Sometimes a term is missing from the middle, not the end.",
+        warmup: "The bolt log shows 6, 11, __, 21, 26 for five body sections. Sometimes a term is missing from the middle, not the end.",
         thinking: { prompt: "6, 11, __, 21, 26 — the pattern adds 5 each time. What's missing?", choices: ["11 + 5, since the pattern adds 5 between each term", "21 − 6, the difference between the ends", "Just guess a number between 11 and 21"] },
         toolChoice: {
           prompt: "Which tool helps you fill in a missing term without counting one by one?",
@@ -3022,7 +3022,7 @@ const WORLDS = [
         strategyRace: { prompt: "Which method gets to the answer in the fewest steps?", correctId: "s1" }
       },
       {
-        id: "10-3", title: "📦 Median Cargo Crate Weight",
+        id: "10-3", title: "📦 Median Luggage Crate Weight",
         warmup: "The median is the middle value once the data is in order.",
         thinking: { prompt: "Crate weights (tonnes): 7, 2, 9, 4, 5. What's the first step to find the median?", choices: ["Sort the numbers from smallest to largest first", "Add all the numbers together", "Find the biggest number"] },
         toolChoice: {
@@ -3116,7 +3116,7 @@ const WORLDS = [
     missions: [
       {
         id: "11-1", title: "🚀 35 Bolts × 19 Rows",
-        warmup: "A hull section has 35 bolts per row, across 19 rows. Round 19 up to 20, then adjust.",
+        warmup: "A body section has 35 bolts per row, across 19 rows. Round 19 up to 20, then adjust.",
         thinking: { prompt: "How would you tackle 35 × 19 in your head?", choices: ["Round 19 up to 20, then subtract one group of 35", "Multiply 35 × 19 directly, digit by digit", "Round 35 up to 40 instead"] },
         picture: {
           type: "buildSteps",
@@ -3329,8 +3329,8 @@ const WORLDS = [
         answer: "12 and 24"
       },
       {
-        id: "12-4", title: "🛰️ Probe Rise from the Crater",
-        text: "A rover probe surveying a lunar crater is at −5 m. It rises to 8 m. How far did it rise?",
+        id: "12-4", title: "🛰️ Lift Rise from the Pit",
+        text: "A service lift in an inspection pit is at −5 m. It rises to 8 m. How far did it rise?",
         toolChoice: {
           prompt: "Which tool helps you find the distance of the rise?",
           options: ["draw_diagram", "work_backward", "guess_check"],
@@ -3338,7 +3338,7 @@ const WORLDS = [
         },
         picture: { type: "line", from: -5, to: 8, min: -8, max: 10 },
         explainIt: {
-          prompt: "You just built the model below. Now explain it in your own words — how did the number line help you find how far the probe rose?",
+          prompt: "You just built the model below. Now explain it in your own words — how did the number line help you find how far the lift rose?",
           markPoints: [
             { terms: ["number line", "line", "jump", "jumped", "distance", "zero"], label: "the number line" },
             { terms: ["add", "added", "plus", "cross", "crossed", "both parts"], label: "adding the two parts" }
@@ -3385,18 +3385,18 @@ const WORLDS = [
         strategyRace: { prompt: "Which method gets to the answer in the fewest steps?", correctId: "s1" }
       },
       {
-        id: "12-6", title: "🚀 3/4 of the Crew is 60 Astronauts",
-        text: "3/4 of the crew is 60 astronauts. Find the total crew.",
+        id: "12-6", title: "🚀 3/4 of the Team is 60 Mechanics",
+        text: "3/4 of the team is 60 mechanics. Find the total team.",
         picture: { type: "bar", bars: [{ label: "", units: 4, color: "sg", shaded: 3 }], totalLabel: "3 parts = 60" },
         explainIt: {
-          prompt: "You just built the model below. Now explain it in your own words — how did the boxes help you find the whole crew from the 60 astronauts?",
+          prompt: "You just built the model below. Now explain it in your own words — how did the boxes help you find the whole team from the 60 mechanics?",
           markPoints: [
             { terms: ["1 part", "one part", "one box", "1 box", "each box", "unit"], label: "finding 1 part" },
             { terms: ["multiply", "multiplied", "times", "all 4", "four boxes", "whole", "total"], label: "scaling up to the whole" }
           ],
           hintSequence: [
             "Try mentioning that you worked out what 1 part (1 box) is worth by dividing 60 by 3.",
-            "Now mention that you multiplied 1 part by 4 to get the whole crew."
+            "Now mention that you multiplied 1 part by 4 to get the whole team."
           ]
         },
         algebra: "(3/4)x = 60",
@@ -3410,14 +3410,14 @@ const WORLDS = [
         strategyRace: { prompt: "Which method gets to the answer in the fewest steps?", correctId: "s1" }
       },
       {
-        id: "12-7", title: "🚀 Commander & Cadet — Age Problem",
-        text: "The commander is 3 times as old as the cadet. In 5 years, the commander will be twice as old as him. Find their current ages.",
+        id: "12-7", title: "🚀 Chief & Apprentice — Age Problem",
+        text: "The chief is 3 times as old as the apprentice. In 5 years, the chief will be twice as old as him. Find their current ages.",
         toolChoice: {
           prompt: "Age problems change over time — which tool helps you track that?",
           options: ["make_table", "work_backward", "case_analysis"],
           note: "A quick table of 'now' vs 'in 5 years' for both people keeps the two moments in time from getting mixed up."
         },
-        picture: { type: "bar", bars: [{ label: "cadet (now)", units: 1, color: "sg" }, { label: "commander (now)", units: 3, color: "cam" }], totalLabel: "" },
+        picture: { type: "bar", bars: [{ label: "apprentice (now)", units: 1, color: "sg" }, { label: "chief (now)", units: 3, color: "cam" }], totalLabel: "" },
         explainIt: {
           prompt: "You just built the model below. Now explain it in your own words — how did the boxes help you set up the age problem?",
           markPoints: [
@@ -3425,13 +3425,13 @@ const WORLDS = [
             { terms: ["5 years", "five years", "add 5", "plus 5", "later", "in 5", "both"], label: "both ages grow by 5" }
           ],
           hintSequence: [
-            "Try mentioning that you drew 1 box for the cadet and 3 boxes for the commander.",
+            "Try mentioning that you drew 1 box for the apprentice and 3 boxes for the chief.",
             "Now mention that in 5 years, both of their ages go up by 5."
           ]
         },
         algebra: "3x + 5 = 2(x + 5)",
-        working: ["Let cadet = x, commander = 3x", "in 5 years: 3x + 5 = 2(x + 5)", "3x + 5 = 2x + 10", "x = 5", "cadet = 5, commander = 15"],
-        answer: "Cadet = 5, Commander = 15"
+        working: ["Let apprentice = x, chief = 3x", "in 5 years: 3x + 5 = 2(x + 5)", "3x + 5 = 2x + 10", "x = 5", "apprentice = 5, chief = 15"],
+        answer: "Apprentice = 5, Chief = 15"
       }
     ],
     boss: {
@@ -3440,7 +3440,7 @@ const WORLDS = [
         { prompt: "3(x + 2) = 21. Find x.", answer: "5" },
         { prompt: "Ratio 1:2, sum 36 — find the smaller part.", answer: "12" },
         { prompt: "8 − (−5) = ?", answer: "13" },
-        { prompt: "3/4 of the crew is 60. Find the total crew.", answer: "80" }
+        { prompt: "3/4 of the team is 60. Find the total team.", answer: "80" }
       ]
     }
   },
@@ -6873,7 +6873,7 @@ function renderExplainItStage(body, mission, onNext) {
       const allDone = results.every(r => r.achieved);
       logAttempt(mission.id, "explainIt", { correct: allDone });
       if (allDone) {
-        feedback.innerHTML = `<span class="feedback-good">✓ Nice — you explained it like a real mission scientist!</span>`;
+        feedback.innerHTML = `<span class="feedback-good">✓ Nice — you explained it like a real mechanic!</span>`;
         checkBtn.disabled = true; checkBtn.style.opacity = "0.5";
         body.appendChild(renderJobRecap(mission));
         body.appendChild(mkBtn("Next →", () => onNext()));
@@ -7126,7 +7126,7 @@ const DICTIONARIES = {
   },
   toolbox: {
     label: "Toolbox", icon: "🧰", glossary: true,
-    intro: "The Problem Solving Toolbox from mission stages — a quick reference if you forget what one of the tools means.",
+    intro: "The Problem Solving Toolbox from the Extra Tools after each job — a quick reference if you forget what one of the tools means.",
     items: [
       { icon: "📐", label: "Draw a Diagram", desc: "Turn the words into a picture — a bar model, a number line, or a sketch of the situation.",
         visual: { type: "bar", bars: [{ label: "", units: 1, color: "sg" }, { label: "", units: 3, color: "cam" }], totalLabel: "32" } },
@@ -7154,7 +7154,7 @@ const DICTIONARIES = {
   },
   patternlib: {
     label: "Pattern Types", icon: "🔁", glossary: true,
-    intro: "The 8 categories in the Pattern Library (World 9, unlocked after the boss) — what each one means, with an example.",
+    intro: "The 8 categories in the Pattern Library (Bay 9, unlocked after Inspection Day) — what each one means, with an example.",
     items: [
       { icon: "➕", label: "Arithmetic", desc: "The same amount is added (or subtracted) every time.", example: "2, 5, 8, 11, 14 — always +3",
         visual: { type: "labeledSequence", terms: [2, 5, 8, 11, 14], arrows: ["+3", "+3", "+3", "+3"] } },
