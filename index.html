@@ -1119,6 +1119,29 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
+
+.special-row.drill-row { border-top: 2px solid var(--gold); margin-top: 2px; }
+.practice-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+.practice-tile { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--paper-raised); border: 2px solid var(--line); border-left: 8px solid var(--gold); border-radius: 14px; padding: 12px 14px; min-height: 68px; cursor: pointer; }
+.practice-tile .pt-ic { font-size: 34px; }
+.practice-tile .pt-tx { flex: 1; } .practice-tile .pt-tx b { display: block; font-size: 19px; } .practice-tile .pt-tx small { font-size: 14px; color: var(--ink-soft); }
+.practice-tile .pt-ct { font-weight: 700; font-size: 17px; text-align: right; } .practice-tile .pt-ct small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.pq-card { background: var(--paper-raised); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px 14px; }
+.pq-top { display: flex; justify-content: space-between; align-items: center; } .pq-count { font-weight: 700; color: var(--ink-soft); }
+.pq-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; } .pq-tags span { font-size: 13px; font-weight: 700; border-radius: 20px; padding: 2px 10px; background: var(--gold-tint); }
+.practice-note { font-size: 15px; font-weight: 600; color: var(--ink-soft); margin: 4px 2px 12px; }
+.pq-year { background: #DDEBFF !important; }
+.pq-mode.head { background: #E4DAFF !important; } .pq-mode.calc { background: #D3EBFF !important; }
+.pq-q { font-size: 21px; font-weight: 600; margin: 4px 0 14px; line-height: 1.35; }
+.pq-input-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pq-input-row input { flex: 1 1 140px; min-width: 120px; font-size: 22px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.pq-unit { font-weight: 700; font-size: 18px; }
+.pq-fb { margin-top: 14px; padding: 10px 12px; border-radius: 12px; font-size: 17px; display: flex; flex-direction: column; gap: 4px; }
+.pq-fb.good { background: #DDF3E6; } .pq-fb.bad { background: #FFE6D6; } .pq-fb.hint { background: var(--gold-tint); }
+.pq-fb .stage-btn { align-self: flex-start; margin-top: 8px; }
+.choice-chip.pq-correct { background: #DDF3E6; border-color: #2F9E6B; } .choice-chip.pq-wrong { background: #FFE6D6; border-color: #E0752C; }
+.pq-big { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+.own-q { margin-top: 22px; border-top: 2px dashed var(--line); padding-top: 12px; } .own-q > summary { font-weight: 700; font-size: 17px; cursor: pointer; padding: 8px 0; }
 </style>
 </head>
 <body>
@@ -1148,7 +1171,12 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 
   <!-- ============ WORKSHOP (My Lab) ============ -->
   <section id="panel-mybridge" class="panel">
-    <div class="section-heading">🔧 My Toolbox</div>
+    <div class="section-heading">🧰 Practice Bay</div>
+    <div class="section-sub">Short and easy to start. Miss one and it comes back later.</div>
+    <div id="practice-root"></div>
+
+    <details id="own-q" class="own-q">
+    <summary>📝 My Own Question: homework helper</summary>
     <div class="section-sub">Work through your own question, step by step. Earns XP too!</div>
 
     <div class="field-block">
@@ -1209,7 +1237,7 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
       <textarea id="input-altmethod" rows="2" placeholder="Could another method have gotten there in fewer steps? Describe it if so..."></textarea>
     </div>
     <div class="field-block">
-      <label class="field-label">🎯 Self-check before you save</label>
+      <label class="field-label">✅ Self-check before you save</label>
       <div id="save-checklist" class="mark-box"></div>
     </div>
     <button id="save-entry" class="save-btn">🎫 Stamp &amp; Save (+5 XP)</button>
@@ -1217,6 +1245,7 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
     <hr class="divider">
     <div class="section-heading" style="font-size:16px; margin-bottom:10px;">Saved pages</div>
     <div id="notebook-list"></div>
+    </details>
   </section>
 
   <!-- ============ HERO (stats) ============ -->
@@ -1285,7 +1314,7 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
     <span class="navicon">📖</span> Workshop Manual
   </button>
   <button id="nav-mybridge" class="navbtn" onclick="switchTab('mybridge')">
-    <span class="navicon">🔧</span> My Toolbox
+    <span class="navicon">🧰</span> Practice Bay
   </button>
   <button id="nav-hero" class="navbtn" onclick="switchTab('hero')">
     <span class="navicon">🏆</span> Trophy Shelf
@@ -2317,31 +2346,31 @@ const WORLDS = [
         strategyRace: { prompt: "Which method gets to the answer in the fewest steps?", correctId: "s1" }
       },
       {
-        id: "6-5", title: "🪙 Toad's Trading Post",
-        warmup: "At Toad's Trading Post, 1 Gold Coin trades for 1.30 Star Coins. Exchange rates are just a ratio between two currencies.",
-        thinking: { prompt: "1 Gold Coin = 1.30 Star Coins. How would you find the Star Coin value of 20 Gold Coins?", choices: ["Multiply 20 by the exchange rate 1.30", "Divide 20 by 1.30", "Add 1.30 to 20"] },
+        id: "6-5", title: "🪙 The Trading Post",
+        warmup: "At the garage Trading Post, 1 Gold Coin trades for 1.30 Silver Coins. Exchange rates are just a ratio between two currencies.",
+        thinking: { prompt: "1 Gold Coin = 1.30 Silver Coins. How would you find the Silver Coin value of 20 Gold Coins?", choices: ["Multiply 20 by the exchange rate 1.30", "Divide 20 by 1.30", "Add 1.30 to 20"] },
         picture: {
           type: "buildSteps",
-          given: "1 Gold = 1.30 Star",
+          given: "1 Gold = 1.30 Silver",
           steps: [
-            { prompt: "How many Star Coins is 1 Gold Coin worth?", answer: "1.30", note: "the exchange rate" },
+            { prompt: "How many Silver Coins is 1 Gold Coin worth?", answer: "1.30", note: "the exchange rate" },
             { prompt: "Now multiply for 20 Gold Coins: 20 × 1.30 = ?", answer: "26" }
           ]
         },
         explainIt: {
-          prompt: "You just built the model below. Now explain it in your own words — how did the exchange rate help you change 20 Gold Coins into Star Coins?",
+          prompt: "You just built the model below. Now explain it in your own words — how did the exchange rate help you change 20 Gold Coins into Silver Coins?",
           markPoints: [
             { terms: ["rate", "exchange", "worth", "trade", "1.30"], label: "the exchange rate" },
             { terms: ["multiply", "multiplied", "times"], label: "multiplying" }
           ],
           hintSequence: [
-            "Try mentioning the exchange rate — 1 Gold Coin is worth 1.30 Star Coins.",
+            "Try mentioning the exchange rate — 1 Gold Coin is worth 1.30 Silver Coins.",
             "Now mention that you multiplied the number of Gold Coins by the rate."
           ]
         },
         algebra: "20 × 1.30",
-        working: ["1 Gold = 1.30 Star", "20 Gold = 20 × 1.30", "= 26 Star Coins"],
-        challenge: { prompt: "Your turn: 1 Gold Coin = 1.30 Star Coins. How many Star Coins for 50 Gold Coins?", answer: "65", hint: "50 × 1.30" },
+        working: ["1 Gold = 1.30 Silver", "20 Gold = 20 × 1.30", "= 26 Silver Coins"],
+        challenge: { prompt: "Your turn: 1 Gold Coin = 1.30 Silver Coins. How many Silver Coins for 50 Gold Coins?", answer: "65", hint: "50 × 1.30" },
         strategies: [
           { id: "s1", label: "Multiply directly by the rate", steps: ["20 × 1.30 = 26"], opCount: 1 },
           { id: "s2", label: "Split the rate into 1 + 0.30", steps: ["20 × 1 = 20", "20 × 0.30 = 6", "20 + 6 = 26"], opCount: 3 }
@@ -2496,7 +2525,7 @@ const WORLDS = [
       name: "The Proportion Comet", icon: "☄️", hp: 100,
       questions: [
         { prompt: "Ratio 3 : 4, total 70. Find the smaller part.", answer: "30" },
-        { prompt: "Toad's rate: 1 Gold = 1.30 Star Coins. How many Star Coins for 20 Gold?", answer: "26" },
+        { prompt: "The Trading Post rate: 1 Gold = 1.30 Silver Coins. How many Silver Coins for 20 Gold?", answer: "26" },
         { prompt: "20% of 150 coins = ?", answer: "30" },
         { prompt: "5 engines need 150 kg of fuel each — total for 5?", answer: "750" }
       ]
@@ -3080,7 +3109,7 @@ const WORLDS = [
       },
       {
         id: "10-5", title: "🍄 Lucky Coin Probability Tree",
-        warmup: "A probability tree shows every possible outcome of two events, one after another. Toad flips his lucky coin twice.",
+        warmup: "A probability tree shows every possible outcome of two events, one after another. A mechanic flips a lucky coin twice.",
         thinking: { prompt: "Flip a coin twice. What are the two possible outcomes on each flip?", choices: ["Heads or Tails, each with probability 1/2", "Only Heads is possible", "The two flips must match"] },
         picture: { type: "tree", stage1: [{ label: "H", prob: "1/2" }, { label: "T", prob: "1/2" }], stage2: [{ label: "H", prob: "1/2" }, { label: "T", prob: "1/2" }] },
         explainIt: {
@@ -3806,7 +3835,7 @@ const ITEMS = [
   { id: "gar-neon",     slot: "garage", name: "Neon sign",     icon: "💡", price: 0, requiredBay: 4 }
 ];
 const SHOP_SLOTS = [
-  { slot: "paint", title: "🎨 Paint" }, { slot: "roof", title: "🚩 Roof" }, { slot: "sticker", title: "⭐ Side stickers" },
+  { slot: "paint", title: "🎨 Paint" }, { slot: "roof", title: "🚩 Roof" }, { slot: "sticker", title: "🏷️ Side stickers" },
   { slot: "hub", title: "🛞 Hubcaps" }, { slot: "garage", title: "🏠 Garage decor" }
 ];
 function ensureShop() {
@@ -3959,9 +3988,10 @@ function loadStore() {
     s.lastJob = s.lastJob || null;
     s.bonusWrenches = s.bonusWrenches || 0;
     s.dailySpecials = s.dailySpecials || null;
+    s.practice = s.practice || { stats: {}, drill: null };
     return s;
   } catch (e) {
-    return { xp: 0, completedMissions: [], worldStars: {}, badges: [], notebook: [], strategyRaceDone: [], toolUsage: {}, patternProgress: {}, attemptLog: [], lastJob: null, bonusWrenches: 0, dailySpecials: null };
+    return { xp: 0, completedMissions: [], worldStars: {}, badges: [], notebook: [], strategyRaceDone: [], toolUsage: {}, patternProgress: {}, attemptLog: [], lastJob: null, bonusWrenches: 0, dailySpecials: null, practice: { stats: {}, drill: null } };
   }
 }
 function saveStore() {
@@ -5839,7 +5869,7 @@ function specialsCardEl() {
   const card = document.createElement("div");
   card.className = "specials";
   const allDone = ds.done.length >= ds.ids.length;
-  card.innerHTML = `<div class="specials-head"><b>⭐ Today's Specials</b><span>${allDone ? "Bonus wrench earned! 🔧" : "Finish all 3 for a bonus wrench"}</span></div>`;
+  card.innerHTML = `<div class="specials-head"><b>🛠️ Today's Specials</b><span>${allDone ? "Bonus wrench earned! 🔧" : "Finish all 3 for a bonus wrench"}</span></div>`;
   ds.ids.forEach(id => {
     const j = findJob(id);
     if (!j) return;
@@ -5852,6 +5882,7 @@ function specialsCardEl() {
     row.onclick = () => goMission(j.world.id, j.i);
     card.appendChild(row);
   });
+  card.appendChild(drillRowEl());
   return card;
 }
 
@@ -5954,7 +5985,8 @@ function renderGarage(container) {
 
 /* ---------- WORLD DETAIL (level select) ---------- */
 
-const SEALED_POD_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" style="display:block"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="currentColor" opacity="0.9"/><line x1="12" y1="2.3" x2="12" y2="4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="19.2" x2="12" y2="21.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="2.3" y1="12" x2="4.8" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="19.2" y1="12" x2="21.7" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+// Unfinished job nodes show the job's own bus-garage emoji (wrench fallback)
+const nodeIcon = m => (m && (m.icon || getMissionIcon(m))) || "🔧";
 
 function renderWorldDetail(container) {
   const world = WORLDS.find(w => w.id === activeWorldId);
@@ -6005,7 +6037,7 @@ function renderWorldDetail(container) {
         const i = idx + j;
         const done = store.completedMissions.includes(m.id);
         if (j > 0) path.appendChild(makeDecoration(i));
-        path.appendChild(makePathNode(i, done, SEALED_POD_ICON, () => goMission(world.id, i)));
+        path.appendChild(makePathNode(i, done, nodeIcon(m), () => goMission(world.id, i)));
       });
       wrap.appendChild(path);
       idx += PART_SIZE;
@@ -6017,7 +6049,7 @@ function renderWorldDetail(container) {
     world.missions.forEach((m, i) => {
       const done = store.completedMissions.includes(m.id);
       if (i > 0) path.appendChild(makeDecoration(i));
-      path.appendChild(makePathNode(i, done, SEALED_POD_ICON, () => goMission(world.id, i)));
+      path.appendChild(makePathNode(i, done, nodeIcon(m), () => goMission(world.id, i)));
     });
     wrap.appendChild(path);
   }
@@ -6035,7 +6067,7 @@ function renderWorldDetail(container) {
       const compHeading = document.createElement("div");
       compHeading.className = "section-heading";
       compHeading.style.marginTop = "22px";
-      compHeading.textContent = "⭐ Level 5: Competition Number Sense";
+      compHeading.textContent = "🏁 Level 5: Competition Number Sense";
       wrap.appendChild(compHeading);
       const compSub = document.createElement("div");
       compSub.className = "section-sub";
@@ -6059,7 +6091,7 @@ function renderWorldDetail(container) {
           const globalIndex = world.competitionMissions.indexOf(m);
           const done = store.completedMissions.includes(m.id);
           if (k > 0) compPath.appendChild(makeDecoration(k));
-          compPath.appendChild(makePathNode(k, done, "⭐", () => goCompetitionMission(world.id, globalIndex), globalIndex + 1));
+          compPath.appendChild(makePathNode(k, done, "🏁", () => goCompetitionMission(world.id, globalIndex), globalIndex + 1));
         });
         wrap.appendChild(compPath);
 
@@ -6078,7 +6110,7 @@ function renderWorldDetail(container) {
       const lockedNote = document.createElement("p");
       lockedNote.className = "empty-note";
       lockedNote.style.marginTop = "18px";
-      lockedNote.textContent = "⭐ Level 5: Competition Number Sense unlocks once you defeat this world's boss.";
+      lockedNote.textContent = "🏁 Level 5: Competition Number Sense unlocks once you defeat this world's boss.";
       wrap.appendChild(lockedNote);
     }
   }
@@ -6362,9 +6394,9 @@ function getJobExtras(mission) {
   const extras = [];
   if (mission.toolChoice) extras.push({ id: "toolbox", icon: "🧰", label: "Toolbox: which tool fits?" });
   if (mission.strategies && mission.strategyRace) extras.push({ id: "strategyRace", icon: "🏁", label: "Strategy Race" });
-  if (mission.checkPrompt) extras.push({ id: "check", icon: "🎯", label: "Estimate check" });
+  if (mission.checkPrompt) extras.push({ id: "check", icon: "🔍", label: "Estimate check" });
   if (mission.spot) extras.push({ id: "spot", icon: "🔍", label: "Spot the Numbers" });
-  extras.push({ id: "reflection", icon: "⭐", label: "Reflection" });
+  extras.push({ id: "reflection", icon: "📝", label: "Reflection" });
   return extras;
 }
 
@@ -6421,8 +6453,8 @@ function renderMissionPlayer(container) {
     const sp = recordSpecialDone(mission.id);
     let note = "";
     if (sp) {
-      note = sp.bonusNow ? "⭐ All 3 specials done — bonus wrench earned! 🔧" : `⭐ Today's special done (${sp.done} of ${sp.total})`;
-      if (sp.bonusNow) showToast("⭐ All 3 specials done: bonus wrench! 🔧");
+      note = sp.bonusNow ? "🛠️ All 3 specials done — bonus wrench earned! 🔧" : `🛠️ Today's special done (${sp.done} of ${sp.total})`;
+      if (sp.bonusNow) showToast("🛠️ All 3 specials done: bonus wrench! 🔧");
     }
     setRail(true);
     renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned);
@@ -6716,7 +6748,7 @@ function renderReflectionStage(body, onNext) {
 // Shared tool definitions for the Problem Solving Toolbox stage.
 const TOOLS = {
   draw_diagram:        { icon: "📐", label: "Draw a Diagram" },
-  guess_check:         { icon: "🎯", label: "Guess & Check" },
+  guess_check:         { icon: "🔑", label: "Guess & Check" },
   make_table:          { icon: "📋", label: "Make a Table" },
   work_backward:       { icon: "⏪", label: "Work Backward" },
   simplify:            { icon: "✂️", label: "Simplify" },
@@ -7130,7 +7162,7 @@ const DICTIONARIES = {
     items: [
       { icon: "📐", label: "Draw a Diagram", desc: "Turn the words into a picture — a bar model, a number line, or a sketch of the situation.",
         visual: { type: "bar", bars: [{ label: "", units: 1, color: "sg" }, { label: "", units: 3, color: "cam" }], totalLabel: "32" } },
-      { icon: "🎯", label: "Guess & Check", desc: "Try a reasonable number, see if it fits, then adjust and try again.",
+      { icon: "🔑", label: "Guess & Check", desc: "Try a reasonable number, see if it fits, then adjust and try again.",
         visual: { type: "steps", steps: ["try 4 → 3 × 4 + 2 = 14 (too low)", "try 5 → 3 × 5 + 2 = 17 ✓"] } },
       { icon: "📋", label: "Make a Table", desc: "List out values in an organised table so a pattern or the right answer becomes easy to spot.",
         visual: { type: "barchart", categories: [{ label: "n=1", value: 2 }, { label: "n=2", value: 4 }, { label: "n=3", value: 6 }, { label: "n=4", value: 8 }] } },
@@ -7389,13 +7421,13 @@ function renderPieBuilders() {
 const SINGAPORE_STRATEGIES = [
   "🧱 I drew a bar model",
   "🔢 I used a number line / jumps",
-  "🎯 I rounded to a friendly number",
+  "🚏 I rounded to a friendly number",
   "📐 I split by place value",
   "➗ I shared it into equal parts",
   "⚖️ I used a ratio",
   "🍕 I used a fraction picture",
   "🤔 I just thought about it in my head",
-  "🎯 I guessed and checked",
+  "🔑 I guessed and checked",
   "📋 I made a table",
   "⏪ I worked backward from the answer",
   "🔁 I looked for a pattern",
@@ -7406,7 +7438,7 @@ const SINGAPORE_STRATEGIES = [
 // Maps the newer Toolbox-style chips back to a TOOLS id, so tagging your own
 // homework also shows up in the "Your Toolbox" stats on the Hero tab.
 const STRATEGY_TO_TOOL = {
-  "🎯 I guessed and checked": "guess_check",
+  "🔑 I guessed and checked": "guess_check",
   "📋 I made a table": "make_table",
   "⏪ I worked backward from the answer": "work_backward",
   "🔁 I looked for a pattern": "find_pattern",
@@ -7661,6 +7693,244 @@ function setupBackupUI() {
 }
 
 /* ================================================================
+   PRACTICE BAY: Formula Rack, Units Lab, Calc Bench + Quick Drill
+   (replaces the old My Toolbox tab; the homework helper lives in "My Own Question")
+   ================================================================ */
+const PRACTICE_AREAS = {
+  f: { icon: "📐", name: "Formula Rack", blurb: "Which formula? Then use it." },
+  u: { icon: "📏", name: "Units Lab", blurb: "Pick the unit. Convert it." },
+  c: { icon: "🧮", name: "Calc Bench", blurb: "Head only, or calculator." }
+};
+const PRACTICE_LEVELS = { 1: "Easy", 2: "Medium", 3: "Challenge", 4: "Stretch" };
+const PRACTICE_BANK = [{"a":"f","l":1,"t":"mc","q":"Which formula gives the AREA of a rectangle?","ch":["length × width","length + width","2 × (length + width)","length × width × height"],"ok":"length × width","why":"Area counts squares inside: length × width.","id":"f1-1"},{"a":"f","l":1,"t":"mc","q":"Which formula gives the PERIMETER of a rectangle?","ch":["2 × (length + width)","length × width","length + width","4 × length"],"ok":"2 × (length + width)","why":"Perimeter is the distance all the way round: two lengths and two widths.","id":"f1-2"},{"a":"f","l":1,"t":"mc","q":"Which formula gives the AREA of a square with side s?","ch":["s × s","4 × s","2 × s","s + s"],"ok":"s × s","why":"A square has equal sides, so area = s × s (that is s²).","id":"f1-3"},{"a":"f","l":1,"t":"mc","q":"Which formula gives the AREA of a triangle?","ch":["½ × base × height","base × height","base + height","½ × (base + height)"],"ok":"½ × base × height","why":"A triangle is half of a rectangle with the same base and height.","id":"f1-4"},{"a":"f","l":1,"t":"mc","q":"Which formula gives the CIRCUMFERENCE of a circle?","ch":["2 × π × r","π × r × r","π × r","2 × π × r × r"],"ok":"2 × π × r","why":"Circumference = π × diameter = 2 × π × radius.","id":"f1-5"},{"a":"f","l":1,"t":"mc","q":"Which formula gives SPEED?","ch":["distance ÷ time","distance × time","time ÷ distance","distance + time"],"ok":"distance ÷ time","why":"Speed tells how far you go in one hour (or second): distance ÷ time.","id":"f1-6"},{"a":"f","l":1,"t":"mc","q":"How do you find the AVERAGE (mean) of some numbers?","ch":["total ÷ how many numbers","total × how many numbers","biggest − smallest","the middle number"],"ok":"total ÷ how many numbers","why":"Add them all up, then share equally.","id":"f1-7"},{"a":"f","l":1,"t":"num","q":"A rectangle is 8 cm long and 5 cm wide. What is its AREA?","ok":40,"why":"8 × 5 = 40","u":"cm²","id":"f1-8"},{"a":"f","l":1,"t":"num","q":"A rectangle is 8 cm long and 5 cm wide. What is its PERIMETER?","ok":26,"why":"2 × (8 + 5) = 2 × 13 = 26","u":"cm","id":"f1-9"},{"a":"f","l":1,"t":"num","q":"A triangle has base 10 cm and height 6 cm. What is its AREA?","ok":30,"why":"½ × 10 × 6 = 30","u":"cm²","id":"f1-10"},{"a":"f","l":1,"t":"num","q":"A bus drives 150 km in 3 hours. What is its speed?","ok":50,"why":"150 ÷ 3 = 50","u":"km/h","id":"f1-11"},{"a":"f","l":1,"t":"num","q":"A square has side 7 cm. What is its AREA?","ok":49,"why":"7 × 7 = 49","u":"cm²","id":"f1-12"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the AREA of a parallelogram?","ch":["base × perpendicular height","base × slanted side","½ × base × height","2 × (base + height)"],"ok":"base × perpendicular height","why":"Use the straight-up height, not the slanted side.","id":"f2-1"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the AREA of a trapezium?","ch":["½ × (a + b) × h","(a + b) × h","½ × a × b × h","a × b × h"],"ok":"½ × (a + b) × h","why":"Add the two parallel sides, multiply by the height, then halve.","id":"f2-2"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the AREA of a circle?","ch":["π × r × r","2 × π × r","π × r","π × d"],"ok":"π × r × r","why":"Area = π r². Radius is squared. (2πr is the circumference.)","id":"f2-3"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the VOLUME of a cuboid?","ch":["length × width × height","2 × (lw + lh + wh)","length + width + height","length × width"],"ok":"length × width × height","why":"Volume = base area × height. (The 2(lw + lh + wh) one is surface area.)","id":"f2-4"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the VOLUME of a cylinder?","ch":["π × r² × h","2 × π × r × h","π × r²","⅓ × π × r² × h"],"ok":"π × r² × h","why":"Circle area (π r²) times the height.","id":"f2-5"},{"a":"f","l":2,"t":"mc","q":"You know speed and time. Which formula gives DISTANCE?","ch":["speed × time","speed ÷ time","time ÷ speed","speed + time"],"ok":"speed × time","why":"Going 60 km each hour for 2 hours: 60 × 2.","id":"f2-6"},{"a":"f","l":2,"t":"mc","q":"You know distance and speed. Which formula gives TIME?","ch":["distance ÷ speed","distance × speed","speed ÷ distance","distance − speed"],"ok":"distance ÷ speed","why":"How many 'speed-sized' jumps fit in the distance.","id":"f2-7"},{"a":"f","l":2,"t":"mc","q":"Which formula finds the longest side (hypotenuse) of a right-angled triangle?","ch":["c² = a² + b²","c = a + b","c² = a² − b²","c = a² + b²"],"ok":"c² = a² + b²","why":"Pythagoras: square the two short sides, add, then take the square root.","id":"f2-8"},{"a":"f","l":2,"t":"mc","q":"Which formula gives DENSITY?","ch":["mass ÷ volume","mass × volume","volume ÷ mass","mass + volume"],"ok":"mass ÷ volume","why":"Density says how much mass is packed into each unit of volume.","id":"f2-9"},{"a":"f","l":2,"t":"mc","q":"Which formula gives PRESSURE?","ch":["force ÷ area","force × area","area ÷ force","force + area"],"ok":"force ÷ area","why":"Same force on a smaller area = bigger pressure.","id":"f2-10"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the MOMENT of a force?","ch":["force × perpendicular distance","force ÷ distance","force + distance","force × time"],"ok":"force × perpendicular distance","why":"The further from the pivot you push, the bigger the turning effect.","id":"f2-11"},{"a":"f","l":2,"t":"num","q":"A circle has radius 7 cm. Use π = 3.14. What is its CIRCUMFERENCE?","ok":43.96,"why":"2 × 3.14 × 7 = 43.96","u":"cm","tol":0.01,"id":"f2-12"},{"a":"f","l":2,"t":"num","q":"A circle has radius 10 cm. Use π = 3.14. What is its AREA?","ok":314,"why":"3.14 × 10 × 10 = 314","u":"cm²","id":"f2-13"},{"a":"f","l":2,"t":"num","q":"A cuboid is 6 cm × 4 cm × 3 cm. What is its VOLUME?","ok":72,"why":"6 × 4 × 3 = 72","u":"cm³","id":"f2-14"},{"a":"f","l":2,"t":"num","q":"A parallelogram has base 9 cm and perpendicular height 4 cm. What is its AREA?","ok":36,"why":"9 × 4 = 36","u":"cm²","id":"f2-15"},{"a":"f","l":2,"t":"num","q":"A trapezium has parallel sides 6 cm and 10 cm, and height 4 cm. What is its AREA?","ok":32,"why":"½ × (6 + 10) × 4 = ½ × 16 × 4 = 32","u":"cm²","id":"f2-16"},{"a":"f","l":2,"t":"num","q":"A bus travels at 60 km/h for 2.5 hours. How far does it go?","ok":150,"why":"60 × 2.5 = 150","u":"km","id":"f2-17"},{"a":"f","l":2,"t":"num","q":"A bus must go 120 km at 40 km/h. How many hours will it take?","ok":3,"why":"120 ÷ 40 = 3","u":"h","id":"f2-18"},{"a":"f","l":2,"t":"num","q":"A right-angled triangle has short sides 6 cm and 8 cm. How long is the longest side?","ok":10,"why":"36 + 64 = 100, and the square root of 100 is 10","u":"cm","id":"f2-19"},{"a":"f","l":2,"t":"num","q":"A rectangle has area 54 cm² and length 9 cm. What is its WIDTH?","ok":6,"why":"Work backwards: width = area ÷ length = 54 ÷ 9","u":"cm","id":"f2-20"},{"a":"f","l":2,"t":"num","q":"A triangle has area 40 cm² and base 10 cm. What is its HEIGHT?","ok":8,"why":"Area = ½ × base × height, so 40 × 2 ÷ 10 = 8","u":"cm","id":"f2-21"},{"a":"f","l":2,"t":"num","q":"A circle has circumference 31.4 cm. Use π = 3.14. What is its RADIUS?","ok":5,"why":"Circumference = 2 × π × r, so r = 31.4 ÷ (2 × 3.14) = 5","u":"cm","id":"f2-22"},{"a":"f","l":2,"t":"num","q":"A block has mass 240 g and volume 30 cm³. What is its DENSITY?","ok":8,"why":"240 ÷ 30 = 8","u":"g/cm³","id":"f2-23"},{"a":"f","l":2,"t":"num","q":"A force of 200 N pushes on an area of 4 m². What is the PRESSURE?","ok":50,"why":"200 ÷ 4 = 50","u":"Pa","id":"f2-24"},{"a":"f","l":2,"t":"num","q":"A 30 N force acts 2 m from the pivot. What is the MOMENT?","ok":60,"why":"30 × 2 = 60","u":"N m","id":"f2-25"},{"a":"f","l":2,"t":"num","q":"A bus drives 150 m in 10 seconds. What is its speed?","ok":15,"why":"150 ÷ 10 = 15","u":"m/s","id":"f2-26"},{"a":"f","l":3,"t":"mc","q":"Which formula is OHM'S LAW?","ch":["V = I × R","V = I ÷ R","R = V × I","I = V × R"],"ok":"V = I × R","why":"Voltage = current × resistance.","id":"f3-1"},{"a":"f","l":3,"t":"mc","q":"Which formula gives POWER from work and time?","ch":["power = work ÷ time","power = work × time","power = time ÷ work","power = work + time"],"ok":"power = work ÷ time","why":"Power is how fast work is done (J per s = W).","id":"f3-2"},{"a":"f","l":3,"t":"mc","q":"Which formula gives WORK DONE?","ch":["force × distance moved","force ÷ distance","force × time","force + distance"],"ok":"force × distance moved","why":"Work is energy transferred by a force over a distance.","id":"f3-3"},{"a":"f","l":3,"t":"mc","q":"Which formula gives MOMENTUM?","ch":["mass × velocity","mass ÷ velocity","mass × acceleration","½ × mass × velocity"],"ok":"mass × velocity","why":"Heavier and faster means more momentum.","id":"f3-4"},{"a":"f","l":3,"t":"mc","q":"Which formula gives WEIGHT?","ch":["mass × g","mass ÷ g","mass + g","g ÷ mass"],"ok":"mass × g","why":"Weight is a force (N). g is about 10 N per kg on Earth.","id":"f3-5"},{"a":"f","l":3,"t":"mc","q":"Which formula gives KINETIC ENERGY?","ch":["½ × m × v²","m × v²","½ × m × v","m × g × h"],"ok":"½ × m × v²","why":"Only the speed is squared, and there is a half.","id":"f3-6"},{"a":"f","l":3,"t":"mc","q":"Which formula gives WAVE SPEED?","ch":["frequency × wavelength","frequency ÷ wavelength","wavelength ÷ frequency","frequency + wavelength"],"ok":"frequency × wavelength","why":"v = f × λ.","id":"f3-7"},{"a":"f","l":3,"t":"mc","q":"Which formula gives the number of MOLES?","ch":["mass ÷ Mr","mass × Mr","Mr ÷ mass","mass + Mr"],"ok":"mass ÷ Mr","why":"moles = mass in g ÷ relative formula mass.","id":"f3-8"},{"a":"f","l":3,"t":"num","q":"A circuit has current 3 A and resistance 4 Ω. What is the VOLTAGE?","ok":12,"why":"V = I × R = 3 × 4 = 12","u":"V","id":"f3-9"},{"a":"f","l":3,"t":"num","q":"A circuit has voltage 12 V and resistance 6 Ω. What is the CURRENT?","ok":2,"why":"I = V ÷ R = 12 ÷ 6 = 2","u":"A","id":"f3-10"},{"a":"f","l":3,"t":"num","q":"A heater has voltage 230 V and current 5 A. What is its RESISTANCE?","ok":46,"why":"R = V ÷ I = 230 ÷ 5 = 46","u":"Ω","id":"f3-11"},{"a":"f","l":3,"t":"num","q":"A force of 50 N moves a box 4 m. How much WORK is done?","ok":200,"why":"50 × 4 = 200","u":"J","id":"f3-12"},{"a":"f","l":3,"t":"num","q":"A machine does 600 J of work in 30 s. What is its POWER?","ok":20,"why":"600 ÷ 30 = 20","u":"W","id":"f3-13"},{"a":"f","l":3,"t":"num","q":"A bus of mass 1200 kg moves at 15 m/s. What is its MOMENTUM?","ok":18000,"why":"1200 × 15 = 18 000","u":"kg m/s","id":"f3-14"},{"a":"f","l":3,"t":"num","q":"A bag has mass 5 kg. Use g = 10 N/kg. What is its WEIGHT?","ok":50,"why":"5 × 10 = 50","u":"N","id":"f3-15"},{"a":"f","l":3,"t":"num","q":"A 2 kg trolley moves at 6 m/s. What is its KINETIC ENERGY?","ok":36,"why":"½ × 2 × 6² = ½ × 2 × 36 = 36","u":"J","id":"f3-16"},{"a":"f","l":3,"t":"num","q":"A wave has frequency 50 Hz and wavelength 6 m. What is its SPEED?","ok":300,"why":"50 × 6 = 300","u":"m/s","id":"f3-17"},{"a":"f","l":3,"t":"num","q":"A metal has density 2.5 g/cm³ and volume 40 cm³. What is its MASS?","ok":100,"why":"mass = density × volume = 2.5 × 40","u":"g","id":"f3-18"},{"a":"f","l":3,"t":"num","q":"36 g of water has Mr = 18. How many MOLES is that?","ok":2,"why":"36 ÷ 18 = 2","u":"mol","id":"f3-19"},{"a":"f","l":3,"t":"num","q":"A force of 500 N gives a pressure of 1000 Pa. What is the AREA?","ok":0.5,"why":"area = force ÷ pressure = 500 ÷ 1000","u":"m²","id":"f3-20"},{"a":"u","l":1,"t":"mc","q":"What unit is used for the AREA of a floor?","ch":["m²","m","m³","kg"],"ok":"m²","why":"Area is square units: m², cm², km².","id":"u1-1"},{"a":"u","l":1,"t":"mc","q":"What unit is used for the PERIMETER of a field?","ch":["m","m²","m³","kg"],"ok":"m","why":"Perimeter is a length, so just m (or cm, km).","id":"u1-2"},{"a":"u","l":1,"t":"mc","q":"What unit is used for the VOLUME of a box?","ch":["cm³","cm","cm²","g"],"ok":"cm³","why":"Volume is cubic units: cm³, m³.","id":"u1-3"},{"a":"u","l":1,"t":"mc","q":"What unit is used for the SPEED of a bus on the highway?","ch":["km/h","km","h","m²"],"ok":"km/h","why":"Speed is distance per time, like km/h or m/s.","id":"u1-4"},{"a":"u","l":1,"t":"mc","q":"What unit is used for the MASS of a bag?","ch":["kg","N","L","m"],"ok":"kg","why":"Mass is measured in kg or g.","id":"u1-5"},{"a":"u","l":1,"t":"mc","q":"What unit is used for the CAPACITY of a fuel tank?","ch":["L","m²","kg","km/h"],"ok":"L","why":"Liquids are measured in litres (L) or millilitres (mL).","id":"u1-6"},{"a":"u","l":1,"t":"num","q":"Change 2.5 km into metres.","ok":2500,"why":"1 km = 1000 m, so 2.5 × 1000.","u":"m","id":"u1-7"},{"a":"u","l":1,"t":"num","q":"Change 350 cm into metres.","ok":3.5,"why":"100 cm = 1 m, so 350 ÷ 100.","u":"m","id":"u1-8"},{"a":"u","l":1,"t":"num","q":"Change 4 kg into grams.","ok":4000,"why":"1 kg = 1000 g, so 4 × 1000.","u":"g","id":"u1-9"},{"a":"u","l":1,"t":"num","q":"Change 600 g into kilograms.","ok":0.6,"why":"1000 g = 1 kg, so 600 ÷ 1000.","u":"kg","id":"u1-10"},{"a":"u","l":1,"t":"num","q":"Change 3 hours into minutes.","ok":180,"why":"1 h = 60 min, so 3 × 60.","u":"min","id":"u1-11"},{"a":"u","l":1,"t":"num","q":"Change 90 minutes into hours.","ok":1.5,"why":"90 ÷ 60 = 1.5","u":"h","id":"u1-12"},{"a":"u","l":1,"t":"num","q":"Change 1.5 litres into millilitres.","ok":1500,"why":"1 L = 1000 mL, so 1.5 × 1000.","u":"mL","id":"u1-13"},{"a":"u","l":1,"t":"num","q":"Change 45 mm into centimetres.","ok":4.5,"why":"10 mm = 1 cm, so 45 ÷ 10.","u":"cm","id":"u1-14"},{"a":"u","l":2,"t":"mc","q":"Someone writes 'Area of the rug = 12 m'. What is wrong?","ch":["Area needs square units: 12 m²","The number should be bigger","It should be in kg","Nothing is wrong"],"ok":"Area needs square units: 12 m²","why":"Area always uses a squared unit.","id":"u2-1"},{"a":"u","l":2,"t":"mc","q":"Someone writes 'Speed = 15 km'. What is wrong?","ch":["Speed needs a unit like km/h","15 should be 150","It should be km²","Nothing is wrong"],"ok":"Speed needs a unit like km/h","why":"km is a distance. Speed is distance per time.","id":"u2-2"},{"a":"u","l":2,"t":"mc","q":"Someone writes 'Volume = 20 cm²'. What is wrong?","ch":["Volume needs cubic units: cm³","It should be cm","It should be g","Nothing is wrong"],"ok":"Volume needs cubic units: cm³","why":"Volume has three lengths multiplied, so the unit is cubed.","id":"u2-3"},{"a":"u","l":2,"t":"mc","q":"Someone adds 2 m + 50 cm and writes 52. What should they do first?","ch":["Change both to the same unit","Multiply by 100","Divide 50 by 2","Nothing, 52 is right"],"ok":"Change both to the same unit","why":"2 m + 0.5 m = 2.5 m (or 200 cm + 50 cm = 250 cm).","id":"u2-4"},{"a":"u","l":2,"t":"mc","q":"Someone changes 3 m² to cm² by multiplying by 100 and gets 300 cm². What is wrong?","ch":["1 m² = 10 000 cm², so multiply by 10 000","They should divide by 100","They should multiply by 1000","Nothing is wrong"],"ok":"1 m² = 10 000 cm², so multiply by 10 000","why":"Area has two lengths, so the 100 is used twice: 100 × 100.","id":"u2-5"},{"a":"u","l":2,"t":"num","q":"Change 72 km/h into m/s.","ok":20,"why":"km/h → m/s: divide by 3.6. 72 ÷ 3.6 = 20 (1000 m ÷ 3600 s).","u":"m/s","id":"u2-6"},{"a":"u","l":2,"t":"num","q":"Change 5 m/s into km/h.","ok":18,"why":"m/s → km/h: multiply by 3.6. 5 × 3.6 = 18.","u":"km/h","id":"u2-7"},{"a":"u","l":2,"t":"num","q":"Change 2 m² into cm².","ok":20000,"why":"1 m² = 100 × 100 = 10 000 cm². So 2 × 10 000.","u":"cm²","id":"u2-8"},{"a":"u","l":2,"t":"num","q":"Change 50 000 cm² into m².","ok":5,"why":"50 000 ÷ 10 000 = 5.","u":"m²","id":"u2-9"},{"a":"u","l":2,"t":"num","q":"Change 3000 cm³ into litres.","ok":3,"why":"1 L = 1000 cm³, so 3000 ÷ 1000.","u":"L","id":"u2-10"},{"a":"u","l":2,"t":"num","q":"Change 2 m³ into litres.","ok":2000,"why":"1 m³ = 1000 L, so 2 × 1000.","u":"L","id":"u2-11"},{"a":"u","l":2,"t":"num","q":"Change 250 mg into grams.","ok":0.25,"why":"1000 mg = 1 g, so 250 ÷ 1000.","u":"g","id":"u2-12"},{"a":"u","l":2,"t":"num","q":"Change 2.4 hours into minutes.","ok":144,"why":"2.4 × 60 = 144 (not 2 h 40 min!).","u":"min","id":"u2-13"},{"a":"u","l":2,"t":"num","q":"Change 3 minutes 30 seconds into seconds.","ok":210,"why":"3 × 60 + 30 = 210.","u":"s","id":"u2-14"},{"a":"u","l":2,"t":"num","q":"Change 0.75 km into centimetres.","ok":75000,"why":"0.75 km = 750 m = 75 000 cm.","u":"cm","id":"u2-15"},{"a":"u","l":3,"t":"mc","q":"What is the unit of FORCE?","ch":["N (newton)","J (joule)","W (watt)","Pa (pascal)"],"ok":"N (newton)","why":"Force → N. Weight is a force too.","id":"u3-1"},{"a":"u","l":3,"t":"mc","q":"What is the unit of PRESSURE?","ch":["Pa (or N/m²)","N","J","W"],"ok":"Pa (or N/m²)","why":"Pressure = force ÷ area, so N/m², which is called the pascal.","id":"u3-2"},{"a":"u","l":3,"t":"mc","q":"What is the unit of ENERGY and WORK?","ch":["J (joule)","N","W","Pa"],"ok":"J (joule)","why":"Energy and work are both measured in joules.","id":"u3-3"},{"a":"u","l":3,"t":"mc","q":"What is the unit of POWER?","ch":["W (watt)","J","N","V"],"ok":"W (watt)","why":"1 watt = 1 joule per second.","id":"u3-4"},{"a":"u","l":3,"t":"mc","q":"What is the unit of ELECTRIC CURRENT?","ch":["A (ampere)","V","Ω","W"],"ok":"A (ampere)","why":"Current → A. Voltage → V. Resistance → Ω.","id":"u3-5"},{"a":"u","l":3,"t":"mc","q":"What is the unit of RESISTANCE?","ch":["Ω (ohm)","A","V","W"],"ok":"Ω (ohm)","why":"V = I × R, so R is measured in ohms.","id":"u3-6"},{"a":"u","l":3,"t":"mc","q":"What is the unit of FREQUENCY?","ch":["Hz (hertz)","s","m/s","W"],"ok":"Hz (hertz)","why":"Hertz means 'per second'.","id":"u3-7"},{"a":"u","l":3,"t":"mc","q":"Which unit fits DENSITY?","ch":["g/cm³ or kg/m³","g/cm²","kg/m","N/m²"],"ok":"g/cm³ or kg/m³","why":"Mass per volume, so mass unit ÷ cubic length unit.","id":"u3-8"},{"a":"u","l":3,"t":"num","q":"Change 2 kN into N.","ok":2000,"why":"k means 1000. 2 × 1000.","u":"N","id":"u3-9"},{"a":"u","l":3,"t":"num","q":"Change 500 mA into A.","ok":0.5,"why":"m means one thousandth. 500 ÷ 1000.","u":"A","id":"u3-10"},{"a":"u","l":3,"t":"num","q":"Change 3 kPa into Pa.","ok":3000,"why":"k means 1000.","u":"Pa","id":"u3-11"},{"a":"u","l":3,"t":"num","q":"Change 1.2 MW into kW.","ok":1200,"why":"1 MW = 1000 kW.","u":"kW","id":"u3-12"},{"a":"u","l":3,"t":"num","q":"Change 5 kJ into J.","ok":5000,"why":"k means 1000.","u":"J","id":"u3-13"},{"a":"u","l":3,"t":"num","q":"Change 0.3 A into mA.","ok":300,"why":"1 A = 1000 mA.","u":"mA","id":"u3-14"},{"a":"u","l":3,"t":"num","q":"Change 8 g/cm³ into kg/m³.","ok":8000,"why":"1 g/cm³ = 1000 kg/m³.","u":"kg/m³","id":"u3-15"},{"a":"u","l":3,"t":"num","q":"Change 36 km/h into m/s.","ok":10,"why":"36 ÷ 3.6 = 10.","u":"m/s","id":"u3-16"},{"a":"u","l":3,"t":"num","q":"Change 25 m/s into km/h.","ok":90,"why":"25 × 3.6 = 90.","u":"km/h","id":"u3-17"},{"a":"u","l":3,"t":"num","q":"Change 7200 seconds into hours.","ok":2,"why":"7200 ÷ 60 = 120 min; 120 ÷ 60 = 2 h.","u":"h","id":"u3-18"},{"a":"c","l":1,"t":"num","q":"47 + 38 = ?","ok":85,"why":"40 + 30 = 70, 7 + 8 = 15, 70 + 15 = 85","m":"head","id":"c1-1"},{"a":"c","l":1,"t":"num","q":"100 − 37 = ?","ok":63,"why":"100 − 40 = 60, then add 3 back = 63","m":"head","id":"c1-2"},{"a":"c","l":1,"t":"num","q":"6 × 7 = ?","ok":42,"why":"6 × 7 = 42","m":"head","id":"c1-3"},{"a":"c","l":1,"t":"num","q":"72 ÷ 8 = ?","ok":9,"why":"8 × 9 = 72","m":"head","id":"c1-4"},{"a":"c","l":1,"t":"num","q":"25 × 4 = ?","ok":100,"why":"Four 25s make 100.","m":"head","id":"c1-5"},{"a":"c","l":1,"t":"num","q":"350 × 10 = ?","ok":3500,"why":"× 10 moves every digit one place up.","m":"head","id":"c1-6"},{"a":"c","l":1,"t":"num","q":"4500 ÷ 100 = ?","ok":45,"why":"÷ 100 moves every digit two places down.","m":"head","id":"c1-7"},{"a":"c","l":1,"t":"num","q":"12 × 12 = ?","ok":144,"why":"12² = 144","m":"head","id":"c1-8"},{"a":"c","l":1,"t":"num","q":"What is half of 86?","ok":43,"why":"Half of 80 is 40, half of 6 is 3.","m":"head","id":"c1-9"},{"a":"c","l":1,"t":"num","q":"0.5 × 60 = ?","ok":30,"why":"× 0.5 is the same as half.","m":"head","id":"c1-10"},{"a":"c","l":1,"t":"num","q":"Round 3.76 to 1 decimal place.","ok":3.8,"why":"The 6 rounds the 7 up.","tol":0.001,"m":"head","id":"c1-11"},{"a":"c","l":2,"t":"num","q":"10% of 250 = ?","ok":25,"why":"10% means ÷ 10.","m":"head","id":"c2-1"},{"a":"c","l":2,"t":"num","q":"20% of 45 = ?","ok":9,"why":"10% is 4.5, so 20% is 9.","m":"head","id":"c2-2"},{"a":"c","l":2,"t":"num","q":"3/4 of 120 = ?","ok":90,"why":"120 ÷ 4 = 30, then × 3 = 90.","m":"head","id":"c2-3"},{"a":"c","l":2,"t":"num","q":"0.25 × 64 = ?","ok":16,"why":"0.25 is a quarter: 64 ÷ 4.","m":"head","id":"c2-4"},{"a":"c","l":2,"t":"num","q":"99 × 7 = ?","ok":693,"why":"100 × 7 = 700, take away 7 = 693.","m":"head","id":"c2-5"},{"a":"c","l":2,"t":"num","q":"2.5 × 12 = ?","ok":30,"why":"2 × 12 = 24, ½ × 12 = 6, total 30.","m":"head","id":"c2-6"},{"a":"c","l":2,"t":"num","q":"1.5 + 2.75 = ?","ok":4.25,"why":"1.5 + 2 = 3.5, then + 0.75 = 4.25","tol":0.001,"m":"head","id":"c2-7"},{"a":"c","l":2,"t":"num","q":"15% of 80 = ?","ok":12,"why":"10% is 8, 5% is 4, total 12.","m":"head","id":"c2-8"},{"a":"c","l":2,"t":"num","q":"600 ÷ 0.5 = ?","ok":1200,"why":"Dividing by a half doubles: 600 × 2.","m":"head","id":"c2-9"},{"a":"c","l":2,"t":"num","q":"5 − 8 = ?","ok":-3,"why":"Count back 8 from 5: you cross zero.","m":"head","neg":1,"id":"c2-10"},{"a":"c","l":2,"t":"num","q":"(−3) × 4 = ?","ok":-12,"why":"Negative × positive = negative.","m":"head","neg":1,"id":"c2-11"},{"a":"c","l":3,"t":"num","q":"25% of 18 = ?","ok":4.5,"why":"A quarter of 18: 18 ÷ 4.","tol":0.001,"m":"head","id":"c3-1"},{"a":"c","l":3,"t":"num","q":"0.4 × 0.5 = ?","ok":0.2,"why":"4 × 5 = 20, then 2 decimal places gives 0.20.","tol":0.001,"m":"head","id":"c3-2"},{"a":"c","l":3,"t":"num","q":"12.5% of 64 = ?","ok":8,"why":"12.5% is one eighth: 64 ÷ 8.","m":"head","id":"c3-3"},{"a":"c","l":3,"t":"num","q":"36 × 25 = ?","ok":900,"why":"36 ÷ 4 = 9, then × 100 = 900.","m":"head","id":"c3-4"},{"a":"c","l":3,"t":"num","q":"3² + 4² = ?","ok":25,"why":"9 + 16 = 25","m":"head","id":"c3-5"},{"a":"c","l":3,"t":"num","q":"2³ × 5 = ?","ok":40,"why":"2³ = 8, and 8 × 5 = 40.","m":"head","id":"c3-6"},{"a":"c","l":3,"t":"num","q":"0.06 × 50 = ?","ok":3,"why":"6 × 50 = 300, then 2 decimal places gives 3.","m":"head","id":"c3-7"},{"a":"c","l":3,"t":"num","q":"Write 1/8 as a decimal.","ok":0.125,"why":"1 ÷ 2 ÷ 2 ÷ 2 = 0.125","tol":0.0001,"m":"head","id":"c3-8"},{"a":"c","l":3,"t":"num","q":"5.5 × 4 = ?","ok":22,"why":"5 × 4 = 20, 0.5 × 4 = 2.","m":"head","id":"c3-9"},{"a":"c","l":1,"t":"num","q":"(12 + 8) × 3.5 = ?","ok":70,"why":"Key it in with brackets: (12 + 8) × 3.5","tol":0.001,"m":"calc","id":"c1-12"},{"a":"c","l":1,"t":"num","q":"1452 ÷ 12 = ?","ok":121,"why":"Estimate first: 1200 ÷ 12 = 100, so about 120.","m":"calc","id":"c1-13"},{"a":"c","l":1,"t":"num","q":"0.35 × 840 = ?","ok":294,"why":"Estimate: 0.35 is about a third, and a third of 840 is 280.","tol":0.001,"m":"calc","id":"c1-14"},{"a":"c","l":1,"t":"num","q":"15% of 360 = ?","ok":54,"why":"Key 0.15 × 360 (15% = 0.15).","tol":0.001,"m":"calc","id":"c1-15"},{"a":"c","l":1,"t":"num","q":"18.5 × 12.4 = ?","ok":229.4,"why":"Estimate: 20 × 12 = 240.","tol":0.001,"m":"calc","id":"c1-16"},{"a":"c","l":1,"t":"num","q":"365.4 + 28.75 = ?","ok":394.15,"why":"Line up the decimal points.","tol":0.001,"m":"calc","id":"c1-17"},{"a":"c","l":2,"t":"num","q":"7.2² = ?","ok":51.84,"why":"Use the x² key, or 7.2 × 7.2.","tol":0.001,"m":"calc","id":"c2-12"},{"a":"c","l":2,"t":"num","q":"√196 = ?","ok":14,"why":"Use the square root key.","m":"calc","id":"c2-13"},{"a":"c","l":2,"t":"num","q":"3.6 × (4.2 + 1.3) = ?","ok":19.8,"why":"Brackets first: 4.2 + 1.3 = 5.5, then × 3.6.","tol":0.001,"m":"calc","id":"c2-14"},{"a":"c","l":2,"t":"num","q":"5 − 2 × (3 − 8) = ?","ok":15,"why":"Brackets: (3 − 8) = −5. Then × comes before −: 5 − (−10) = 15.","m":"calc","id":"c2-15"},{"a":"c","l":2,"t":"num","q":"A circle has radius 7 cm. Use the π key. Find the circumference to 1 decimal place.","ok":44.0,"why":"2 × π × 7 = 43.98…, which rounds to 44.0","u":"cm","tol":0.05,"m":"calc","id":"c2-16"},{"a":"c","l":2,"t":"num","q":"A circle has radius 5 cm. Use the π key. Find the area to 1 decimal place.","ok":78.5,"why":"π × 5² = 78.53…, which rounds to 78.5","u":"cm²","tol":0.05,"m":"calc","id":"c2-17"},{"a":"c","l":2,"t":"num","q":"Find the mean of 12.5, 14.2, 16.8 and 15.5.","ok":14.75,"why":"Add: 59. Then ÷ 4.","tol":0.001,"m":"calc","id":"c2-18"},{"a":"c","l":2,"t":"num","q":"48 ÷ (2 + 4) = ?","ok":8,"why":"Brackets first, or the calculator divides by 2 only.","m":"calc","id":"c2-19"},{"a":"c","l":3,"t":"num","q":"4.5 × 10³ written as an ordinary number.","ok":4500,"why":"10³ = 1000.","m":"calc","id":"c3-10"},{"a":"c","l":3,"t":"num","q":"3.2 × 10⁴ written as an ordinary number.","ok":32000,"why":"10⁴ = 10 000, so move the decimal 4 places right.","m":"calc","id":"c3-11"},{"a":"c","l":3,"t":"num","q":"6.7 × 10⁻² written as an ordinary number.","ok":0.067,"why":"Negative power: move the decimal 2 places left.","tol":0.0001,"m":"calc","id":"c3-12"},{"a":"c","l":3,"t":"num","q":"A bus goes 72 km in 50 minutes. Find its speed in km/h.","ok":86.4,"why":"Change 50 min to hours first: 50 ÷ 60. Then 72 ÷ (50 ÷ 60). Use brackets!","u":"km/h","tol":0.01,"m":"calc","id":"c3-13"},{"a":"c","l":3,"t":"num","q":"12.5% of 640 = ?","ok":80,"why":"Key 0.125 × 640.","m":"calc","id":"c3-14"},{"a":"c","l":3,"t":"num","q":"240 ÷ 0.8 = ?","ok":300,"why":"Estimate: dividing by less than 1 makes it bigger.","m":"calc","id":"c3-15"},{"a":"c","l":3,"t":"num","q":"√(5² + 12²) = ?","ok":13,"why":"Key the sum inside the root first: 25 + 144 = 169.","m":"calc","id":"c3-16"},{"a":"c","l":3,"t":"num","q":"3.14 × 6.5² to 1 decimal place.","ok":132.7,"why":"6.5² = 42.25, then × 3.14 = 132.665, which rounds to 132.7","tol":0.05,"m":"calc","id":"c3-17"},{"a":"c","l":3,"t":"num","q":"A block has mass 468 g and volume 60 cm³. Find its density.","ok":7.8,"why":"468 ÷ 60 = 7.8","u":"g/cm³","tol":0.001,"m":"calc","id":"c3-18"},{"a":"c","l":3,"t":"num","q":"24.6 ÷ 7 to 2 decimal places.","ok":3.51,"why":"24.6 ÷ 7 = 3.5142…, which rounds to 3.51","tol":0.005,"m":"calc","id":"c3-19"},{"a":"c","l":3,"t":"num","q":"A circuit has V = 230 and R = 46. Find the current I = V ÷ R.","ok":5,"why":"230 ÷ 46 = 5","u":"A","m":"calc","id":"c3-20"},{"a":"f","l":1,"t":"mc","q":"The angles inside a triangle add up to…","ch":["180°","90°","270°","360°"],"ok":"180°","why":"Always 180°, for every triangle.","y":"Y8 Maths","id":"f1-13"},{"a":"f","l":1,"t":"mc","q":"Angles on a straight line add up to…","ch":["180°","90°","270°","360°"],"ok":"180°","why":"A straight line is half a turn: 180°.","y":"Y8 Maths","id":"f1-14"},{"a":"f","l":1,"t":"mc","q":"Angles around a point add up to…","ch":["360°","90°","180°","270°"],"ok":"360°","why":"A full turn is 360°.","y":"Y8 Maths","id":"f1-15"},{"a":"f","l":1,"t":"mc","q":"The angles inside a quadrilateral add up to…","ch":["360°","180°","270°","540°"],"ok":"360°","why":"Split it into 2 triangles: 2 × 180° = 360°.","y":"Y8 Maths","id":"f1-16"},{"a":"f","l":1,"t":"num","q":"Two angles of a triangle are 65° and 48°. What is the third angle?","ok":67,"why":"65 + 48 = 113, and 180 − 113 = 67","y":"Y8 Maths","u":"°","id":"f1-17"},{"a":"f","l":1,"t":"num","q":"Two angles on a straight line: one is 115°. What is the other?","ok":65,"why":"180 − 115 = 65","y":"Y8 Maths","u":"°","id":"f1-18"},{"a":"f","l":1,"t":"mc","q":"Two parallel lines are crossed by another line. CORRESPONDING angles are…","ch":["equal","added to make 180°","added to make 90°","double each other"],"ok":"equal","why":"Think of an F shape: the angles match.","y":"Y8 Maths","id":"f1-19"},{"a":"f","l":1,"t":"mc","q":"Between parallel lines, CO-INTERIOR (allied) angles…","ch":["add up to 180°","are equal","add up to 90°","add up to 360°"],"ok":"add up to 180°","why":"Think of a C or U shape: the two angles together make 180°.","y":"Y8 Maths","id":"f1-20"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the sum of the interior angles of a polygon with n sides?","ch":["(n − 2) × 180°","n × 180°","(n − 1) × 180°","(n + 2) × 180°"],"ok":"(n − 2) × 180°","why":"Split the polygon into triangles from one corner: that makes n − 2 triangles.","y":"Y8 Maths","id":"f2-27"},{"a":"f","l":2,"t":"num","q":"What is the sum of the interior angles of a hexagon (6 sides)?","ok":720,"why":"(6 − 2) × 180 = 4 × 180 = 720","y":"Y8 Maths","u":"°","id":"f2-28"},{"a":"f","l":2,"t":"num","q":"What is the sum of the interior angles of a pentagon (5 sides)?","ok":540,"why":"(5 − 2) × 180 = 540","y":"Y8 Maths","u":"°","id":"f2-29"},{"a":"f","l":2,"t":"mc","q":"Which formula gives ONE exterior angle of a REGULAR polygon with n sides?","ch":["360° ÷ n","180° ÷ n","(n − 2) × 180° ÷ n","n ÷ 360°"],"ok":"360° ÷ n","why":"The exterior angles of any polygon add up to 360°.","y":"Y8 Maths","id":"f2-30"},{"a":"f","l":2,"t":"num","q":"A regular polygon has 10 sides. How big is one exterior angle?","ok":36,"why":"360 ÷ 10 = 36","y":"Y8 Maths","u":"°","id":"f2-31"},{"a":"f","l":2,"t":"num","q":"A regular octagon (8 sides). How big is one INTERIOR angle?","ok":135,"why":"Exterior = 360 ÷ 8 = 45, so interior = 180 − 45 = 135","y":"Y8 Maths","u":"°","id":"f2-32"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the VOLUME of any prism?","ch":["cross-section area × length","perimeter × length","base × height","½ × base × height × length"],"ok":"cross-section area × length","why":"Slice it anywhere and you see the same shape. Area of that shape times the length.","y":"Y8 Maths","id":"f2-33"},{"a":"f","l":2,"t":"num","q":"A triangular prism has an end area of 12 cm² and is 5 cm long. What is its volume?","ok":60,"why":"12 × 5 = 60","y":"Y8 Maths","u":"cm³","id":"f2-34"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the SURFACE AREA of a cuboid?","ch":["2 × (lw + lh + wh)","l × w × h","l + w + h","4 × (l + w + h)"],"ok":"2 × (lw + lh + wh)","why":"Three pairs of faces. Add the three different face areas, then double.","y":"Y8 Maths","id":"f2-35"},{"a":"f","l":2,"t":"num","q":"A cuboid is 5 cm × 4 cm × 3 cm. What is its SURFACE AREA?","ok":94,"why":"2 × (5×4 + 5×3 + 4×3) = 2 × (20 + 15 + 12) = 94","y":"Y8 Maths","u":"cm²","id":"f2-36"},{"a":"f","l":3,"t":"mc","q":"Which formula gives the TOTAL SURFACE AREA of a closed cylinder?","ch":["2πr² + 2πrh","π r² h","2πrh","πr² + πrh"],"ok":"2πr² + 2πrh","why":"Two circles (2πr²) plus the curved wall (2πrh).","y":"Y8 Maths","id":"f3-21"},{"a":"f","l":3,"t":"num","q":"A closed cylinder has radius 3 cm and height 5 cm. Use π = 3.14. What is its TOTAL SURFACE AREA?","ok":150.72,"why":"2 × 3.14 × 9 = 56.52, and 2 × 3.14 × 3 × 5 = 94.2. Total 150.72","y":"Y8 Maths","u":"cm²","tol":0.01,"id":"f3-22"},{"a":"f","l":2,"t":"mc","q":"Which formula gives PERCENTAGE CHANGE?","ch":["change ÷ original × 100","change ÷ new × 100","new ÷ original × 100","change × 100"],"ok":"change ÷ original × 100","why":"Always compare to where you STARTED.","y":"Y8 Maths","id":"f2-37"},{"a":"f","l":2,"t":"num","q":"A price goes from 80 to 100. What is the percentage increase?","ok":25,"why":"Change 20, 20 ÷ 80 = 0.25, which is 25%","y":"Y8 Maths","u":"%","id":"f2-38"},{"a":"f","l":2,"t":"mc","q":"What is the method for sharing an amount in a RATIO?","ch":["add the parts, divide, then multiply","divide by the first number only","multiply the two numbers","subtract the smaller from the larger"],"ok":"add the parts, divide, then multiply","why":"3:5 means 8 parts. Find one part, then multiply.","y":"Y8 Maths","id":"f2-39"},{"a":"f","l":2,"t":"num","q":"Share 240 in the ratio 3 : 5. How much is the LARGER share?","ok":150,"why":"3 + 5 = 8 parts. 240 ÷ 8 = 30. Then 5 × 30 = 150.","y":"Y8 Maths","id":"f2-40"},{"a":"f","l":2,"t":"mc","q":"Which formula gives PROBABILITY?","ch":["favourable outcomes ÷ total outcomes","total outcomes ÷ favourable outcomes","favourable × total","favourable − total"],"ok":"favourable outcomes ÷ total outcomes","why":"A probability is never bigger than 1.","y":"Y8 Maths","id":"f2-41"},{"a":"f","l":2,"t":"num","q":"A bag has 3 red and 5 blue counters. What is P(red) as a decimal?","ok":0.375,"why":"3 ÷ 8 = 0.375","y":"Y8 Maths","tol":0.001,"id":"f2-42"},{"a":"f","l":2,"t":"mc","q":"What is the RANGE of a set of numbers?","ch":["biggest − smallest","biggest + smallest","the middle number","total ÷ how many"],"ok":"biggest − smallest","why":"Range tells how spread out the numbers are.","y":"Y8 Maths","id":"f2-43"},{"a":"f","l":2,"t":"num","q":"Find the MEDIAN of 3, 7, 5, 9, 11.","ok":7,"why":"Put in order: 3, 5, 7, 9, 11. The middle one is 7.","y":"Y8 Maths","id":"f2-44"},{"a":"f","l":3,"t":"num","q":"Find the MEDIAN of 4, 8, 6, 10.","ok":7,"why":"Order: 4, 6, 8, 10. Two middle numbers, so (6 + 8) ÷ 2 = 7.","y":"Y8 Maths","id":"f3-23"},{"a":"f","l":2,"t":"mc","q":"Factorise 6x + 9.","ch":["3(2x + 3)","3(2x + 9)","6(x + 9)","3(6x + 3)"],"ok":"3(2x + 3)","why":"Take out the biggest common factor, 3. Check by expanding.","y":"Y8 Maths","id":"f2-45"},{"a":"f","l":2,"t":"mc","q":"Expand 3(x − 4).","ch":["3x − 12","3x − 4","3x + 12","x − 12"],"ok":"3x − 12","why":"Multiply BOTH terms inside the bracket by 3.","y":"Y8 Maths","id":"f2-46"},{"a":"f","l":2,"t":"mc","q":"a⁴ × a³ = ?","ch":["a⁷","a¹²","a","2a⁷"],"ok":"a⁷","why":"Multiplying powers of the same base: ADD the powers.","y":"Y8 Maths","id":"f2-47"},{"a":"f","l":2,"t":"mc","q":"a⁶ ÷ a² = ?","ch":["a⁴","a³","a⁸","a¹²"],"ok":"a⁴","why":"Dividing powers of the same base: SUBTRACT the powers.","y":"Y8 Maths","id":"f2-48"},{"a":"f","l":2,"t":"num","q":"Solve 3x + 5 = 20. What is x?","ok":5,"why":"Take 5 from both sides: 3x = 15. Then ÷ 3: x = 5.","y":"Y8 Maths","id":"f2-49"},{"a":"f","l":2,"t":"num","q":"Solve 2(x − 4) = 10. What is x?","ok":9,"why":"Expand: 2x − 8 = 10. Then 2x = 18 and x = 9.","y":"Y8 Maths","id":"f2-50"},{"a":"f","l":3,"t":"num","q":"Solve 5x − 7 = 3x + 9. What is x?","ok":8,"why":"Take 3x from both sides: 2x − 7 = 9. Then 2x = 16 and x = 8.","y":"Y8 Maths","id":"f3-24"},{"a":"f","l":2,"t":"mc","q":"In a right-angled triangle, SIN of an angle is…","ch":["opposite ÷ hypotenuse","adjacent ÷ hypotenuse","opposite ÷ adjacent","hypotenuse ÷ opposite"],"ok":"opposite ÷ hypotenuse","why":"SOH: Sin = Opposite ÷ Hypotenuse.","y":"Y9 Maths","id":"f2-51"},{"a":"f","l":2,"t":"mc","q":"In a right-angled triangle, COS of an angle is…","ch":["adjacent ÷ hypotenuse","opposite ÷ hypotenuse","opposite ÷ adjacent","adjacent ÷ opposite"],"ok":"adjacent ÷ hypotenuse","why":"CAH: Cos = Adjacent ÷ Hypotenuse.","y":"Y9 Maths","id":"f2-52"},{"a":"f","l":2,"t":"mc","q":"In a right-angled triangle, TAN of an angle is…","ch":["opposite ÷ adjacent","opposite ÷ hypotenuse","adjacent ÷ hypotenuse","adjacent ÷ opposite"],"ok":"opposite ÷ adjacent","why":"TOA: Tan = Opposite ÷ Adjacent.","y":"Y9 Maths","id":"f2-53"},{"a":"f","l":2,"t":"num","q":"A right-angled triangle has hypotenuse 13 cm and one short side 5 cm. How long is the other short side?","ok":12,"why":"13² − 5² = 169 − 25 = 144, and the square root of 144 is 12.","y":"Y9 Maths","u":"cm","id":"f2-54"},{"a":"f","l":2,"t":"mc","q":"Which formula gives the GRADIENT of a line through (x₁, y₁) and (x₂, y₂)?","ch":["(y₂ − y₁) ÷ (x₂ − x₁)","(x₂ − x₁) ÷ (y₂ − y₁)","(y₂ + y₁) ÷ (x₂ + x₁)","y₁ ÷ x₁"],"ok":"(y₂ − y₁) ÷ (x₂ − x₁)","why":"Gradient = rise ÷ run: up first, across second.","y":"Y9 Maths","id":"f2-55"},{"a":"f","l":2,"t":"num","q":"Find the gradient of the line through (1, 2) and (3, 8).","ok":3,"why":"Rise = 8 − 2 = 6, run = 3 − 1 = 2, 6 ÷ 2 = 3","y":"Y9 Maths","id":"f2-56"},{"a":"f","l":2,"t":"mc","q":"In y = mx + c, what does m tell you?","ch":["the gradient","the y-intercept","the x-intercept","the midpoint"],"ok":"the gradient","why":"m is the slope. c is where the line crosses the y-axis.","y":"Y9 Maths","id":"f2-57"},{"a":"f","l":3,"t":"mc","q":"Which formula gives the VOLUME of a pyramid?","ch":["⅓ × base area × height","base area × height","½ × base area × height","⅓ × base perimeter × height"],"ok":"⅓ × base area × height","why":"A pyramid is one third of the prism with the same base and height.","y":"Y9 Maths","id":"f3-25"},{"a":"f","l":3,"t":"mc","q":"Which formula gives the VOLUME of a cone?","ch":["⅓ × π × r² × h","π × r² × h","⅓ × π × r × h","½ × π × r² × h"],"ok":"⅓ × π × r² × h","why":"A cone is one third of a cylinder.","y":"Y9 Maths","id":"f3-26"},{"a":"f","l":3,"t":"mc","q":"Which formula gives the CURVED surface area of a cone (slant height l)?","ch":["π × r × l","π × r² × l","2 × π × r × l","π × r × h"],"ok":"π × r × l","why":"Use the slant height l, not the upright height h.","y":"Y9 Maths","id":"f3-27"},{"a":"f","l":3,"t":"mc","q":"Which formula gives the VOLUME of a sphere?","ch":["4⁄3 × π × r³","4 × π × r²","4⁄3 × π × r²","π × r³"],"ok":"4⁄3 × π × r³","why":"Cubed radius, with the 4⁄3.","y":"Y9 Maths","id":"f3-28"},{"a":"f","l":3,"t":"mc","q":"Which formula gives the SURFACE AREA of a sphere?","ch":["4 × π × r²","4⁄3 × π × r³","2 × π × r²","π × r²"],"ok":"4 × π × r²","why":"Four times the area of a circle with the same radius.","y":"Y9 Maths","id":"f3-29"},{"a":"f","l":3,"t":"num","q":"A square pyramid has a 6 cm × 6 cm base and height 5 cm. What is its volume?","ok":60,"why":"⅓ × 36 × 5 = 60","y":"Y9 Maths","u":"cm³","id":"f3-30"},{"a":"f","l":3,"t":"num","q":"A cone has radius 3 cm and height 4 cm. Use π = 3.14. What is its volume?","ok":37.68,"why":"⅓ × 3.14 × 9 × 4 = 37.68","y":"Y9 Maths","u":"cm³","tol":0.01,"id":"f3-31"},{"a":"f","l":3,"t":"num","q":"A sphere has radius 3 cm. Use π = 3.14. What is its volume?","ok":113.04,"why":"4⁄3 × 3.14 × 27 = 113.04","y":"Y9 Maths","u":"cm³","tol":0.01,"id":"f3-32"},{"a":"f","l":3,"t":"num","q":"A sphere has radius 5 cm. Use π = 3.14. What is its surface area?","ok":314,"why":"4 × 3.14 × 25 = 314","y":"Y9 Maths","u":"cm²","id":"f3-33"},{"a":"f","l":3,"t":"num","q":"A cone has radius 3 cm and slant height 5 cm. Use π = 3.14. What is its CURVED surface area?","ok":47.1,"why":"3.14 × 3 × 5 = 47.1","y":"Y9 Maths","u":"cm²","tol":0.01,"id":"f3-34"},{"a":"f","l":3,"t":"mc","q":"Which number is written in STANDARD FORM?","ch":["3.5 × 10⁴","35 × 10³","0.35 × 10⁵","350 × 10²"],"ok":"3.5 × 10⁴","why":"Standard form is a × 10ⁿ where a is at least 1 and less than 10.","y":"Y9 Maths","id":"f3-35"},{"a":"f","l":3,"t":"mc","q":"Write 5 600 000 in standard form.","ch":["5.6 × 10⁶","56 × 10⁵","0.56 × 10⁷","5.6 × 10⁵"],"ok":"5.6 × 10⁶","why":"Move the decimal point 6 places to get 5.6.","y":"Y9 Maths","id":"f3-36"},{"a":"f","l":3,"t":"mc","q":"Write 0.00072 in standard form.","ch":["7.2 × 10⁻⁴","7.2 × 10⁻³","7.2 × 10⁴","72 × 10⁻⁵"],"ok":"7.2 × 10⁻⁴","why":"Small numbers get a NEGATIVE power. Move the point 4 places.","y":"Y9 Maths","id":"f3-37"},{"a":"f","l":3,"t":"num","q":"Solve the pair: x + y = 10 and x − y = 2. What is x?","ok":6,"why":"Add the two equations: 2x = 12, so x = 6 (then y = 4).","y":"Y9 Maths","id":"f3-38"},{"a":"f","l":3,"t":"num","q":"Solve the pair: 2x + y = 11 and x − y = 1. What is x?","ok":4,"why":"Add them: 3x = 12, so x = 4 (then y = 3).","y":"Y9 Maths","id":"f3-39"},{"a":"f","l":3,"t":"mc","q":"Solve 2x + 3 > 11.","ch":["x > 4","x < 4","x > 7","x > 14"],"ok":"x > 4","why":"Take 3: 2x > 8. Then ÷ 2: x > 4.","y":"Y9 Maths","id":"f3-40"},{"a":"f","l":3,"t":"mc","q":"Solve −2x < 6.","ch":["x > −3","x < −3","x > 3","x < 3"],"ok":"x > −3","why":"Dividing by a NEGATIVE flips the inequality sign.","y":"Y9 Maths","id":"f3-41"},{"a":"f","l":3,"t":"mc","q":"For two independent events, P(A and B) = ?","ch":["P(A) × P(B)","P(A) + P(B)","P(A) − P(B)","P(A) ÷ P(B)"],"ok":"P(A) × P(B)","why":"Multiply the probabilities.","y":"Y9 Maths","id":"f3-42"},{"a":"f","l":3,"t":"num","q":"P(A) = 0.5 and P(B) = 0.4, and they are independent. What is P(A and B)?","ok":0.2,"why":"0.5 × 0.4 = 0.2","y":"Y9 Maths","tol":0.001,"id":"f3-43"},{"a":"f","l":3,"t":"num","q":"The probability of rain is 0.3. What is the probability of NO rain?","ok":0.7,"why":"P(not A) = 1 − P(A) = 1 − 0.3","y":"Y9 Maths","tol":0.001,"id":"f3-44"},{"a":"f","l":3,"t":"mc","q":"Which formula gives the INTERQUARTILE RANGE?","ch":["Q3 − Q1","Q3 + Q1","biggest − smallest","Q2 − Q1"],"ok":"Q3 − Q1","why":"It is the spread of the middle half of the data.","y":"Y9 Maths","id":"f3-45"},{"a":"f","l":3,"t":"num","q":"Q1 = 12 and Q3 = 20. What is the interquartile range?","ok":8,"why":"20 − 12 = 8","y":"Y9 Maths","id":"f3-46"},{"a":"f","l":3,"t":"mc","q":"A ∩ B means…","ch":["in BOTH A and B","in A or B or both","in A but not B","not in A"],"ok":"in BOTH A and B","why":"∩ is the overlap of the Venn diagram.","y":"Y10 Maths","id":"f3-47"},{"a":"f","l":3,"t":"mc","q":"A′ (A complement) means…","ch":["everything NOT in A","everything in A","in both A and B","in A or B"],"ok":"everything NOT in A","why":"The dash means 'not'.","y":"Y10 Maths","id":"f3-48"},{"a":"f","l":3,"t":"mc","q":"Which formula gives n(A ∪ B)?","ch":["n(A) + n(B) − n(A ∩ B)","n(A) + n(B)","n(A) × n(B)","n(A) − n(B)"],"ok":"n(A) + n(B) − n(A ∩ B)","why":"The overlap gets counted twice, so take it off once.","y":"Y10 Maths","id":"f3-49"},{"a":"f","l":3,"t":"num","q":"n(A) = 12, n(B) = 9 and n(A ∩ B) = 4. What is n(A ∪ B)?","ok":17,"why":"12 + 9 − 4 = 17","y":"Y10 Maths","id":"f3-50"},{"a":"f","l":4,"t":"mc","q":"Which formula solves ax² + bx + c = 0?","ch":["x = (−b ± √(b² − 4ac)) ÷ 2a","x = (b ± √(b² + 4ac)) ÷ 2a","x = −b ÷ 2a only","x = (−b ± (b² − 4ac)) ÷ a"],"ok":"x = (−b ± √(b² − 4ac)) ÷ 2a","why":"The quadratic formula. Learn the shape of the root part: b² − 4ac.","y":"Y10 Maths","id":"f4-1"},{"a":"f","l":4,"t":"num","q":"For x² − 5x + 6 = 0, find the discriminant b² − 4ac.","ok":1,"why":"(−5)² − 4 × 1 × 6 = 25 − 24 = 1","y":"Y10 Maths","id":"f4-2"},{"a":"f","l":3,"t":"mc","q":"Factorise x² − 5x + 6.","ch":["(x − 2)(x − 3)","(x + 2)(x + 3)","(x − 1)(x − 6)","(x − 2)(x + 3)"],"ok":"(x − 2)(x − 3)","why":"Find two numbers that multiply to +6 and add to −5: −2 and −3.","y":"Y10 Maths","id":"f3-51"},{"a":"f","l":3,"t":"num","q":"Solve x² − 5x + 6 = 0. What is the SMALLER solution?","ok":2,"why":"(x − 2)(x − 3) = 0, so x = 2 or x = 3.","y":"Y10 Maths","id":"f3-52"},{"a":"f","l":3,"t":"mc","q":"Factorise x² − 9.","ch":["(x + 3)(x − 3)","(x − 3)²","(x + 9)(x − 1)","(x − 9)(x + 1)"],"ok":"(x + 3)(x − 3)","why":"Difference of two squares: a² − b² = (a + b)(a − b).","y":"Y10 Maths","id":"f3-53"},{"a":"f","l":3,"t":"mc","q":"Expand (x + 3)(x + 4).","ch":["x² + 7x + 12","x² + 12","x² + 7x + 7","x² + 12x + 7"],"ok":"x² + 7x + 12","why":"x² + 4x + 3x + 12.","y":"Y10 Maths","id":"f3-54"},{"a":"f","l":3,"t":"num","q":"What is the distance between (0, 0) and (6, 8)?","ok":10,"why":"Pythagoras: √(6² + 8²) = √100 = 10","y":"Y10 Maths","id":"f3-55"},{"a":"f","l":3,"t":"num","q":"What is the y-coordinate of the midpoint of (2, 4) and (6, 10)?","ok":7,"why":"Average the y-values: (4 + 10) ÷ 2 = 7","y":"Y10 Maths","id":"f3-56"},{"a":"f","l":3,"t":"mc","q":"Parallel lines have…","ch":["the same gradient","gradients that multiply to −1","opposite gradients","the same y-intercept"],"ok":"the same gradient","why":"They slope the same way, so they never meet.","y":"Y10 Maths","id":"f3-57"},{"a":"f","l":4,"t":"mc","q":"Gradients of PERPENDICULAR lines multiply to…","ch":["−1","1","0","2"],"ok":"−1","why":"A line with gradient 2 is perpendicular to one with gradient −½.","y":"Y10 Maths","id":"f4-3"},{"a":"f","l":4,"t":"mc","q":"Which is the SINE RULE?","ch":["a ÷ sin A = b ÷ sin B","a × sin A = b × sin B","sin a ÷ A = sin b ÷ B","a ÷ cos A = b ÷ cos B"],"ok":"a ÷ sin A = b ÷ sin B","why":"Each side divided by the sine of its OPPOSITE angle.","y":"Y10 Maths","id":"f4-4"},{"a":"f","l":4,"t":"mc","q":"Which is the COSINE RULE?","ch":["a² = b² + c² − 2bc cos A","a² = b² + c² + 2bc cos A","a = b + c − 2bc cos A","a² = b² − c² − 2bc cos A"],"ok":"a² = b² + c² − 2bc cos A","why":"Like Pythagoras, with a correction term. A is opposite side a.","y":"Y10 Maths","id":"f4-5"},{"a":"f","l":4,"t":"mc","q":"Which formula gives the AREA of any triangle from two sides and the angle between them?","ch":["½ × a × b × sin C","½ × a × b × cos C","a × b × sin C","½ × a × b"],"ok":"½ × a × b × sin C","why":"Half × side × side × sine of the angle between them.","y":"Y10 Maths","id":"f4-6"},{"a":"f","l":4,"t":"num","q":"A triangle has sides 6 cm and 8 cm with a 30° angle between them. What is its area?","ok":12,"why":"½ × 6 × 8 × sin 30° = 24 × 0.5 = 12","y":"Y10 Maths","u":"cm²","id":"f4-7"},{"a":"f","l":4,"t":"num","q":"Sine rule: side a = 10 with A = 30°, and B = 90°. Find side b.","ok":20,"why":"b = a × sin B ÷ sin A = 10 × 1 ÷ 0.5 = 20","y":"Y10 Maths","id":"f4-8"},{"a":"f","l":4,"t":"num","q":"Cosine rule: b = 3, c = 4 and A = 60°. What is a²?","ok":13,"why":"9 + 16 − 2 × 3 × 4 × cos 60° = 25 − 12 = 13","y":"Y10 Maths","id":"f4-9"},{"a":"f","l":3,"t":"mc","q":"The ANGLE AT THE CENTRE of a circle is ___ the angle at the circumference on the same arc.","ch":["double","equal to","half","triple"],"ok":"double","why":"Centre angle = 2 × circumference angle.","y":"Y10 Maths","id":"f3-58"},{"a":"f","l":3,"t":"mc","q":"An angle in a SEMICIRCLE is…","ch":["90°","180°","45°","60°"],"ok":"90°","why":"Triangle on a diameter always has a right angle.","y":"Y10 Maths","id":"f3-59"},{"a":"f","l":3,"t":"mc","q":"Opposite angles of a CYCLIC quadrilateral…","ch":["add up to 180°","are equal","add up to 90°","add up to 360°"],"ok":"add up to 180°","why":"All four corners sit on the circle.","y":"Y10 Maths","id":"f3-60"},{"a":"f","l":3,"t":"mc","q":"A TANGENT meets the radius at…","ch":["90°","45°","180°","60°"],"ok":"90°","why":"Tangent is perpendicular to the radius at the touching point.","y":"Y10 Maths","id":"f3-61"},{"a":"f","l":3,"t":"num","q":"One angle of a cyclic quadrilateral is 110°. What is the OPPOSITE angle?","ok":70,"why":"180 − 110 = 70","y":"Y10 Maths","u":"°","id":"f3-62"},{"a":"f","l":3,"t":"num","q":"The angle at the centre is 80°. What is the angle at the circumference on the same arc?","ok":40,"why":"Half of 80 = 40","y":"Y10 Maths","u":"°","id":"f3-63"},{"a":"f","l":4,"t":"mc","q":"Lengths of a shape are enlarged by scale factor k. Its AREA is multiplied by…","ch":["k²","k","2k","k³"],"ok":"k²","why":"Area has two lengths. VOLUME is multiplied by k³.","y":"Y10 Maths","id":"f4-10"},{"a":"f","l":4,"t":"num","q":"A shape is enlarged with scale factor 3. By what factor does its AREA grow?","ok":9,"why":"3² = 9","y":"Y10 Maths","id":"f4-11"},{"a":"f","l":4,"t":"num","q":"A solid is enlarged with scale factor 2. By what factor does its VOLUME grow?","ok":8,"why":"2³ = 8","y":"Y10 Maths","id":"f4-12"},{"a":"f","l":4,"t":"num","q":"A shape has area 12 cm². It is enlarged with scale factor 2. What is the new area?","ok":48,"why":"12 × 2² = 12 × 4 = 48","y":"Y10 Maths","u":"cm²","id":"f4-13"},{"a":"f","l":4,"t":"mc","q":"Which formula gives ARC LENGTH?","ch":["θ ÷ 360 × 2 × π × r","θ ÷ 360 × π × r²","θ × 2 × π × r","360 ÷ θ × 2 × π × r"],"ok":"θ ÷ 360 × 2 × π × r","why":"A fraction of the circumference.","y":"Y10 Maths","id":"f4-14"},{"a":"f","l":4,"t":"mc","q":"Which formula gives the AREA of a SECTOR?","ch":["θ ÷ 360 × π × r²","θ ÷ 360 × 2 × π × r","θ × π × r²","360 ÷ θ × π × r²"],"ok":"θ ÷ 360 × π × r²","why":"A fraction of the circle's area.","y":"Y10 Maths","id":"f4-15"},{"a":"f","l":4,"t":"num","q":"A sector has angle 90° and radius 4 cm. Use π = 3.14. What is the ARC LENGTH?","ok":6.28,"why":"90 ÷ 360 = ¼, and ¼ × 2 × 3.14 × 4 = 6.28","y":"Y10 Maths","u":"cm","tol":0.01,"id":"f4-16"},{"a":"f","l":4,"t":"num","q":"A sector has angle 90° and radius 4 cm. Use π = 3.14. What is its AREA?","ok":12.56,"why":"¼ × 3.14 × 16 = 12.56","y":"Y10 Maths","u":"cm²","tol":0.01,"id":"f4-17"},{"a":"f","l":4,"t":"mc","q":"Which formula gives FREQUENCY DENSITY (for a histogram)?","ch":["frequency ÷ class width","frequency × class width","class width ÷ frequency","frequency + class width"],"ok":"frequency ÷ class width","why":"In a histogram, the AREA of a bar shows the frequency.","y":"Y10 Maths","id":"f4-18"},{"a":"f","l":4,"t":"num","q":"A class has frequency 30 and class width 5. What is the frequency density?","ok":6,"why":"30 ÷ 5 = 6","y":"Y10 Maths","id":"f4-19"},{"a":"f","l":4,"t":"mc","q":"On a cumulative frequency graph, the MEDIAN is read at…","ch":["n ÷ 2 (halfway up)","n ÷ 4","3n ÷ 4","n"],"ok":"n ÷ 2 (halfway up)","why":"Lower quartile at n ÷ 4, upper quartile at 3n ÷ 4.","y":"Y10 Maths","id":"f4-20"},{"a":"u","l":1,"t":"mc","q":"What unit is used for the SURFACE AREA of a cylinder?","ch":["cm²","cm","cm³","g"],"ok":"cm²","why":"Surface is a flat measure, so squared units.","y":"Y8 Maths","id":"u1-15"},{"a":"u","l":1,"t":"mc","q":"What unit is used for ANGLES?","ch":["degrees (°)","cm","cm²","kg"],"ok":"degrees (°)","why":"A full turn is 360°.","y":"Y8 Maths","id":"u1-16"},{"a":"u","l":2,"t":"mc","q":"A prism has end area 12 cm² and length 5 cm. Its volume is in…","ch":["cm³","cm²","cm","g"],"ok":"cm³","why":"cm² × cm = cm³.","y":"Y8 Maths","id":"u2-16"},{"a":"u","l":2,"t":"num","q":"Change 2.5 litres into cm³.","ok":2500,"why":"1 L = 1000 cm³, so 2.5 × 1000.","y":"Y8 Maths","u":"cm³","id":"u2-17"},{"a":"u","l":2,"t":"num","q":"Change 1 m³ into cm³.","ok":1000000,"why":"1 m = 100 cm, so 100 × 100 × 100 = 1 000 000.","y":"Y8 Maths","u":"cm³","id":"u2-18"},{"a":"u","l":2,"t":"num","q":"A pump moves 5 litres per minute. How many litres per hour is that?","ok":300,"why":"5 × 60 = 300.","y":"Y8 Maths","u":"L/h","id":"u2-19"},{"a":"u","l":3,"t":"num","q":"A tank is 50 cm × 40 cm × 30 cm. How many LITRES does it hold?","ok":60,"why":"50 × 40 × 30 = 60 000 cm³, and 1000 cm³ = 1 L, so 60 L.","y":"Y8 Maths","u":"L","id":"u3-19"},{"a":"u","l":3,"t":"num","q":"Change 3 hectares into m². (1 ha = 10 000 m²)","ok":30000,"why":"3 × 10 000 = 30 000.","y":"Y8 Maths","u":"m²","id":"u3-20"},{"a":"u","l":3,"t":"num","q":"Change 2 km² into m².","ok":2000000,"why":"1 km = 1000 m, so 1 km² = 1000 × 1000 = 1 000 000 m².","y":"Y9 Maths","u":"m²","id":"u3-21"},{"a":"u","l":3,"t":"num","q":"Change 3 × 10⁻³ m into millimetres.","ok":3,"why":"3 × 10⁻³ m = 0.003 m, and 1 m = 1000 mm, so 3 mm.","y":"Y9 Maths","u":"mm","id":"u3-22"},{"a":"c","l":1,"t":"num","q":"(−3) + (−5) = ?","ok":-8,"why":"Two negatives together make a bigger negative.","y":"Y8 Maths","m":"head","neg":1,"id":"c1-18"},{"a":"c","l":1,"t":"num","q":"2⁵ = ?","ok":32,"why":"2, 4, 8, 16, 32","y":"Y8 Maths","m":"head","id":"c1-19"},{"a":"c","l":1,"t":"num","q":"5³ = ?","ok":125,"why":"5 × 5 × 5 = 125","y":"Y8 Maths","m":"head","id":"c1-20"},{"a":"c","l":1,"t":"num","q":"√81 = ?","ok":9,"why":"9 × 9 = 81","y":"Y8 Maths","m":"head","id":"c1-21"},{"a":"c","l":1,"t":"num","q":"The cube root of 27 is?","ok":3,"why":"3 × 3 × 3 = 27","y":"Y8 Maths","m":"head","id":"c1-22"},{"a":"c","l":1,"t":"num","q":"10⁴ = ?","ok":10000,"why":"A 1 followed by 4 zeros.","y":"Y8 Maths","m":"head","id":"c1-23"},{"a":"c","l":2,"t":"num","q":"7 − (−2) = ?","ok":9,"why":"Taking away a negative is the same as adding: 7 + 2.","y":"Y8 Maths","m":"head","id":"c2-20"},{"a":"c","l":2,"t":"num","q":"(−4) × (−5) = ?","ok":20,"why":"Negative × negative = positive.","y":"Y8 Maths","m":"head","id":"c2-21"},{"a":"c","l":2,"t":"num","q":"(−3)² = ?","ok":9,"why":"(−3) × (−3) = +9","y":"Y8 Maths","m":"head","id":"c2-22"},{"a":"c","l":2,"t":"num","q":"2/5 of 35 = ?","ok":14,"why":"35 ÷ 5 = 7, then × 2 = 14.","y":"Y8 Maths","m":"head","id":"c2-23"},{"a":"c","l":2,"t":"num","q":"40% of 250 = ?","ok":100,"why":"10% is 25, so 40% is 100.","y":"Y8 Maths","m":"head","id":"c2-24"},{"a":"c","l":3,"t":"num","q":"3/4 + 1/8 as a decimal.","ok":0.875,"why":"6/8 + 1/8 = 7/8 = 0.875","y":"Y8 Maths","tol":0.0001,"m":"head","id":"c3-21"},{"a":"c","l":2,"t":"num","q":"Increase 80 by 15%.","ok":92,"why":"80 × 1.15 = 92","y":"Y8 Maths","m":"calc","id":"c2-25"},{"a":"c","l":2,"t":"num","q":"Decrease 250 by 12%.","ok":220,"why":"250 × 0.88 = 220","y":"Y8 Maths","m":"calc","id":"c2-26"},{"a":"c","l":2,"t":"num","q":"√(7.5² + 10²) = ?","ok":12.5,"why":"Key the whole sum inside the root: 56.25 + 100 = 156.25","y":"Y9 Maths","m":"calc","id":"c2-27"},{"a":"c","l":2,"t":"num","q":"sin 30° = ? (set your calculator to DEGREES)","ok":0.5,"why":"Check the little D on the screen first.","y":"Y9 Maths","tol":0.001,"m":"calc","id":"c2-28"},{"a":"c","l":3,"t":"num","q":"After a 20% increase a price is 60. What was the ORIGINAL price?","ok":50,"why":"Original × 1.2 = 60, so original = 60 ÷ 1.2","y":"Y9 Maths","m":"calc","id":"c3-22"},{"a":"c","l":3,"t":"num","q":"1000 invested at 5% compound interest for 2 years. What is the total?","ok":1102.5,"why":"1000 × 1.05² = 1102.5","y":"Y10 Maths","tol":0.01,"m":"calc","id":"c3-23"},{"a":"c","l":3,"t":"num","q":"(3 × 10⁴) × (2 × 10³) as an ordinary number.","ok":60000000,"why":"3 × 2 = 6, and 10⁴ × 10³ = 10⁷, so 6 × 10⁷.","y":"Y9 Maths","m":"calc","id":"c3-24"},{"a":"c","l":3,"t":"num","q":"Find the angle: sin θ = 0.6. Give θ to 1 decimal place.","ok":36.9,"why":"Use sin⁻¹ (shift + sin): 36.87…","y":"Y9 Maths","u":"°","tol":0.05,"m":"calc","id":"c3-25"},{"a":"c","l":3,"t":"num","q":"Find the angle: tan θ = 1.5. Give θ to 1 decimal place.","ok":56.3,"why":"Use tan⁻¹: 56.31…","y":"Y9 Maths","u":"°","tol":0.05,"m":"calc","id":"c3-26"},{"a":"c","l":3,"t":"num","q":"x = 12 ÷ tan 35°. Give x to 1 decimal place.","ok":17.1,"why":"tan 35° = 0.7002…, then 12 ÷ 0.7002 = 17.13…","y":"Y9 Maths","tol":0.05,"m":"calc","id":"c3-27"},{"a":"c","l":3,"t":"num","q":"A sphere has radius 6 cm. Use the π key. Find its volume to 1 decimal place.","ok":904.8,"why":"4⁄3 × π × 6³ = 904.78…","y":"Y9 Maths","u":"cm³","tol":0.05,"m":"calc","id":"c3-28"},{"a":"c","l":3,"t":"num","q":"A cone has radius 3 cm and height 7 cm. Use the π key. Find its volume to 1 decimal place.","ok":66.0,"why":"⅓ × π × 3² × 7 = 65.97…","y":"Y9 Maths","u":"cm³","tol":0.05,"m":"calc","id":"c3-29"},{"a":"c","l":4,"t":"num","q":"Area = ½ × 7 × 9 × sin 40°. Give the area to 1 decimal place.","ok":20.2,"why":"31.5 × 0.6428 = 20.24…","y":"Y10 Maths","u":"cm²","tol":0.05,"m":"calc","id":"c4-1"},{"a":"c","l":4,"t":"num","q":"Cosine rule: a² = 3² + 4² − 2 × 3 × 4 × cos 60°. Find a to 2 decimal places.","ok":3.61,"why":"a² = 13, so a = 3.6055…","y":"Y10 Maths","tol":0.005,"m":"calc","id":"c4-2"}];
+PRACTICE_BANK.forEach(it => { it.n = it.ok; });
+
+function ensurePractice() {
+  if (!store.practice || typeof store.practice !== "object") store.practice = {};
+  if (!store.practice.stats) store.practice.stats = {};
+  if (store.practice.drill === undefined) store.practice.drill = null;
+  return store.practice;
+}
+function pStat(id) { const p = ensurePractice(); return p.stats[id] || { r: 0, w: 0 }; }
+// Year 10 maths stays hidden until Year 9 maths is cleared (80% of Y9 items nailed)
+const Y10_TAG = "Y10 Maths", Y9_TAG = "Y9 Maths", Y10_UNLOCK_SHARE = 0.8;
+function y9Progress() {
+  const y9 = PRACTICE_BANK.filter(it => it.y === Y9_TAG);
+  const done = y9.filter(it => pMastered(it.id)).length;
+  return { done, total: y9.length, need: Math.ceil(y9.length * Y10_UNLOCK_SHARE) };
+}
+function y10Unlocked() { const g = y9Progress(); return g.done >= g.need; }
+function practiceVisible(it) { return it.y !== Y10_TAG || y10Unlocked(); }
+function pMastered(id) { const s = pStat(id); return s.r >= 2 && s.r > s.w; }
+function pRecord(item, right) {
+  const p = ensurePractice();
+  const s = p.stats[item.id] || { r: 0, w: 0 };
+  if (right) s.r++; else s.w++;
+  s.last = todayStr();
+  p.stats[item.id] = s;
+  saveStore();
+}
+// Pure checker (also used by the smoke test)
+function practiceIsRight(item, input) {
+  if (item.t === "mc") return input === item.ok;
+  const raw = String(input == null ? "" : input).replace(/,/g, "").replace(/\s+/g, "").replace(/−/g, "-");
+  if (raw === "" || !/^-?\d*\.?\d+$/.test(raw)) return false;
+  const x = parseFloat(raw);
+  const tol = item.tol != null ? item.tol : Math.max(1e-9, Math.abs(item.ok) * 1e-9);
+  return Math.abs(x - item.ok) <= tol + 1e-12;
+}
+function pFmt(x) { return (Math.round(x * 1e6) / 1e6).toLocaleString("en-US", { maximumFractionDigits: 6 }); }
+
+// Easy first; missed items come back sooner; mastered ones last
+function pickPracticeItem(area, usedIds) {
+  const pool = PRACTICE_BANK.filter(it => it.a === area && practiceVisible(it) && !usedIds.has(it.id));
+  const list = pool.length ? pool : PRACTICE_BANK.filter(it => it.a === area && practiceVisible(it));
+  let best = null, bestScore = Infinity;
+  list.forEach(it => {
+    const s = pStat(it.id);
+    const score = it.l * 10 + (s.r + s.w) * 3 - (s.w > s.r ? 16 : 0) + (pMastered(it.id) ? 100 : 0) + Math.random() * 4;
+    if (score < bestScore) { bestScore = score; best = it; }
+  });
+  return best;
+}
+function pickDrill(dateStr) {
+  const ids = [];
+  ["f", "u", "c"].forEach((area, k) => {
+    const rng = seededRng(dateSeed(dateStr + "|drill|" + k));
+    const items = PRACTICE_BANK.filter(it => it.a === area && practiceVisible(it));
+    const open = items.filter(it => !pMastered(it.id));
+    const pool = (open.length ? open : items).slice().sort((a, b) => a.l - b.l || (pStat(a.id).r + pStat(a.id).w) - (pStat(b.id).r + pStat(b.id).w));
+    ids.push(pool[Math.floor(rng() * Math.min(4, pool.length))].id);
+  });
+  return ids;
+}
+function ensureDrill() {
+  const p = ensurePractice(), t = todayStr();
+  if (p.drill && p.drill.date === t && p.drill.ids && p.drill.ids.length && (p.drill.done.length || p.drill.ids.every(id => { const it = PRACTICE_BANK.find(x => x.id === id); return it && practiceVisible(it); }))) return p.drill;
+  p.drill = { date: t, ids: pickDrill(t), done: [], paid: false };
+  saveStore();
+  return p.drill;
+}
+function drillRowEl() {
+  const d = ensureDrill();
+  const n = d.done.length, all = n >= d.ids.length;
+  const row = document.createElement("button");
+  row.className = "special-row drill-row" + (all ? " done" : "");
+  row.innerHTML = `<span class="special-check">${all ? "✓" : "○"}</span><span class="special-text"><b>🧰 Quick Drill: 3 questions</b><small>${all ? "Done today · +1 coin earned" : (n ? n + " of 3 done · " : "") + "formula · units · calculation · +1 🪙"}</small></span>`;
+  row.onclick = () => { switchTab("mybridge"); startPractice({ kind: "drill" }); };
+  return row;
+}
+
+let practiceSess = null;
+function practiceRootEl() { return document.getElementById("practice-root"); }
+
+function renderPractice() {
+  practiceSess = null;
+  const root = practiceRootEl();
+  root.innerHTML = "";
+  const d = ensureDrill();
+  let html = `<div class="practice-grid">`;
+  ["f", "u", "c"].forEach(a => {
+    const items = PRACTICE_BANK.filter(it => it.a === a && practiceVisible(it));
+    const m = items.filter(it => pMastered(it.id)).length;
+    html += `<button class="practice-tile" data-area="${a}"><span class="pt-ic">${PRACTICE_AREAS[a].icon}</span><span class="pt-tx"><b>${PRACTICE_AREAS[a].name}</b><small>${PRACTICE_AREAS[a].blurb}</small></span><span class="pt-ct">${m}/${items.length}<small>nailed</small></span></button>`;
+  });
+  html += `</div>`;
+  root.innerHTML = html;
+  const g = y9Progress(), pr = ensurePractice();
+  const note = document.createElement("div");
+  note.className = "practice-note";
+  if (!y10Unlocked()) note.textContent = "🔒 Year 10 maths unlocks when Year 9 is cleared (" + g.done + " of " + g.need + " nailed).";
+  else if (!pr.y10Seen) { note.textContent = "🔓 Year 10 maths is unlocked! New questions will start to appear."; pr.y10Seen = true; saveStore(); }
+  else note.style.display = "none";
+  root.appendChild(note);
+  root.querySelectorAll(".practice-tile").forEach(b => b.onclick = () => startPractice({ kind: "area", area: b.dataset.area }));
+  const mix = document.createElement("button");
+  mix.className = "big-btn";
+  mix.innerHTML = `🎲 Mix it up<small>5 quick questions from all three</small>`;
+  mix.onclick = () => startPractice({ kind: "mixed" });
+  root.appendChild(mix);
+  if (d.done.length < d.ids.length) {
+    const dr = document.createElement("button");
+    dr.className = "big-btn ghost";
+    dr.innerHTML = `🧰 Today's Quick Drill<small>${d.done.length} of 3 done · +1 🪙 when finished</small>`;
+    dr.onclick = () => startPractice({ kind: "drill" });
+    root.appendChild(dr);
+  }
+}
+
+function startPractice(cfg) {
+  const d = cfg.kind === "drill" ? ensureDrill() : null;
+  practiceSess = { kind: cfg.kind, area: cfg.area, total: cfg.kind === "drill" ? 3 : 5, n: 0, right: 0, used: new Set(), queue: d ? d.ids.filter(id => !d.done.includes(id)) : null };
+  if (d && !practiceSess.queue.length) { renderPractice(); return; }
+  if (d) practiceSess.total = practiceSess.queue.length;
+  nextPracticeQuestion();
+}
+function nextPracticeQuestion() {
+  const s = practiceSess;
+  if (s.n >= s.total) { renderPracticeEnd(); return; }
+  let item;
+  if (s.kind === "drill") item = PRACTICE_BANK.find(it => it.id === s.queue[s.n]);
+  else {
+    const area = s.kind === "mixed" ? ["f", "u", "c"][s.n % 3] : s.area;
+    item = pickPracticeItem(area, s.used);
+  }
+  s.used.add(item.id);
+  renderPracticeQuestion(item);
+}
+function renderPracticeQuestion(item) {
+  const s = practiceSess, root = practiceRootEl();
+  root.innerHTML = "";
+  const A = PRACTICE_AREAS[item.a];
+  const card = document.createElement("div");
+  card.className = "pq-card";
+  const mode = item.m === "head" ? `<span class="pq-mode head">🧠 Head only: no calculator</span>` : item.m === "calc" ? `<span class="pq-mode calc">🔢 Calculator OK</span>` : "";
+  card.innerHTML = `<div class="pq-top"><button class="back-btn pq-back" id="pq-back">← Practice Bay</button><span class="pq-count">${s.n + 1} of ${s.total}</span></div>
+    <div class="pq-tags"><span class="pq-area">${A.icon} ${A.name}</span><span class="pq-level">${PRACTICE_LEVELS[item.l]}</span>${item.y ? `<span class="pq-year">📘 ${item.y}</span>` : ""}${mode}</div>
+    <div class="pq-q">${item.q}</div><div id="pq-answer"></div><div id="pq-feedback"></div>`;
+  root.appendChild(card);
+  document.getElementById("pq-back").onclick = renderPractice;
+  const ans = card.querySelector("#pq-answer");
+  const settle = (right, given) => {
+    pRecord(item, right);
+    if (right) s.right++;
+    if (s.kind === "drill") {
+      const d = ensureDrill();
+      if (!d.done.includes(item.id)) d.done.push(item.id);
+      if (d.done.length >= d.ids.length && !d.paid) { ensureShop(); d.paid = true; store.coins = (store.coins || 0) + 1; }
+      saveStore();
+    }
+    s.n++;
+    const fb = card.querySelector("#pq-feedback");
+    const correctTxt = item.t === "mc" ? item.ok : pFmt(item.ok) + (item.u ? " " + item.u : "");
+    fb.innerHTML = `<div class="pq-fb ${right ? "good" : "bad"}"><b>${right ? "✅ Yes!" : "Not quite. The answer is " + correctTxt}</b><span>${item.why}</span></div>`;
+    const nxt = document.createElement("button");
+    nxt.className = "stage-btn";
+    nxt.textContent = s.n >= s.total ? "Finish →" : "Next →";
+    nxt.onclick = nextPracticeQuestion;
+    fb.appendChild(nxt);
+  };
+  if (item.t === "mc") {
+    const opts = item.ch.slice().sort(() => Math.random() - 0.5);
+    const wrap = document.createElement("div");
+    wrap.className = "choice-list";
+    opts.forEach(o => {
+      const b = document.createElement("button");
+      b.className = "choice-chip";
+      b.textContent = o;
+      b.onclick = () => {
+        wrap.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === item.ok) x.classList.add("pq-correct"); });
+        const right = o === item.ok;
+        if (!right) b.classList.add("pq-wrong");
+        settle(right, o);
+      };
+      wrap.appendChild(b);
+    });
+    ans.appendChild(wrap);
+  } else {
+    const row = document.createElement("div");
+    row.className = "pq-input-row";
+    row.innerHTML = `<input type="text" id="pq-input" autocomplete="off" autocorrect="off" spellcheck="false" ${item.neg ? "" : 'inputmode="decimal"'} placeholder="your answer"><span class="pq-unit">${item.u || ""}</span><button class="stage-btn" id="pq-check">Check</button>`;
+    ans.appendChild(row);
+    const inp = row.querySelector("#pq-input"), chk = row.querySelector("#pq-check");
+    const go = () => {
+      if (!inp.value.trim()) { return; }
+      if (!/^[-−]?[\d,]*\.?\d+$/.test(inp.value.replace(/\s+/g, ""))) { card.querySelector("#pq-feedback").innerHTML = `<div class="pq-fb hint">Type just the number.</div>`; return; }
+      inp.disabled = true; chk.disabled = true;
+      settle(practiceIsRight(item, inp.value), inp.value);
+    };
+    chk.onclick = go;
+    inp.onkeydown = e => { if (e.key === "Enter") go(); };
+  }
+}
+function renderPracticeEnd() {
+  const s = practiceSess, root = practiceRootEl();
+  root.innerHTML = "";
+  const box = document.createElement("div");
+  box.className = "pq-card pq-end";
+  const drillDone = s.kind === "drill";
+  box.innerHTML = `<div class="pq-big">${drillDone ? "🧰 Quick Drill done!" : "🏁 Nice work!"}</div>
+    <div class="pq-q">${s.right} of ${s.total} right.${drillDone ? ` <b>+1 🪙</b> in your wallet.` : ""}</div>
+    <p class="section-sub">Anything you missed will come back again later, so it sticks.</p>`;
+  root.appendChild(box);
+  const again = document.createElement("button");
+  again.className = "stage-btn";
+  again.textContent = drillDone ? "Back to the Garage" : "5 more";
+  again.onclick = () => {
+    if (drillDone) { switchTab("map"); goAtlas(); }
+    else startPractice({ kind: s.kind, area: s.area });
+  };
+  box.appendChild(again);
+  const back = document.createElement("button");
+  back.className = "stage-btn stage-btn-secondary";
+  back.style.marginLeft = "8px";
+  back.textContent = "Practice Bay";
+  back.onclick = renderPractice;
+  box.appendChild(back);
+  if (drillDone) { try { showToast("🧰 Quick Drill done: +1 coin 🪙"); } catch (e) {} }
+}
+
+/* ================================================================
    NAV & INIT
    ================================================================ */
 
@@ -7672,6 +7942,7 @@ function switchTab(tab) {
   window.scrollTo(0, 0);
   if (tab === "hero") renderHero();
   if (tab === "shop") renderShop();
+  if (tab === "mybridge") renderPractice();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
