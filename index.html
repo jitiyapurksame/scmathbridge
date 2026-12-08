@@ -1142,6 +1142,23 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 .choice-chip.pq-correct { background: #DDF3E6; border-color: #2F9E6B; } .choice-chip.pq-wrong { background: #FFE6D6; border-color: #E0752C; }
 .pq-big { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
 .own-q { margin-top: 22px; border-top: 2px dashed var(--line); padding-top: 12px; } .own-q > summary { font-weight: 700; font-size: 17px; cursor: pointer; padding: 8px 0; }
+
+.wall-btn { margin-top: 10px; width: 100%; font: inherit; font-weight: 700; font-size: 17px; padding: 12px; border-radius: 12px; border: 2px solid var(--ink); background: var(--gold); color: #1c2236; cursor: pointer; }
+.shop-themes { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 4px; -webkit-overflow-scrolling: touch; }
+.shop-theme { flex: 0 0 auto; font: inherit; font-weight: 700; font-size: 15px; padding: 8px 14px; border-radius: 20px; border: 2px solid var(--line); background: var(--paper-raised); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.shop-theme.on { background: var(--gold); border-color: var(--ink); }
+.wall-modal { position: fixed; inset: 0; background: rgba(10,14,28,.72); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 14px; }
+.wall-box { background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; padding: 14px; width: 100%; max-width: 460px; max-height: 94vh; overflow-y: auto; }
+.wall-head { display: flex; justify-content: space-between; align-items: center; font-size: 20px; margin-bottom: 8px; }
+.wall-x { font: inherit; font-size: 20px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--paper-raised); cursor: pointer; }
+.wall-sizes { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.wall-size { flex: 1 1 auto; font: inherit; font-weight: 700; font-size: 15px; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper-raised); color: var(--ink); cursor: pointer; }
+.wall-size.on { background: var(--gold); border-color: var(--ink); }
+.wall-prevbox { display: flex; justify-content: center; background: #00000012; border-radius: 12px; padding: 8px; min-height: 120px; }
+.wall-prevbox img { max-width: 100%; max-height: 46vh; border-radius: 10px; }
+.wall-msg { text-align: center; font-size: 15px; color: var(--ink-soft); margin: 8px 0; min-height: 20px; }
+.wall-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.wall-tip { font-size: 13.5px; color: var(--ink-soft); margin-top: 10px; text-align: center; }
 </style>
 </head>
 <body>
@@ -3814,6 +3831,90 @@ function nextBusPart(n) {
    Coins: +1 per newly finished job, +5 when a bay is fully restored. Never expire, never taken away.
    Free rewards (requiredBay) unlock by restoring that bay: no extra saved state needed.
    Customising never changes the restore progress; it only changes how the bus looks. */
+const THEMES = [
+  { id: "all", label: "All" }, { id: "classic", label: "🚌 Classic" }, { id: "birds", label: "🕊️ Doves & Pigeons" },
+  { id: "ice", label: "❄️ Ice Kingdom" }, { id: "feel", label: "😄 Feelings" }, { id: "bug", label: "🏁 Love Bug" },
+  { id: "lab", label: "🧪 Kitchen Lab" }, { id: "liner", label: "🚢 Ocean Liner" }, { id: "mush", label: "🍄 Mushroom Kingdom" }
+];
+const INK = "#1c2236";
+const at = (x, y, sc, inner) => `<g transform="translate(${x},${y}) scale(${sc})">${inner}</g>`;
+const bird = (body, wing, patch) => `<ellipse cx="0" cy="-8" rx="10" ry="6.5" fill="${body}" stroke="${INK}" stroke-width="1.3"/><path d="M-9 -10 Q-17 -5 -14 -1 Q-8 -3 -3 -7Z" fill="${wing}" stroke="${INK}" stroke-width="1"/><circle cx="8" cy="-14" r="4.4" fill="${body}" stroke="${INK}" stroke-width="1.3"/><path d="M5 -11.5 Q8 -9 11 -11.5 L9.5 -8.5 Q7.5 -7.5 5.5 -8.5Z" fill="${patch}"/><path d="M12 -14.5 L17 -13 L12 -11.8Z" fill="#f2a33a"/><circle cx="9.5" cy="-15" r="1" fill="${INK}"/><path d="M-2 -2 L-2 0 M3 -2 L3 0" stroke="#d98a7a" stroke-width="1.2"/>`;
+const pigeon = () => bird("#9aa3b2", "#6f7a8f", "#3fb58f");
+const dove = () => bird("#ffffff", "#e3e9f5", "#ffffff");
+const beetle = col => `<circle cx="-15" cy="-5" r="5" fill="${INK}"/><circle cx="15" cy="-5" r="5" fill="${INK}"/><path d="M-27 -6 Q-27 -14 -17 -16 Q-12 -27 0 -27 Q12 -27 17 -16 Q27 -14 27 -6Z" fill="${col}" stroke="${INK}" stroke-width="1.6"/><path d="M-10 -17 Q-8 -24 0 -24 Q8 -24 10 -17Z" fill="#bfe6ff" stroke="${INK}" stroke-width="1"/><circle cx="23" cy="-11" r="2.6" fill="#fff3b0" stroke="${INK}" stroke-width="1"/><path d="M-1 -27 L-1 -17 M2 -27 L2 -17" stroke="#fff" stroke-width="2"/>`;
+const cloud = (x, y) => `<g fill="#fff" opacity=".92"><ellipse cx="${x}" cy="${y}" rx="18" ry="7"/><ellipse cx="${x + 12}" cy="${y - 5}" rx="11" ry="7"/><ellipse cx="${x - 11}" cy="${y - 3}" rx="10" ry="6"/></g>`;
+const flake = (x, y, r) => `<g stroke="#fff" stroke-width="1.6" stroke-linecap="round" transform="translate(${x},${y})"><path d="M0 ${-r}V${r}M${-r} 0H${r}M${-r * .7} ${-r * .7}L${r * .7} ${r * .7}M${r * .7} ${-r * .7}L${-r * .7} ${r * .7}"/></g>`;
+const orbCol = ["#ffd84a", "#4a90e2", "#e84a4a", "#7ac74f", "#9b6bd6"];
+const flask = (x, y, col) => `<path d="M${x - 5} ${y - 14}h10v6l7 12h-24l7-12Z" fill="${col}" opacity=".9" stroke="${INK}" stroke-width="1.2"/>`;
+const grad = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+function rows(fn, n) { let s = ""; for (let i = 0; i < n; i++) s += fn(i); return s; }
+
+const SCENE_ART = {
+  "scn-birds": { top: "#8ecbff", bottom: "#6f7388", scatter: ["🕊️", "🐦"], draw: () =>
+    grad("gsk1", "#8ecbff", "#e8f6ff") + `<rect width="360" height="150" fill="url(#gsk1)"/><circle cx="318" cy="28" r="14" fill="#ffe38a"/>` + cloud(70, 26) + cloud(240, 40) +
+    `<path d="M0 150V118L30 100L60 118V150ZM300 150V112L330 96L360 112V150Z" fill="#b99a8a"/><path d="M0 56Q180 70 360 56" stroke="#4a4f60" stroke-width="1.5" fill="none"/>` +
+    at(36, 58, .85, pigeon()) + at(64, 60, .85, dove()) + at(318, 58, .85, pigeon()) + at(340, 57, .85, dove()) +
+    `<rect y="150" width="360" height="40" fill="#6f7388"/><path d="M0 172H360" stroke="#fff" stroke-width="2" stroke-dasharray="14 10" opacity=".5"/>` },
+  "scn-ice": { top: "#bfe9ff", bottom: "#d6f0ff", scatter: ["❄️", "⛄"], draw: () =>
+    grad("gsk2", "#bfe9ff", "#eaf8ff") + `<rect width="360" height="150" fill="url(#gsk2)"/>` +
+    `<g fill="#fff" stroke="#7fc4e8" stroke-width="2"><path d="M150 150V52L165 20L180 52L195 20L210 52V150Z"/><path d="M168 52L180 4L192 52Z"/><path d="M26 150V72L43 40L60 72V150Z"/><path d="M300 150V72L317 40L334 72V150Z"/></g>` +
+    flake(100, 24, 5) + flake(250, 18, 6) + flake(20, 18, 4) + flake(340, 22, 5) + flake(120, 80, 4) +
+    `<rect y="150" width="360" height="40" fill="#d6f0ff"/><ellipse cx="40" cy="160" rx="40" ry="8" fill="#fff"/><ellipse cx="320" cy="162" rx="46" ry="9" fill="#fff"/>` },
+  "scn-feel": { top: "#2a2350", bottom: "#3a3270", scatter: ["😄", "😢", "😡", "🤢", "😱"], draw: () =>
+    `<rect width="360" height="150" fill="#2a2350"/><rect y="38" width="360" height="4" fill="#4a4090"/>` +
+    orbCol.map((c, i) => `<circle cx="${50 + i * 65}" cy="26" r="15" fill="${c}" opacity=".3"/><circle cx="${50 + i * 65}" cy="26" r="9" fill="${c}" stroke="${INK}" stroke-width="1.5"/><circle cx="${47 + i * 65}" cy="23" r="3" fill="#fff" opacity=".7"/>`).join("") +
+    `<rect y="150" width="360" height="40" fill="#3a3270"/>` + orbCol.map((c, i) => `<circle cx="${50 + i * 65}" cy="178" r="6" fill="${c}" stroke="${INK}" stroke-width="1.5"/>`).join("") },
+  "scn-bug": { top: "#7fc8ff", bottom: "#5c6070", scatter: ["🏁", "🚗"], draw: () =>
+    `<rect width="360" height="118" fill="#7fc8ff"/>` + rows(i => `<rect x="${i * 12}" y="4" width="12" height="9" fill="${i % 2 ? "#fff" : INK}"/><rect x="${i * 12}" y="13" width="12" height="9" fill="${i % 2 ? INK : "#fff"}"/>`, 30) +
+    `<rect y="118" width="360" height="32" fill="#58b45a"/>` + at(336, 150, .55, beetle("#e03b3b")) + at(22, 150, .45, beetle("#2a5fd0")) +
+    `<rect y="150" width="360" height="40" fill="#5c6070"/><path d="M0 176H360" stroke="#fff" stroke-width="2" stroke-dasharray="16 12"/>` + rows(i => `<rect x="${i * 18}" y="150" width="18" height="6" fill="${i % 2 ? "#e03b3b" : "#fff"}"/>`, 20) },
+  "scn-lab": { top: "#e8f6f2", bottom: "#cfd3da", scatter: ["🧪", "⚗️", "🍳"], draw: () =>
+    `<rect width="360" height="150" fill="#e8f6f2"/>` + rows(i => `<path d="M${i * 20} 0V150" stroke="#c7e4dc" stroke-width="1"/>`, 19) + rows(i => `<path d="M0 ${i * 20}H360" stroke="#c7e4dc" stroke-width="1"/>`, 8) +
+    `<rect y="40" width="360" height="4" fill="#b08a5a"/>` + [["#7ac74f", 22], ["#ff9f43", 62], ["#4a90e2", 102], ["#e84a4a", 258], ["#9b6bd6", 298], ["#ffd84a", 336]].map(([c, x]) => flask(x, 40, c)).join("") +
+    rows(i => rows(j => `<rect x="${i * 20}" y="${150 + j * 20}" width="20" height="20" fill="${(i + j) % 2 ? "#f3f3f3" : "#2d3142"}"/>`, 2), 18) },
+  "scn-liner": { top: "#9ad0f5", bottom: "#a9855a", scatter: ["⚓", "🚢", "🐬"], draw: () =>
+    grad("gsk3", "#9ad0f5", "#e6f4ff") + `<rect width="360" height="100" fill="url(#gsk3)"/><rect y="92" width="360" height="58" fill="#2f7fc1"/>` + rows(i => `<path d="M${i * 40} 104q10-6 20 0t20 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".6"/>`, 9) +
+    `<rect x="70" y="44" width="220" height="22" fill="#fff" stroke="${INK}" stroke-width="1.5"/>` + [120, 160, 200, 240].map(x => `<rect x="${x - 8}" y="16" width="16" height="32" fill="#e8b86a" stroke="${INK}" stroke-width="1.5"/><rect x="${x - 8}" y="14" width="16" height="7" fill="${INK}"/><circle cx="${x + 6}" cy="6" r="5" fill="#fff" opacity=".7"/>`).join("") +
+    `<rect x="60" y="66" width="240" height="26" fill="${INK}"/><rect x="60" y="74" width="240" height="4" fill="#e03b3b"/>` +
+    `<rect y="150" width="360" height="40" fill="#a9855a"/>` + rows(i => `<path d="M0 ${156 + i * 9}H360" stroke="#7a5c3a" stroke-width="1.5"/>`, 4) },
+  "scn-mush": { top: "#7ec8ff", bottom: "#c9632b", scatter: ["🍄", "⭐", "☁️"], draw: () =>
+    `<rect width="360" height="150" fill="#7ec8ff"/>` + cloud(60, 26) + cloud(250, 18) + `<ellipse cx="60" cy="150" rx="70" ry="34" fill="#5cc15b"/><ellipse cx="290" cy="150" rx="80" ry="26" fill="#4eb050"/>` +
+    [[40, 34], [150, 30]].map(([x, y]) => `<rect x="${x}" y="${y - 22}" width="20" height="20" rx="3" fill="#f5b700" stroke="#8a5a00" stroke-width="2"/><text x="${x + 10}" y="${y - 7}" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5a00">?</text>`).join("") +
+    `<rect x="318" y="112" width="28" height="40" fill="#2fae4a" stroke="${INK}" stroke-width="2"/><rect x="314" y="104" width="36" height="12" rx="3" fill="#3ccc5a" stroke="${INK}" stroke-width="2"/>` +
+    `<rect y="150" width="360" height="40" fill="#c9632b"/>` + rows(j => rows(i => `<rect x="${i * 30 + (j % 2 ? 15 : 0) - 15}" y="${150 + j * 10}" width="30" height="10" fill="none" stroke="#7a3a14" stroke-width="1.5"/>`, 13), 4) }
+};
+const ROOF_ART = {
+  "roof-dove": () => at(0, 0, 1.5, dove()), "roof-pigeon": () => at(0, 0, 1.5, pigeon()),
+  "roof-crown": () => `<path d="M-20 0L-20 -16L-10 -8L0 -26L10 -8L20 -16L20 0Z" fill="#dff6ff" stroke="#4aa3d6" stroke-width="2"/><circle cx="0" cy="-29" r="3.5" fill="#fff" stroke="#4aa3d6" stroke-width="1.5"/>`,
+  "roof-orb": () => `<circle cy="-20" r="17" fill="#ffd84a" opacity=".35"/><circle cy="-20" r="11" fill="#ffd84a" stroke="${INK}" stroke-width="2"/><circle cx="-3" cy="-23" r="3" fill="#fff" opacity=".8"/><rect x="-9" y="-9" width="18" height="9" rx="2" fill="#7a6ad0" stroke="${INK}" stroke-width="1.5"/>`,
+  "roof-checkflag": () => `<path d="M-12 0V-40" stroke="${INK}" stroke-width="3"/>` + rows(i => rows(j => `<rect x="${-12 + i * 5}" y="${-40 + j * 5}" width="5" height="5" fill="${(i + j) % 2 ? INK : "#fff"}"/>`, 3), 6) + `<rect x="-12" y="-40" width="30" height="15" fill="none" stroke="${INK}" stroke-width="1.5"/>`,
+  "roof-chef": () => `<rect x="-14" y="-8" width="28" height="8" fill="#fff" stroke="${INK}" stroke-width="1.5"/><circle cx="-8" cy="-14" r="8" fill="#fff" stroke="${INK}" stroke-width="1.5"/><circle cx="8" cy="-14" r="8" fill="#fff" stroke="${INK}" stroke-width="1.5"/><circle cy="-19" r="9" fill="#fff" stroke="${INK}" stroke-width="1.5"/><rect x="-13" y="-9" width="26" height="8" fill="#fff"/>`,
+  "roof-funnel": () => `<circle cx="8" cy="-44" r="5" fill="#fff" opacity=".7"/><circle cx="14" cy="-38" r="4" fill="#fff" opacity=".6"/><rect x="-11" y="-32" width="22" height="32" fill="#e8b86a" stroke="${INK}" stroke-width="1.8"/><rect x="-11" y="-36" width="22" height="7" fill="${INK}"/><rect x="-11" y="-17" width="22" height="4" fill="#c0392b"/>`,
+  "roof-cap": () => `<path d="M-18 0Q-18 -22 0 -22Q18 -22 18 0Z" fill="#e03b3b" stroke="${INK}" stroke-width="2"/><circle cy="-12" r="6" fill="#fff" stroke="${INK}" stroke-width="1.2"/><path d="M8 -2H26Q29 4 23 4H8Z" fill="#e03b3b" stroke="${INK}" stroke-width="2"/>`,
+  "roof-hardhat": () => `<path d="M-18 0Q-18 -20 0 -20Q18 -20 18 0Z" fill="#ffd21f" stroke="${INK}" stroke-width="2"/><rect x="-4" y="-20" width="8" height="14" fill="#f2b800"/><rect x="-23" y="-4" width="46" height="5" rx="2" fill="#f2b800" stroke="${INK}" stroke-width="1.5"/>`
+};
+const STICKER_ART = {
+  "stk-race53": () => `<circle r="10" fill="#fff" stroke="${INK}" stroke-width="2"/><text y="4" font-size="11" font-weight="700" text-anchor="middle" fill="${INK}" font-family="sans-serif">53</text>`,
+  "stk-qblock": () => `<rect x="-10" y="-10" width="20" height="20" rx="3" fill="#f5b700" stroke="#8a5a00" stroke-width="2"/><text y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#8a5a00" font-family="sans-serif">?</text>`
+};
+const PAL_ART = { "pal-pigeon": () => at(0, 10, .95, pigeon()), "pal-dove": () => at(0, 10, .95, dove()) };
+const DECOR_ART = {
+  "dec-pigeon": () => at(14, 0, 1, pigeon()) + `<circle cx="3" cy="-1" r="1.2" fill="#d9b36b"/><circle cx="24" cy="-1" r="1.2" fill="#d9b36b"/>`,
+  "dec-birdhouse": () => `<rect x="22" y="-40" width="4" height="40" fill="#7a5a3a"/><path d="M10 -40L24 -54L38 -40Z" fill="#c0392b" stroke="${INK}" stroke-width="1.5"/><rect x="12" y="-40" width="24" height="16" fill="#e8b86a" stroke="${INK}" stroke-width="1.5"/><circle cx="24" cy="-32" r="4" fill="${INK}"/>`,
+  "dec-snowdrift": () => `<ellipse cx="14" cy="-6" rx="15" ry="8" fill="#fff" stroke="#8fd3f4" stroke-width="1.5"/>` + flake(10, -10, 4),
+  "dec-snowman": () => `<circle cx="22" cy="-10" r="11" fill="#fff" stroke="#8fd3f4" stroke-width="2"/><circle cx="22" cy="-28" r="8" fill="#fff" stroke="#8fd3f4" stroke-width="2"/><path d="M24 -28L33 -26L24 -24Z" fill="#ff9f43"/><circle cx="20" cy="-30" r="1.2" fill="${INK}"/><circle cx="25" cy="-30" r="1.2" fill="${INK}"/><circle cx="22" cy="-12" r="1.5" fill="${INK}"/>`,
+  "dec-orbs": () => `<circle cx="8" cy="-8" r="6" fill="#4a90e2" stroke="${INK}" stroke-width="1.3"/><circle cx="20" cy="-8" r="6" fill="#e84a4a" stroke="${INK}" stroke-width="1.3"/><circle cx="14" cy="-19" r="6" fill="#ffd84a" stroke="${INK}" stroke-width="1.3"/>`,
+  "dec-bigorb": () => `<rect x="14" y="-12" width="24" height="12" rx="2" fill="#4a4090" stroke="${INK}" stroke-width="1.5"/><circle cx="26" cy="-27" r="17" fill="#9b6bd6" opacity=".35"/><circle cx="26" cy="-27" r="11" fill="#9b6bd6" stroke="${INK}" stroke-width="1.8"/><circle cx="23" cy="-30" r="3" fill="#fff" opacity=".75"/>`,
+  "dec-tyres": () => `<circle cx="14" cy="-8" r="9" fill="${INK}"/><circle cx="14" cy="-8" r="3.5" fill="#888"/><circle cx="14" cy="-26" r="9" fill="${INK}"/><circle cx="14" cy="-26" r="3.5" fill="#888"/>`,
+  "dec-beetle": () => at(25, 0, .8, beetle("#e03b3b")),
+  "dec-beaker": () => `<path d="M8 -34h12v10l8 20q1 4 -3 4h-22q-4 0 -3 -4l8 -20Z" fill="#dff6ff" stroke="${INK}" stroke-width="1.5"/><path d="M5 -10q9 -5 18 0l3 6q1 4 -3 4h-18q-4 0 -3 -4Z" fill="#4fd18b" opacity=".85"/><circle cx="12" cy="-18" r="2.2" fill="#4fd18b"/><circle cx="17" cy="-26" r="1.8" fill="#4fd18b"/>`,
+  "dec-pot": () => `<path d="M6 -22h34v18q0 4 -4 4h-26q-4 0 -4 -4Z" fill="#8a94a6" stroke="${INK}" stroke-width="1.5"/><rect x="2" y="-26" width="42" height="5" rx="2" fill="#aab3c2" stroke="${INK}" stroke-width="1.2"/><path d="M16 -30q-4 -6 0 -10M28 -30q-4 -6 0 -10" stroke="#9aa4b4" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  "dec-lifebuoy": () => `<circle cx="14" cy="-14" r="11" fill="none" stroke="#e03b3b" stroke-width="7"/><circle cx="14" cy="-14" r="11" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="8.6 8.6"/>`,
+  "dec-anchor": () => `<text x="6" y="-2" font-size="34">⚓</text>`,
+  "dec-pipe": () => `<rect x="3" y="-26" width="22" height="26" fill="#2fae4a" stroke="${INK}" stroke-width="1.8"/><rect x="0" y="-33" width="28" height="9" rx="2" fill="#3ccc5a" stroke="${INK}" stroke-width="1.8"/>`,
+  "dec-qblock": () => `<rect x="10" y="-24" width="24" height="24" rx="3" fill="#f5b700" stroke="#8a5a00" stroke-width="2"/><text x="22" y="-6" text-anchor="middle" font-size="17" font-weight="700" fill="#8a5a00" font-family="sans-serif">?</text><text x="13" y="-27" font-size="18">🍄</text>`
+};
+const mk = (theme, slot, id, name, icon, price, extra) => Object.assign({ id, slot, name, icon, price, theme }, extra || {});
 const ITEMS = [
   { id: "paint-yellow", slot: "paint", name: "Sunny yellow", icon: "🟡", price: 0, color: "#f5b700" },
   { id: "paint-red",    slot: "paint", name: "Fire red",     icon: "🔴", price: 3, color: "#e03b3b" },
@@ -3830,13 +3931,72 @@ const ITEMS = [
   { id: "stk-race",     slot: "sticker", name: "Race flag",  icon: "🏁", price: 3 },
   { id: "hub-gold",     slot: "hub", name: "Gold hubcaps",   icon: "🟡", price: 4, color: "#e0b020" },
   { id: "hub-red",      slot: "hub", name: "Red hubcaps",    icon: "🔴", price: 3, color: "#d33a3a" },
-  { id: "gar-plant",    slot: "garage", name: "Plant",         icon: "🪴", price: 3 },
-  { id: "gar-cabinet",  slot: "garage", name: "Tool cabinet",  icon: "🧰", price: 5 },
-  { id: "gar-neon",     slot: "garage", name: "Neon sign",     icon: "💡", price: 0, requiredBay: 4 }
+  { id: "gar-plant",    slot: "garage", name: "Plant",         icon: "🌿", price: 3, pos: "L" },
+  { id: "gar-cabinet",  slot: "garage", name: "Tool cabinet",  icon: "🧰", price: 5, pos: "R" },
+  { id: "gar-neon",     slot: "garage", name: "Neon sign",     icon: "💡", price: 0, requiredBay: 4, pos: "W" },
+  // ---- Doves & Pigeons ----
+  mk("birds", "paint", "paint-pigeon", "Pigeon grey", "🐦", 4, { color: "#9aa3b2", stripe: "#3fb58f", stripe2: "#a77bd0" }),
+  mk("birds", "scene", "scn-birds", "Rooftop morning", "🌅", 8),
+  mk("birds", "roof", "roof-dove", "Dove on top", "🕊️", 5), mk("birds", "roof", "roof-pigeon", "Pigeon on top", "🐦", 5),
+  mk("birds", "sticker", "stk-dove", "Dove", "🕊️", 2),
+  mk("birds", "pal", "pal-pigeon", "Pigeon pal", "🐦", 4), mk("birds", "pal", "pal-dove", "Dove pal", "🕊️", 4),
+  mk("birds", "hub", "hub-dove", "Dove-white hubcaps", "⚪", 3, { color: "#f5f5f5" }),
+  mk("birds", "garage", "dec-pigeon", "Pigeon & crumbs", "🐦", 3, { pos: "L" }), mk("birds", "garage", "dec-birdhouse", "Bird house", "🏠", 4, { pos: "R" }),
+  // ---- Ice Kingdom ----
+  mk("ice", "paint", "paint-ice", "Ice blue", "❄️", 4, { color: "#8fd3f4", stripe: "#ffffff" }),
+  mk("ice", "scene", "scn-ice", "Ice castle", "🏰", 8),
+  mk("ice", "roof", "roof-crown", "Ice crown", "👑", 5),
+  mk("ice", "sticker", "stk-snow", "Snowflake", "❄️", 2),
+  mk("ice", "pal", "pal-snowman", "Snowman pal", "⛄", 4, { emoji: "⛄" }),
+  mk("ice", "hub", "hub-frost", "Frosty hubcaps", "🔵", 3, { color: "#cfefff" }),
+  mk("ice", "garage", "dec-snowdrift", "Snow drift", "❄️", 3, { pos: "L" }), mk("ice", "garage", "dec-snowman", "Snowman", "⛄", 4, { pos: "R" }),
+  // ---- Feelings ----
+  mk("feel", "paint", "paint-joy", "Joy glow", "😄", 4, { color: "#ffd84a", stripe: "#ff8ad0", stripe2: "#9b6bd6" }),
+  mk("feel", "scene", "scn-feel", "Feelings control room", "🎛️", 8),
+  mk("feel", "roof", "roof-orb", "Memory orb", "🔮", 5),
+  mk("feel", "sticker", "stk-joy", "Joy", "😄", 2), mk("feel", "sticker", "stk-sad", "Sadness", "😢", 2), mk("feel", "sticker", "stk-anger", "Anger", "😡", 2),
+  mk("feel", "sticker", "stk-disgust", "Disgust", "🤢", 2), mk("feel", "sticker", "stk-fear", "Fear", "😱", 2),
+  mk("feel", "hub", "hub-violet", "Violet hubcaps", "🟣", 3, { color: "#b388ff" }),
+  mk("feel", "garage", "dec-orbs", "Memory orbs", "🔮", 3, { pos: "L" }), mk("feel", "garage", "dec-bigorb", "Big glow orb", "🔮", 4, { pos: "R" }),
+  // ---- Love Bug ----
+  mk("bug", "paint", "paint-racer", "Racing white", "🏁", 4, { color: "#f6f6f6", stripe: "#2a5fd0", stripe2: "#e03b3b" }),
+  mk("bug", "scene", "scn-bug", "Race track", "🏎️", 8),
+  mk("bug", "roof", "roof-checkflag", "Chequered flag", "🏁", 5),
+  mk("bug", "sticker", "stk-race53", "Racing number", "5️⃣", 3),
+  mk("bug", "pal", "pal-racer", "Racer pal", "🚗", 4, { emoji: "🚗" }),
+  mk("bug", "hub", "hub-chrome", "Chrome hubcaps", "⚪", 3, { color: "#dfe6ee" }),
+  mk("bug", "garage", "dec-tyres", "Tyre stack", "⚫", 3, { pos: "L" }), mk("bug", "garage", "dec-beetle", "Little beetle", "🚗", 5, { pos: "R" }),
+  // ---- Kitchen Lab ----
+  mk("lab", "paint", "paint-lab", "Lab coat white", "🧪", 4, { color: "#eef5ff", stripe: "#31c48d" }),
+  mk("lab", "scene", "scn-lab", "Kitchen lab", "⚗️", 8),
+  mk("lab", "roof", "roof-chef", "Chef hat", "🍳", 5),
+  mk("lab", "sticker", "stk-tube", "Test tube", "🧪", 2), mk("lab", "sticker", "stk-flask", "Flask", "⚗️", 2), mk("lab", "sticker", "stk-pan", "Frying pan", "🍳", 2),
+  mk("lab", "pal", "pal-micro", "Scientist pal", "🔬", 4, { emoji: "🔬" }),
+  mk("lab", "hub", "hub-bubble", "Bubbling green hubcaps", "🟢", 3, { color: "#4fd18b" }),
+  mk("lab", "garage", "dec-beaker", "Bubbling beaker", "🧪", 3, { pos: "L" }), mk("lab", "garage", "dec-pot", "Chef's pot", "🍲", 4, { pos: "R" }),
+  // ---- Ocean Liner ----
+  mk("liner", "paint", "paint-liner", "Navy hull", "🚢", 4, { color: "#1f3a6b", stripe: "#e03b3b", stripe2: "#f4f4f4" }),
+  mk("liner", "scene", "scn-liner", "Ocean liner", "🌊", 8),
+  mk("liner", "roof", "roof-funnel", "Ship funnel", "🚢", 5),
+  mk("liner", "sticker", "stk-anchor", "Anchor", "⚓", 2), mk("liner", "sticker", "stk-ship", "Little liner", "🚢", 2),
+  mk("liner", "pal", "pal-dolphin", "Dolphin pal", "🐬", 4, { emoji: "🐬" }),
+  mk("liner", "hub", "hub-brass", "Brass hubcaps", "🟡", 3, { color: "#c9a227" }),
+  mk("liner", "garage", "dec-lifebuoy", "Lifebuoy", "⭕", 3, { pos: "L" }), mk("liner", "garage", "dec-anchor", "Big anchor", "⚓", 4, { pos: "R" }),
+  // ---- Mushroom Kingdom ----
+  mk("mush", "paint", "paint-mush", "Spotted red", "🍄", 4, { color: "#e03b3b", stripe: "#ffffff", spots: true }),
+  mk("mush", "scene", "scn-mush", "Mushroom Kingdom", "☁️", 8),
+  mk("mush", "roof", "roof-cap", "Plumber's cap", "🧢", 5), mk("mush", "roof", "roof-hardhat", "Engineer's hard hat", "👷", 5),
+  mk("mush", "sticker", "stk-mush", "Mushroom", "🍄", 2), mk("mush", "sticker", "stk-qblock", "Lucky block", "❓", 3),
+  mk("mush", "pal", "pal-mush", "Mushroom pal", "🍄", 4, { emoji: "🍄" }), mk("mush", "pal", "pal-engineer", "Engineer pal", "👷", 4, { emoji: "👷" }),
+  mk("mush", "hub", "hub-pipe", "Pipe-green hubcaps", "🟢", 3, { color: "#2fae4a" }),
+  mk("mush", "garage", "dec-pipe", "Green pipe", "🚰", 3, { pos: "L" }), mk("mush", "garage", "dec-qblock", "Lucky block stack", "❓", 4, { pos: "R" })
 ];
+ITEMS.forEach(i => { i.theme = i.theme || "classic"; });
+const SHOP_PLAIN_EMOJI = { "stk-dove": "🕊️", "stk-snow": "❄️", "stk-joy": "😄", "stk-sad": "😢", "stk-anger": "😡", "stk-disgust": "🤢", "stk-fear": "😱", "stk-tube": "🧪", "stk-flask": "⚗️", "stk-pan": "🍳", "stk-anchor": "⚓", "stk-ship": "🚢", "stk-mush": "🍄" };
+
 const SHOP_SLOTS = [
-  { slot: "paint", title: "🎨 Paint" }, { slot: "roof", title: "🚩 Roof" }, { slot: "sticker", title: "🏷️ Side stickers" },
-  { slot: "hub", title: "🛞 Hubcaps" }, { slot: "garage", title: "🏠 Garage decor" }
+  { slot: "paint", title: "🎨 Paint" }, { slot: "scene", title: "🌄 Backdrop" }, { slot: "roof", title: "🚩 Roof" }, { slot: "sticker", title: "🏷️ Side stickers" },
+  { slot: "pal", title: "👀 Window pal" }, { slot: "hub", title: "⚙️ Hubcaps" }, { slot: "garage", title: "🏠 Garage decor" }
 ];
 function ensureShop() {
   if (!store.owned || typeof store.owned !== "object") store.owned = {};
@@ -3858,26 +4018,32 @@ function busLook() {
   ensureShop();
   const eq = store.equipped;
   const get = slot => ITEMS.find(i => i.id === eq[slot] && i.slot === slot && itemOwned(i)) || null;
-  return { paint: get("paint") || ITEMS[0], roof: get("roof"), sticker: get("sticker"), hub: get("hub"),
+  return { paint: get("paint") || ITEMS[0], roof: get("roof"), sticker: get("sticker"), hub: get("hub"), scene: get("scene"), pal: get("pal"),
            deco: ITEMS.filter(i => i.slot === "garage" && eq.garage[i.id] && itemOwned(i)).map(i => i.id) };
 }
 function busSvg(n, total) {
   const look = busLook();
   const paint = n >= 54, lit = n >= 34, body = look.paint.color, stripe = look.paint.stripe || "#e8702a";
   const hubColor = look.hub ? look.hub.color : "#c9ced9";
-  let s = '<svg viewBox="0 0 360 190" role="img" aria-label="Your bus being restored">';
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" role="img" aria-label="Your bus being restored">';
+  if (look.scene) s += SCENE_ART[look.scene.id].draw();
+  else {
   s += '<rect width="360" height="190" fill="var(--garage)"/>';
   for (let i = 0; i < 7; i++) s += `<rect x="0" y="${8 + i * 12}" width="360" height="2" fill="var(--line)" opacity=".5"/>`;
   s += '<rect x="0" y="150" width="360" height="40" fill="var(--floor)"/>';
   s += `<circle cx="60" cy="14" r="${lit ? 9 : 5}" fill="${lit ? "#ffe38a" : "#4a4f60"}"/><circle cx="300" cy="14" r="${lit ? 9 : 5}" fill="${lit ? "#ffe38a" : "#4a4f60"}"/>`;
   if (lit) s += '<path d="M50 20 L40 150 L80 150 L70 20Z M290 20 L280 150 L320 150 L310 20Z" fill="#ffe38a" opacity=".18"/>';
+  }
   if (look.deco.includes("gar-neon")) s += '<rect x="125" y="6" width="110" height="26" rx="7" fill="#14182a" stroke="#ff4fd8" stroke-width="3"/><text x="180" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#ff7ae6">GARAGE</text>';
-  if (look.deco.includes("gar-plant")) s += '<text x="8" y="182" font-size="30">🪴</text>';
+  if (look.deco.includes("gar-plant")) s += '<text x="8" y="182" font-size="30">🌿</text>';
   if (look.deco.includes("gar-cabinet")) s += '<text x="322" y="182" font-size="30">🧰</text>';
+  look.deco.forEach(id => { const it = ITEMS.find(o => o.id === id); if (DECOR_ART[id]) s += `<g transform="translate(${it.pos === "R" ? 310 : 2},186)">${DECOR_ART[id]()}</g>`; });
   s += '<g class="bus" id="hero-bus-g">';
   s += `<rect x="30" y="64" width="270" height="78" rx="14" fill="${body}" stroke="#1c2236" stroke-width="3"/>`;
   if (!paint) s += '<rect x="30" y="64" width="270" height="78" rx="14" fill="#6f6a5e" opacity=".4"/><circle cx="80" cy="128" r="5" fill="#6b4a2f"/><circle cx="190" cy="76" r="4" fill="#6b4a2f"/><circle cx="260" cy="120" r="6" fill="#6b4a2f"/>';
+  if (paint && look.paint.spots) [[62, 84], [118, 128], [176, 82], [232, 128], [280, 92], [150, 104]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="7" fill="#fff" opacity=".92"/>`; });
   if (n >= 44) s += `<rect x="30" y="112" width="270" height="8" fill="${stripe}"/>`;
+  if (n >= 44 && look.paint.stripe2) s += `<rect x="30" y="123" width="270" height="4" fill="${look.paint.stripe2}"/>`;
   for (let w = 0; w < 5; w++) {
     const x = 46 + w * 38;
     s += n >= 14 ? `<rect x="${x}" y="76" width="30" height="26" rx="5" fill="#9fd6ff" stroke="#1c2236" stroke-width="2"/>`
@@ -3889,7 +4055,9 @@ function busSvg(n, total) {
   if (n >= 64) s += '<rect x="130" y="48" width="84" height="16" rx="4" fill="#1c2236"/><text x="172" y="61" font-size="13" font-weight="700" text-anchor="middle" fill="#ffe38a">BUS 12</text>';
   if (look.roof && look.roof.id === "roof-flag") s += '<line x1="60" y1="64" x2="60" y2="36" stroke="#1c2236" stroke-width="3"/><path d="M60 36 L88 45 L60 54Z" fill="#e8702a" stroke="#1c2236" stroke-width="2"/>';
   if (look.roof && look.roof.id === "roof-beacon") s += '<circle cx="258" cy="56" r="16" fill="#ff3b3b" opacity=".25"/><rect x="246" y="58" width="24" height="7" fill="#1c2236"/><path d="M250 58 a8 8 0 0 1 16 0z" fill="#ff3b3b" stroke="#1c2236" stroke-width="2"/>';
-  if (look.sticker) s += `<text x="164" y="139" text-anchor="middle" font-size="22">${look.sticker.icon}</text>`;
+  if (look.roof && ROOF_ART[look.roof.id]) s += `<g transform="translate(78,64)">${ROOF_ART[look.roof.id]()}</g>`;
+  if (look.pal && n >= 14) s += `<g transform="translate(137,89)">${PAL_ART[look.pal.id] ? PAL_ART[look.pal.id]() : `<text y="8" text-anchor="middle" font-size="22">${look.pal.emoji || look.pal.icon}</text>`}</g>`;
+  if (look.sticker) s += STICKER_ART[look.sticker.id] ? `<g transform="translate(164,131)">${STICKER_ART[look.sticker.id]()}</g>` : `<text x="164" y="139" text-anchor="middle" font-size="22">${SHOP_PLAIN_EMOJI[look.sticker.id] || look.sticker.icon}</text>`;
   s += `<circle cx="296" cy="112" r="${lit ? 9 : 5}" fill="${lit ? "#fff3b0" : "#3b4050"}" stroke="#1c2236" stroke-width="2"/>`;
   [92, 236].forEach(cx => {
     if (n >= 6) s += `<circle cx="${cx}" cy="144" r="19" fill="#1c2236"/><circle cx="${cx}" cy="144" r="8" fill="${hubColor}"/>`;
@@ -3898,6 +4066,121 @@ function busSvg(n, total) {
   s += '</g></svg>';
   return s;
 }
+
+function equipItem(it) {
+  const eq = store.equipped;
+  if (it.slot === "garage") {
+    ITEMS.filter(o => o.slot === "garage" && o.pos && o.pos === it.pos && o.id !== it.id).forEach(o => { delete eq.garage[o.id]; });
+    eq.garage[it.id] = true;
+  } else eq[it.slot] = it.id;
+}
+let shopTheme = "all";
+
+/* ---------- WALLPAPER (save the finished picture) ---------- */
+const WALL_SIZES = { phone: { w: 1170, h: 2532, label: "📱 Phone" }, tall: { w: 2048, h: 2732, label: "📋 iPad tall" }, wide: { w: 2732, h: 2048, label: "🖥️ iPad wide" } };
+const EMOJI_FONT = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+function resolveCssVars(str) {
+  const cs = getComputedStyle(document.documentElement);
+  return str.replace(/var\((--[a-z-]+)\)/g, (m, v) => (cs.getPropertyValue(v) || "").trim() || "#e3dcc3");
+}
+function busSvgStatic(n, total) { return resolveCssVars(busSvg(n, total)); }
+function wallpaperSvg(kind) {
+  const { w: W, h: H } = WALL_SIZES[kind];
+  const n = coreDone(), total = coreJobIds().length, look = busLook();
+  const cs = getComputedStyle(document.documentElement);
+  const sc = look.scene ? SCENE_ART[look.scene.id] : null;
+  const top = sc ? sc.top : (cs.getPropertyValue("--garage").trim() || "#e3dcc3");
+  const bottom = sc ? sc.bottom : (cs.getPropertyValue("--floor").trim() || "#c9c0a2");
+  const scatter = sc ? sc.scatter : ["🔧", "⚙️", "🚌"];
+  const inner = busSvgStatic(n, total).replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+  const s = Math.min(W / 360, H * 0.72 / 190), sw = 360 * s, sh = 190 * s;
+  const x0 = (W - sw) / 2;
+  let y0 = Math.round(H * 0.58 - 105 * s); y0 = Math.max(0, Math.min(y0, H - sh));
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  let g = "";
+  const place = (ax, ay, aw, ah, count) => { for (let i = 0; i < count; i++) {
+    const ch = scatter[Math.floor(rnd() * scatter.length)], size = Math.round((W / 1170) * (56 + rnd() * 50));
+    g += `<text x="${Math.round(ax + rnd() * aw)}" y="${Math.round(ay + size + rnd() * (ah - size))}" font-size="${size}" opacity=".55" font-family="${EMOJI_FONT}" transform="rotate(${Math.round(rnd() * 30 - 15)} ${Math.round(ax + rnd() * aw)} ${Math.round(ay + ah / 2)})">${ch}</text>`; } };
+  if (y0 > 200) place(0, 120, W - 120, y0 - 200, Math.round(y0 / 220));
+  const yb = y0 + sh; if (H - yb > 200) place(0, yb + 40, W - 120, H - yb - 100, Math.round((H - yb) / 380));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${top}"/><rect y="${y0 + 150 * s}" width="${W}" height="${H - y0 - 150 * s}" fill="${bottom}"/>${g}<g transform="translate(${x0},${y0}) scale(${s})">${inner}</g></svg>`;
+  return fixEmoji(svg);
+}
+let wallState = { kind: "phone", url: null, blob: null };
+function wallRender(kind) {
+  wallState.kind = kind;
+  const prev = document.getElementById("wall-prev"), msg = document.getElementById("wall-msg");
+  document.querySelectorAll(".wall-size").forEach(b => b.classList.toggle("on", b.dataset.k === kind));
+  prev.removeAttribute("src"); msg.textContent = "Making your picture…";
+  const { w, h } = WALL_SIZES[kind];
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      c.toBlob(b => {
+        if (!b) { msg.textContent = "Sorry, the picture could not be made on this device."; return; }
+        if (wallState.url) URL.revokeObjectURL(wallState.url);
+        wallState.blob = b; wallState.url = URL.createObjectURL(b);
+        prev.src = wallState.url; msg.textContent = "Ready! Tap Save, then choose Save Image.";
+      }, "image/png");
+    } catch (e) { msg.textContent = "Sorry, the picture could not be made on this device."; }
+  };
+  img.onerror = () => { msg.textContent = "Sorry, the picture could not be made on this device."; };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(wallpaperSvg(kind));
+}
+function wallSave() {
+  if (!wallState.blob) return;
+  const file = new File([wallState.blob], "my-bus-wallpaper.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: "My bus" }).catch(() => {});
+  else wallDownload();
+}
+function wallDownload() {
+  if (!wallState.url) return;
+  const a = document.createElement("a"); a.href = wallState.url; a.download = "my-bus-wallpaper.png";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function openWallpaper() {
+  let m = document.getElementById("wall-modal"); if (m) m.remove();
+  m = document.createElement("div"); m.id = "wall-modal"; m.className = "wall-modal";
+  m.innerHTML = `<div class="wall-box"><div class="wall-head"><b>📸 Make my wallpaper</b><button class="wall-x" id="wall-x" aria-label="Close">✕</button></div>
+    <div class="wall-sizes">${Object.keys(WALL_SIZES).map(k => `<button class="wall-size" data-k="${k}">${WALL_SIZES[k].label}</button>`).join("")}</div>
+    <div class="wall-prevbox"><img id="wall-prev" alt="Your bus wallpaper"></div><div id="wall-msg" class="wall-msg"></div>
+    <div class="wall-actions"><button class="stage-btn" id="wall-save">💾 Save / Share</button><button class="stage-btn stage-btn-secondary" id="wall-dl">⬇️ Download</button></div>
+    <div class="wall-tip">To use it: save it to Photos, then Settings → Wallpaper → Add New Wallpaper → Photos. On a computer, use Download.</div></div>`;
+  document.body.appendChild(m);
+  const close = () => { if (wallState.url) { URL.revokeObjectURL(wallState.url); wallState.url = null; wallState.blob = null; } m.remove(); };
+  m.querySelector("#wall-x").onclick = close;
+  m.onclick = e => { if (e.target === m) close(); };
+  m.querySelectorAll(".wall-size").forEach(b => b.onclick = () => wallRender(b.dataset.k));
+  m.querySelector("#wall-save").onclick = wallSave; m.querySelector("#wall-dl").onclick = wallDownload;
+  wallRender(wallState.kind || "phone");
+}
+
+/* ---------- EMOJI FALLBACK (older devices show empty boxes for newer emoji) ---------- */
+const EMOJI_FALLBACK = { "🪙": "💰", "🛞": "⚙️", "🪴": "🌿", "🪜": "📏", "🪨": "⛰️", "🪐": "🌍" };
+let EMOJI_ACTIVE = {};
+function fixEmoji(str) { for (const k in EMOJI_ACTIVE) str = str.split(k).join(EMOJI_ACTIVE[k]); return str; }
+function fixEmojiNode(n) {
+  if (n.nodeType === 3) { const t = fixEmoji(n.data); if (t !== n.data) n.data = t; }
+  else if (n.childNodes) n.childNodes.forEach(fixEmojiNode);
+}
+function initEmojiFallback() {
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 40;
+    const x = c.getContext("2d"); if (!x) return;
+    const sig = ch => { x.clearRect(0, 0, 40, 40); x.font = "28px sans-serif"; x.fillText(ch, 4, 30); const d = x.getImageData(0, 0, 40, 40).data; let h = 0; for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + d[i + 1] * 3 + d[i + 2] * 7 + d[i + 3] * 13) | 0; return h; };
+    const blank = sig(" "), ok = sig("😀"), tofu = sig("\u{1FAFF}");
+    if (ok === blank) return; // canvas text not usable: leave everything as it is
+    const active = {};
+    Object.keys(EMOJI_FALLBACK).forEach(k => { const h = sig(k); if (h === tofu || h === blank) active[k] = EMOJI_FALLBACK[k]; });
+    EMOJI_ACTIVE = active;
+    if (!Object.keys(active).length) return;
+    fixEmojiNode(document.body);
+    new MutationObserver(ms => ms.forEach(m => { if (m.type === "characterData") fixEmojiNode(m.target); m.addedNodes.forEach(fixEmojiNode); })).observe(document.body, { childList: true, subtree: true, characterData: true });
+  } catch (e) { /* keep the page working */ }
+}
+window.addEventListener("load", initEmojiFallback);
 
 function shopTap(it) {
   ensureShop();
@@ -3909,14 +4192,14 @@ function shopTap(it) {
     else if (store.coins < it.price) { const need = it.price - store.coins; msg = `Need ${need} more coin${need === 1 ? "" : "s"}`; }
     else {
       store.coins -= it.price; store.owned[it.id] = true;
-      if (isGarage) eq.garage[it.id] = true; else eq[it.slot] = it.id;
+      equipItem(it);
       msg = `Bought ${it.name}!`;
     }
   } else if (on) {
     if (isGarage) delete eq.garage[it.id]; else eq[it.slot] = null;
     msg = `${it.name} taken off`;
   } else {
-    if (isGarage) eq.garage[it.id] = true; else eq[it.slot] = it.id;
+    equipItem(it);
     msg = `${it.name} on!`;
   }
   saveStore();
@@ -3929,15 +4212,20 @@ function renderShop() {
   const root = document.getElementById("shop-root");
   const look = busLook();
   root.innerHTML = `<div class="garage-hero shop-hero">${busSvg(coreDone(), coreJobIds().length)}<div class="garage-hero-foot">
-    <div class="gh-row"><b>🪙 ${store.coins} coin${store.coins === 1 ? "" : "s"}</b><span class="gh-sub">Tap to buy. Tap again to take off.</span></div></div></div>`;
+    <div class="gh-row"><b>🪙 ${store.coins} coin${store.coins === 1 ? "" : "s"}</b><span class="gh-sub">Tap to buy. Tap again to take off.</span></div><button class="wall-btn" id="wall-open">📸 Make my wallpaper</button></div></div>
+    <div class="shop-themes" id="shop-themes">${THEMES.map(t => `<button class="shop-theme${t.id === shopTheme ? " on" : ""}" data-t="${t.id}">${t.label}</button>`).join("")}</div>`;
+  root.querySelector("#wall-open").onclick = openWallpaper;
+  root.querySelectorAll(".shop-theme").forEach(b => b.onclick = () => { shopTheme = b.dataset.t; renderShop(); });
   SHOP_SLOTS.forEach(sl => {
+    const list = ITEMS.filter(i => i.slot === sl.slot && (shopTheme === "all" || i.theme === shopTheme));
+    if (!list.length) return;
     const h = document.createElement("div");
     h.className = "floor-title";
     h.textContent = sl.title;
     root.appendChild(h);
     const grid = document.createElement("div");
     grid.className = "shop-grid";
-    ITEMS.filter(i => i.slot === sl.slot).forEach(it => {
+    list.forEach(it => {
       const owned = itemOwned(it);
       const on = sl.slot === "garage" ? look.deco.includes(it.id)
         : (look[sl.slot] && look[sl.slot].id === it.id);
