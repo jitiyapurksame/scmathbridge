@@ -13,7 +13,7 @@ const html = fs.readFileSync('index.html', 'utf8');
 const legacy = JSON.stringify({ xp: 30, completedMissions: ['1-1'], worldStars: {}, badges: [], notebook: [], strategyRaceDone: [], toolUsage: {}, patternProgress: {}, attemptLog: [] });
 const dom = new JSDOM(html, {
   runScripts: 'dangerously', pretendToBeVisual: true, url: 'http://localhost/',
-  beforeParse(win) { win.localStorage.setItem('sc_bridge_v2', legacy); }
+  beforeParse(win) { win.localStorage.setItem('sc_bridge_v2', legacy); win.__NO_LUCKY__ = true; }
 });
 const w = dom.window;
 const errors = [];
