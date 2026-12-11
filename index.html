@@ -1167,6 +1167,54 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 .celeb-x { font-size: 19px; margin-bottom: 14px; line-height: 1.35; }
 @keyframes celebpop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes celebspin { from { transform: rotate(-8deg) scale(1); } to { transform: rotate(8deg) scale(1.08); } }
+/* ---- help ladder + bridge lab ---- */
+.help-wrap { margin: 12px 0 6px; }
+.help-open { font: 700 18px 'Barlow Semi Condensed', system-ui, sans-serif; background: var(--gold-tint); color: #6B5314; border: 2px solid var(--gold); border-radius: 14px; padding: 12px 16px; min-height: 52px; width: 100%; cursor: pointer; }
+.help-panel { margin-top: 10px; background: var(--paper-raised); border: 2px solid var(--line); border-radius: 14px; padding: 10px; }
+.help-rungs { display: flex; flex-direction: column; gap: 8px; }
+.help-rung { display: flex; align-items: center; gap: 12px; text-align: left; font: 700 18px 'Barlow Semi Condensed', system-ui, sans-serif; background: #EEE8D2; color: #8A8368; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 52px; cursor: pointer; }
+.help-rung .help-n { width: 30px; height: 30px; border-radius: 50%; background: #CFC8AA; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.help-rung.ready { background: #fff; color: var(--ink); border-color: var(--gold); box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.help-rung.ready .help-n { background: var(--gold); color: var(--ink); }
+.help-rung.done { background: var(--green-tint); color: #23543A; border-color: var(--green); }
+.help-rung.done .help-n { background: var(--green); }
+.help-rung-last.ready { border-color: var(--orange); }
+.help-out { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.help-card { background: #fff; border: 2px dashed var(--line); border-radius: 12px; padding: 10px 12px; font-size: 17px; line-height: 1.4; }
+.help-q { font-weight: 700; margin-bottom: 8px; }
+.help-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.help-chip { font: 700 22px 'Barlow Semi Condensed', system-ui, sans-serif; min-width: 76px; min-height: 52px; padding: 8px 16px; border: 2px solid var(--line); background: var(--paper); border-radius: 14px; cursor: pointer; }
+.help-chip.good { background: #DDF3E6; border-color: #2F9E6B; } .help-chip.bad { background: #FFE6D6; border-color: #E0752C; opacity: .6; }
+.help-msg { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+.help-answer { background: #FFF6D6; border-style: solid; border-color: var(--gold); }
+.help-kind { margin-top: 8px; font-size: 16px; color: #23543A; }
+.help-bridge { margin-top: 8px; font-size: 14px; color: var(--cam); font-weight: 700; }
+.hv { margin: 4px 0; }
+.hv-title { font-weight: 800; margin-bottom: 6px; }
+.hv-cap { margin-top: 6px; font-size: 15px; color: var(--ink-soft); }
+.hv-q { display: inline-block; background: var(--gold); color: var(--ink); border-radius: 6px; padding: 0 6px; font-weight: 800; }
+.hv-brace { border: 2px solid var(--ink); border-bottom: 0; border-radius: 8px 8px 0 0; text-align: center; font-weight: 700; padding: 2px 6px; margin-bottom: 4px; }
+.hv-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.hv-lab { width: 84px; flex: none; font-weight: 700; font-size: 15px; }
+.hv-bar { display: flex; flex: 1; min-width: 0; }
+.hv-seg { border: 2px solid var(--ink); margin-left: -2px; padding: 6px 4px; text-align: center; font-weight: 700; font-size: 15px; min-height: 38px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hv-seg:first-child { margin-left: 0; }
+.hv-seg.k { background: var(--cam-tint); } .hv-seg.u { background: var(--gold-tint); } .hv-seg.g { background: var(--green-tint); } .hv-seg.r { background: var(--sg-tint); border-style: dashed; }
+.hv-grid { display: grid; gap: 4px; max-width: 420px; }
+.hv-gh { font-weight: 800; text-align: center; align-self: center; padding: 4px; }
+.hv-gc { background: var(--gold-tint); border: 2px solid var(--ink); border-radius: 6px; text-align: center; padding: 14px 6px; font-weight: 700; }
+.hv-line { padding: 5px 10px; background: var(--paper); border-left: 4px solid var(--gold); margin-bottom: 4px; font-size: 17px; font-weight: 600; }
+.hv-svg svg { display: block; }
+.bridge-tile { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--paper-raised); border: 2px solid var(--line); border-left: 8px solid var(--cam); border-radius: 14px; padding: 10px 14px; margin-top: 10px; cursor: pointer; min-height: 62px; }
+.bridge-tile.done { border-left-color: var(--green); background: var(--green-tint); }
+.bridge-tile .pt-ic { font-size: 30px; } .bridge-tile .pt-tx { flex: 1; } .bridge-tile .pt-tx b { display: block; font-size: 18px; } .bridge-tile .pt-tx small { font-size: 14px; color: var(--ink-soft); } .bridge-tile .pt-ct { font-size: 22px; font-weight: 800; }
+.bridge-hero { border-left-color: var(--cam) !important; background: var(--cam-tint) !important; }
+.bridge-flag { display: inline-block; font-weight: 800; border-radius: 20px; padding: 3px 12px; margin-bottom: 8px; }
+.bridge-flag.sg { background: var(--sg-tint); color: var(--sg); } .bridge-flag.cam { background: var(--cam-tint); color: var(--cam); }
+.bridge-work { margin-top: 10px; font-size: 18px; font-weight: 700; } .bridge-work div { padding: 4px 0; }
+.bridge-work.alg { background: var(--cam-tint); border-radius: 12px; padding: 8px 12px; }
+.bridge-tip { margin-top: 10px; background: var(--gold-tint); border-radius: 12px; padding: 10px 12px; font-size: 17px; }
+.help-open-job { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -4398,6 +4446,7 @@ function loadStore() {
     s.bonusWrenches = s.bonusWrenches || 0;
     s.dailySpecials = s.dailySpecials || null;
     s.practice = s.practice || { stats: {}, drill: null };
+    s.reviewedJobs = s.reviewedJobs || {};
     return s;
   } catch (e) {
     return { xp: 0, completedMissions: [], worldStars: {}, badges: [], notebook: [], strategyRaceDone: [], toolUsage: {}, patternProgress: {}, attemptLog: [], lastJob: null, bonusWrenches: 0, dailySpecials: null, practice: { stats: {}, drill: null } };
@@ -4679,7 +4728,7 @@ function renderLabeledSequence(terms, arrowLabels) {
 // each step is typed and checked before the next one reveals. Additive —
 // only used when picture.type === "buildSteps"; every other picture type
 // (bar, line, steps, angle, etc.) renders exactly as before.
-function renderBuildStepsInteractive(body, pic, onDone) {
+function renderBuildStepsInteractive(body, pic, onDone, mission) {
   const wrap = document.createElement("div");
   wrap.className = "mental-steps";
   const givenRow = document.createElement("div");
@@ -4689,6 +4738,7 @@ function renderBuildStepsInteractive(body, pic, onDone) {
   const stepsHolder = document.createElement("div");
   wrap.appendChild(stepsHolder);
   body.appendChild(wrap);
+  const hard = isHardJob(mission);
 
   let idx = 0;
   function renderNextPrompt() {
@@ -4709,24 +4759,34 @@ function renderBuildStepsInteractive(body, pic, onDone) {
     input.type = "text"; input.className = "build-step-input"; input.placeholder = "?";
     const feedback = document.createElement("div");
     feedback.className = "challenge-feedback";
+    const completeStep = (shown) => {
+      const done = document.createElement("div");
+      done.className = "mental-step build-step-done";
+      done.innerHTML = `→ ${escapeHtml(step.prompt.replace(/\?\s*$/, ""))} <strong>${escapeHtml(step.answer)}</strong>` + (step.note ? ` <span class="build-step-note">(${escapeHtml(step.note)})</span>` : "") +
+        (shown ? `<div class="help-kind">👀 Answer shown, so no coin for this job. That is okay: try it again another day. 🌱</div>` : "");
+      stepsHolder.appendChild(done);
+      row.remove();
+      idx++;
+      renderNextPrompt();
+    };
     const checkBtn = mkBtn("Check", () => {
-      if (checkAnswer(input.value, step.answer)) {
-        const done = document.createElement("div");
-        done.className = "mental-step build-step-done";
-        done.innerHTML = `→ ${escapeHtml(step.prompt.replace(/\?\s*$/, ""))} <strong>${escapeHtml(step.answer)}</strong>` + (step.note ? ` <span class="build-step-note">(${escapeHtml(step.note)})</span>` : "");
-        stepsHolder.appendChild(done);
-        row.remove();
-        idx++;
-        renderNextPrompt();
-      } else {
-        feedback.innerHTML = `<span class="feedback-retry-text">Not quite — try again.</span>`;
-      }
+      if (checkAnswer(input.value, step.answer)) completeStep(false);
+      else feedback.innerHTML = `<span class="feedback-retry-text">Not quite — try again.${hard ? " Tap “Stuck? Get help” if you need it." : ""}</span>`;
     });
     inputRow.appendChild(input);
     inputRow.appendChild(checkBtn);
     row.appendChild(inputRow);
     row.appendChild(feedback);
     stepsHolder.appendChild(row);
+    if (hard) {
+      const HP = helpFor(mission, "step", idx);
+      helpLadder(row, {
+        answer: step.answer, hint: HP.h || "Read the line above again. What do you already know from it? Try the step with small numbers first.",
+        vis: HP.v, choices: HP.ch, bridge: HP.bridge, noCoin: true,
+        onSolved: () => completeStep(false),
+        onReview: () => { jobReviewed = true; completeStep(true); }
+      });
+    }
   }
   renderNextPrompt();
 }
@@ -5021,7 +5081,7 @@ function renderProbabilityTree(spec) {
 /* ---------- ANSWER CHECKING ---------- */
 
 function normalizeAnswer(str) {
-  return String(str).trim().toLowerCase().replace(/\s+/g, " ").replace(/,/g, "");
+  return String(str).trim().toLowerCase().replace(/\s+/g, " ").replace(/,/g, "").replace(/−/g, "-");
 }
 function checkAnswer(userInput, correct) {
   return normalizeAnswer(userInput) === normalizeAnswer(correct);
@@ -6181,11 +6241,11 @@ function goWorld(worldId) { screen = "world"; activeWorldId = worldId; activeIsC
 function goMission(worldId, missionIndex) {
   const lm = (WORLDS.find(x => x.id === worldId) || { missions: [] }).missions[missionIndex];
   if (lm) { store.lastJob = lm.id; saveStore(); }
-  screen = "mission"; activeWorldId = worldId; activeMissionIndex = missionIndex; activeIsCompetition = false; missionStage = 0;
+  screen = "mission"; activeWorldId = worldId; activeMissionIndex = missionIndex; activeIsCompetition = false; missionStage = 0; jobReviewed = false;
   renderMap();
 }
 function goCompetitionMission(worldId, missionIndex) {
-  screen = "mission"; activeWorldId = worldId; activeMissionIndex = missionIndex; activeIsCompetition = true; missionStage = 0;
+  screen = "mission"; activeWorldId = worldId; activeMissionIndex = missionIndex; activeIsCompetition = true; missionStage = 0; jobReviewed = false;
   renderMap();
 }
 function goPatternLibrary(worldId) {
@@ -6847,17 +6907,28 @@ function renderMissionPlayer(container) {
     const isNew = !store.completedMissions.includes(mission.id);
     const xp = jobXP(mission, world);
     ensureShop();
+    store.reviewedJobs = store.reviewedJobs || {};
+    const reviewed = jobReviewed && isHardJob(mission);
+    const bayClean = () => world.missions.includes(mission) && world.missions.every(m => store.completedMissions.includes(m.id) && !store.reviewedJobs[m.id]);
     let coinsEarned = 0;
     if (isNew) {
       const rankBefore = rankInfo(coreDone()).name;
       store.completedMissions.push(mission.id);
-      coinsEarned = 1;
-      if (world.missions.includes(mission) && world.missions.every(m => store.completedMissions.includes(m.id))) coinsEarned += 5;
+      if (reviewed) store.reviewedJobs[mission.id] = true;     // done, but no coin: can be redone for it
+      else { coinsEarned = 1; if (bayClean()) coinsEarned += 5; }
       store.coins += coinsEarned;
       saveStore();
       addXP(xp);
       const rankAfter = rankInfo(coreDone()).name;
       if (rankAfter !== rankBefore) showToast(`🔧 New rank: ${rankAfter}!`);
+      if (coinsEarned) luckyDayBonus();
+      checkRewards();
+    } else if (!reviewed && store.reviewedJobs[mission.id]) {
+      // finished on his own this time: he earns the coin he missed
+      delete store.reviewedJobs[mission.id];
+      coinsEarned = 1; if (bayClean()) coinsEarned += 5;
+      store.coins += coinsEarned;
+      saveStore();
       luckyDayBonus();
       checkRewards();
     }
@@ -6868,7 +6939,7 @@ function renderMissionPlayer(container) {
       if (sp.bonusNow) showToast("🛠️ All 3 specials done: bonus wrench! 🔧");
     }
     setRail(true);
-    renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned);
+    renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned, reviewed);
   }
 
   function renderStep() {
@@ -6933,7 +7004,7 @@ function renderFixStep(body, mission, world, onNext) {
 /* Step 2: Build it — typed steps ladder, or the existing diagram. */
 function renderBuildStep(body, mission, onNext) {
   if (mission.picture && mission.picture.type === "buildSteps") {
-    renderBuildStepsInteractive(body, mission.picture, onNext);
+    renderBuildStepsInteractive(body, mission.picture, onNext, mission);
   } else {
     body.appendChild(renderPicture(mission.picture));
     body.appendChild(mkBtn("Next →", onNext));
@@ -6967,6 +7038,8 @@ function renderJobRecap(mission) {
 
 /* Step 4: Try one — the old Boss Challenge question. */
 function renderTryStep(body, mission, world, onFinish) {
+  const hardJob = isHardJob(mission);
+  const HP = helpFor(mission, "try");
   body.innerHTML = `<p class="stage-text">${mission.challenge.prompt}</p>`;
   attachScratchpad(body, mission.challenge.prompt, mission.picture && mission.picture.type === "line", false, world.id === 5);
   const input = document.createElement("input");
@@ -7006,8 +7079,16 @@ function renderTryStep(body, mission, world, onFinish) {
     logAttempt(mission.id, "challenge", { correct: false, usedHint: true });
     showFinish();
   }, true);
-  btnRow.appendChild(checkBtn); btnRow.appendChild(skipBtn);
+  btnRow.appendChild(checkBtn); if (!hardJob) btnRow.appendChild(skipBtn);
   body.appendChild(btnRow);
+  if (hardJob) {
+    const lockAll = () => { input.value = mission.challenge.answer; input.disabled = true; checkBtn.disabled = true; checkBtn.style.opacity = "0.5"; };
+    helpLadder(body, {
+      answer: mission.challenge.answer, hint: HP.h || mission.challenge.hint, vis: HP.v, choices: HP.ch, bridge: HP.bridge, noCoin: true,
+      onSolved: () => { lockAll(); feedback.innerHTML = `<span class="feedback-good">✓ Correct! You picked the right one.</span>`; logAttempt(mission.id, "challenge", { correct: true, usedHint: true }); showFinish(); },
+      onReview: () => { jobReviewed = true; lockAll(); feedback.innerHTML = `<span class="feedback-good">✓ Answer: ${mission.challenge.answer}</span><span class="feedback-hint">🔍 ${mission.challenge.hint}</span>`; logAttempt(mission.id, "challenge", { correct: false, usedHint: true }); showFinish(); }
+    });
+  }
 }
 
 /* Step 4 for worlds 4 and 12 (no challenge question authored yet): show the answer. */
@@ -7024,7 +7105,7 @@ function renderFinalAnswerStep(body, mission, onFinish) {
 }
 
 /* After the four steps: celebration + optional extra tools. */
-function renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned) {
+function renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned, reviewed) {
   box.innerHTML = "";
   const heading = document.createElement("div");
   heading.className = "stage-heading-big";
@@ -7032,7 +7113,7 @@ function renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned) {
   box.appendChild(heading);
   const body = document.createElement("div");
   body.className = "stage-body job-complete";
-  body.innerHTML = `<p class="stage-text">${isNew ? `+${xp} XP and +${coinsEarned} 🪙 earned${coinsEarned > 1 ? " (bay restored bonus!)" : ""}. Spend your coins in the Shop!` : "You had already finished this job — great extra practice!"}</p>${note ? `<p class="stage-text special-note">${note}</p>` : ""}
+  body.innerHTML = `<p class="stage-text">${jobCompleteMsg(isNew, xp, coinsEarned, reviewed)}</p>${note ? `<p class="stage-text special-note">${note}</p>` : ""}
     <p class="stage-subtext">Extra tools (optional):</p>`;
   const list = document.createElement("div");
   list.className = "job-extras";
@@ -7042,12 +7123,19 @@ function renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned) {
     b.className = "job-extra-btn";
     b.dataset.extra = ex.id;
     b.innerHTML = `<span class="job-extra-icon">${ex.icon}</span> ${ex.label}`;
-    b.onclick = () => openJobExtra(box, mission, world, ex, () => renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned));
+    b.onclick = () => openJobExtra(box, mission, world, ex, () => renderJobComplete(box, mission, world, isNew, xp, note, coinsEarned, reviewed));
     list.appendChild(b);
   });
   body.appendChild(list);
+  if (reviewed) body.appendChild(mkBtn("🔁 Try it again for the coin", () => (activeIsCompetition ? goCompetitionMission : goMission)(world.id, activeMissionIndex)));
   body.appendChild(mkBtn(`← Back to ${world.name}`, () => goWorld(world.id)));
   box.appendChild(body);
+}
+function jobCompleteMsg(isNew, xp, coins, reviewed) {
+  if (reviewed) return (isNew ? `+${xp} XP earned and this job now counts for your bus. ` : "") + "You looked at the answer on this one, so there is no coin this time. That is completely fine: it is a hard one! Try it again another day and finish it on your own to earn the coin. 🌱";
+  if (isNew) return `+${xp} XP and +${coins} 🪙 earned${coins > 1 ? " (bay restored bonus!)" : ""}. Spend your coins in the Shop!`;
+  if (coins > 0) return `+${coins} 🪙 earned! You did it on your own this time, so the coin you missed is yours. 🎉`;
+  return "You had already finished this job — great extra practice!";
 }
 
 function openJobExtra(box, mission, world, ex, backToComplete) {
@@ -8188,7 +8276,7 @@ function drillRowEl() {
   const n = d.done.length, all = n >= d.ids.length;
   const row = document.createElement("button");
   row.className = "special-row drill-row" + (all ? " done" : "");
-  row.innerHTML = `<span class="special-check">${all ? "✓" : "○"}</span><span class="special-text"><b>🧰 Quick Drill: 3 questions</b><small>${all ? "Done today · +1 coin earned" : (n ? n + " of 3 done · " : "") + "formula · units · calculation · +1 🪙"}</small></span>`;
+  row.innerHTML = `<span class="special-check">${all ? "✓" : "○"}</span><span class="special-text"><b>🧰 Quick Drill: 3 questions</b><small>${all ? (d.reviewed ? "Done today" : "Done today · +1 coin earned") : (n ? n + " of 3 done · " : "") + "formula · units · calculation · +1 🪙"}</small></span>`;
   row.onclick = () => { switchTab("mybridge"); startPractice({ kind: "drill" }); };
   return row;
 }
@@ -8209,6 +8297,11 @@ function renderPractice() {
   });
   html += `</div>`;
   root.innerHTML = html;
+  const brb = document.createElement("button");
+  brb.className = "bridge-tile bridge-hero"; brb.style.marginBottom = "10px";
+  brb.innerHTML = `<span class="pt-ic">🌉</span><span class="pt-tx"><b>Bridge Lab</b><small>Singapore bar models → algebra</small></span><span class="pt-ct">${bridgeDoneCount()}<small>of ${BRIDGES.length} built</small></span>`;
+  brb.onclick = renderBridgeList;
+  root.insertBefore(brb, root.firstChild);
   const g = y9Progress(), pr = ensurePractice();
   const note = document.createElement("div");
   note.className = "practice-note";
@@ -8263,13 +8356,15 @@ function renderPracticeQuestion(item) {
   root.appendChild(card);
   document.getElementById("pq-back").onclick = renderPractice;
   const ans = card.querySelector("#pq-answer");
+  let settled = false, ld = null;
   const settle = (right, given) => {
+    if (settled) return; settled = true; if (ld) ld.close(!right);
     pRecord(item, right);
     if (right) s.right++;
     if (s.kind === "drill") {
       const d = ensureDrill();
       if (!d.done.includes(item.id)) d.done.push(item.id);
-      if (d.done.length >= d.ids.length && !d.paid) { ensureShop(); d.paid = true; store.coins = (store.coins || 0) + 1; const pp = ensurePractice(); pp.drillDays = pp.drillDays || []; if (!pp.drillDays.includes(d.date)) pp.drillDays.push(d.date); saveStore(); luckyDayBonus(); checkRewards(); }
+      if (d.done.length >= d.ids.length && !d.paid) { ensureShop(); d.paid = true; const coinNow = d.reviewed ? 0 : 1; store.coins = (store.coins || 0) + coinNow; const pp = ensurePractice(); pp.drillDays = pp.drillDays || []; if (!pp.drillDays.includes(d.date)) pp.drillDays.push(d.date); saveStore(); if (coinNow) luckyDayBonus(); checkRewards(); }
       saveStore();
     }
     s.n++;
@@ -8314,6 +8409,17 @@ function renderPracticeQuestion(item) {
     chk.onclick = go;
     inp.onkeydown = e => { if (e.key === "Enter") go(); };
   }
+  if (practiceNeedsLadder(item)) {
+    const ph = practiceHelpFor(item);
+    const lock = () => { ans.querySelectorAll("input,button").forEach(x => { x.disabled = true; }); };
+    ld = helpLadder(card, {
+      answer: item.t === "mc" ? item.ok : pFmt(item.ok), hint: ph.h, vis: ph.v, noCoin: s.kind === "drill",
+      choices: item.t === "mc" ? [item.ok].concat(shuffled(item.ch.filter(c => c !== item.ok)).slice(0, 1)) : null,
+      isRight: t => item.t === "mc" ? t === item.ok : practiceIsRight(item, t),
+      onSolved: () => { lock(); settle(true, ""); },
+      onReview: () => { lock(); if (s.kind === "drill") { ensureDrill().reviewed = true; saveStore(); } settle(false, ""); }
+    });
+  }
 }
 function renderPracticeEnd() {
   const s = practiceSess, root = practiceRootEl();
@@ -8322,7 +8428,7 @@ function renderPracticeEnd() {
   box.className = "pq-card pq-end";
   const drillDone = s.kind === "drill";
   box.innerHTML = `<div class="pq-big">${drillDone ? "🧰 Quick Drill done!" : "🏁 Nice work!"}</div>
-    <div class="pq-q">${s.right} of ${s.total} right.${drillDone ? ` <b>+1 🪙</b> in your wallet.` : ""}</div>
+    <div class="pq-q">${s.right} of ${s.total} right.${drillDone ? (ensureDrill().reviewed ? ` You looked at an answer, so no coin today. Try again tomorrow. 🌱` : ` <b>+1 🪙</b> in your wallet.`) : ""}</div>
     <p class="section-sub">Anything you missed will come back again later, so it sticks.</p>`;
   root.appendChild(box);
   const again = document.createElement("button");
@@ -8339,7 +8445,494 @@ function renderPracticeEnd() {
   back.textContent = "Practice Bay";
   back.onclick = renderPractice;
   box.appendChild(back);
-  if (drillDone) { try { showToast("🧰 Quick Drill done: +1 coin 🪙"); } catch (e) {} }
+  if (drillDone) { try { showToast(ensureDrill().reviewed ? "🧰 Quick Drill done" : "🧰 Quick Drill done: +1 coin 🪙"); } catch (e) {} }
+}
+
+/* ================================================================
+   HELP LADDER (hard questions) + BRIDGE LAB (Singapore -> algebra)
+   ================================================================ */
+// Jobs above Year 8 level get the help ladder. Exam bays (13 and up) are always included.
+const HARD_JOBS = new Set(["8-6", "10-5", "1-C1", "1-C2", "1-C3", "1-C4", "1-C5"]);
+function isHardJob(m) { return !!m && (HARD_JOBS.has(m.id) || parseInt(String(m.id), 10) >= 13); }
+let jobReviewed = false;   // true once he looks at an answer during the current job
+
+/* ---------- visual aids (all drawn in code, no images) ---------- */
+function hvTxt(s) { return escapeHtml(String(s)).replace(/\?/g, '<span class="hv-q">?</span>'); }
+const B = (rows, brace, cap) => ({ t: "bars", rows, brace, cap });
+const G = (cols, rows, cells, cap) => ({ t: "grid", cols, rows, cells, cap });
+const L = (lines, title, cap) => ({ t: "lines", lines, title, cap });
+const SVGV = (svg, cap) => ({ t: "svg", svg, cap });
+
+function renderHelpVis(v, alg) {
+  const box = document.createElement("div");
+  box.className = "hv";
+  if (v.title) box.insertAdjacentHTML("beforeend", `<div class="hv-title">${hvTxt(v.title)}</div>`);
+  if (v.t === "bars") {
+    if (v.brace) box.insertAdjacentHTML("beforeend", `<div class="hv-brace">${hvTxt(v.brace)}</div>`);
+    v.rows.forEach(r => {
+      const row = document.createElement("div"); row.className = "hv-row";
+      if (r.l) row.insertAdjacentHTML("beforeend", `<div class="hv-lab">${hvTxt(r.l)}</div>`);
+      const bar = document.createElement("div"); bar.className = "hv-bar";
+      r.p.forEach(p => {
+        const txt = alg && p[3] !== undefined ? p[3] : p[1];
+        bar.insertAdjacentHTML("beforeend", `<div class="hv-seg ${p[2] || "k"}" style="flex:${p[0]}">${hvTxt(txt)}</div>`);
+      });
+      row.appendChild(bar); box.appendChild(row);
+    });
+  } else if (v.t === "grid") {
+    const g = document.createElement("div"); g.className = "hv-grid";
+    g.style.gridTemplateColumns = `auto repeat(${v.cols.length}, 1fr)`;
+    g.insertAdjacentHTML("beforeend", `<div class="hv-gh"></div>` + v.cols.map(c => `<div class="hv-gh">${hvTxt(c)}</div>`).join(""));
+    v.rows.forEach((r, i) => {
+      g.insertAdjacentHTML("beforeend", `<div class="hv-gh">${hvTxt(r)}</div>` + v.cells[i].map(c => `<div class="hv-gc">${hvTxt(c)}</div>`).join(""));
+    });
+    box.appendChild(g);
+  } else if (v.t === "lines") {
+    v.lines.forEach(s => box.insertAdjacentHTML("beforeend", `<div class="hv-line">${hvTxt(s)}</div>`));
+  } else if (v.t === "svg") {
+    box.insertAdjacentHTML("beforeend", `<div class="hv-svg">${v.svg}</div>`);
+  }
+  if (v.cap) box.insertAdjacentHTML("beforeend", `<div class="hv-cap">${hvTxt(v.cap)}</div>`);
+  return box;
+}
+
+const SVG_ST = 'fill="none" stroke="#1c2236" stroke-width="2"';
+const svgSOH = `<svg viewBox="0 0 260 150" width="100%" style="max-width:300px"><polygon points="30,125 220,125 220,25" ${SVG_ST} fill="#FFF0B8"/><rect x="208" y="113" width="12" height="12" ${SVG_ST}/><text x="224" y="80" font-size="15" font-weight="700">Opposite</text><text x="95" y="143" font-size="15" font-weight="700">Adjacent</text><text x="72" y="64" font-size="15" font-weight="700" transform="rotate(-27 72 64)">Hypotenuse</text><path d="M62 125 A32 32 0 0 1 56 107" ${SVG_ST}/><text x="66" y="119" font-size="13">θ</text></svg>`;
+const svgRightTri = (a, b, ca, cb, cc) => `<svg viewBox="0 0 260 170" width="100%" style="max-width:300px"><polygon points="40,150 160,150 160,70" ${SVG_ST} fill="#D9E4EC"/><rect x="148" y="138" width="12" height="12" ${SVG_ST}/><text x="92" y="167" font-size="14" font-weight="700" text-anchor="middle">${a}</text><text x="170" y="115" font-size="14" font-weight="700">${b}</text><text x="86" y="100" font-size="14" font-weight="700" transform="rotate(-34 86 100)">${cc}</text><text x="200" y="30" font-size="13">a² = ${ca}</text><text x="200" y="48" font-size="13">b² = ${cb}</text><text x="200" y="66" font-size="13" font-weight="700">c² = a² + b²</text></svg>`;
+const svgVenn = `<svg viewBox="0 0 260 130" width="100%" style="max-width:300px"><circle cx="100" cy="65" r="48" fill="#FFF0B8" fill-opacity=".7" ${SVG_ST}/><circle cx="160" cy="65" r="48" fill="#DCEBE1" fill-opacity=".7" ${SVG_ST}/><text x="62" y="68" font-size="15" font-weight="700">only A</text><text x="178" y="68" font-size="15" font-weight="700">only B</text><text x="119" y="62" font-size="13" font-weight="700">both</text><text x="124" y="78" font-size="13" font-weight="700">A∩B</text></svg>`;
+const svgSlope = `<svg viewBox="0 0 260 150" width="100%" style="max-width:300px"><line x1="30" y1="130" x2="230" y2="130" ${SVG_ST}/><line x1="30" y1="130" x2="30" y2="15" ${SVG_ST}/><line x1="50" y1="115" x2="215" y2="35" stroke="#E8702A" stroke-width="3"/><line x1="70" y1="105" x2="195" y2="105" stroke="#3E8E4F" stroke-width="3" stroke-dasharray="5 4"/><line x1="195" y1="105" x2="195" y2="45" stroke="#C81E3A" stroke-width="3" stroke-dasharray="5 4"/><text x="110" y="122" font-size="14" font-weight="700" fill="#3E8E4F">run (across)</text><text x="200" y="82" font-size="14" font-weight="700" fill="#C81E3A">rise</text><text x="110" y="28" font-size="13">gradient = rise ÷ run</text></svg>`;
+const svgSector = `<svg viewBox="0 0 260 150" width="100%" style="max-width:300px"><circle cx="90" cy="75" r="58" fill="none" ${SVG_ST}/><path d="M90 75 L148 75 A58 58 0 0 0 90 17 Z" fill="#FFF0B8" ${SVG_ST}/><text x="108" y="60" font-size="14" font-weight="700">θ</text><text x="170" y="62" font-size="14">slice = θ ÷ 360</text><text x="170" y="82" font-size="14">of the whole circle</text></svg>`;
+const svgScale = `<svg viewBox="0 0 260 130" width="100%" style="max-width:300px"><rect x="20" y="70" width="30" height="30" fill="#FFF0B8" ${SVG_ST}/><text x="22" y="118" font-size="13">1 × 1 = 1</text><rect x="100" y="40" width="60" height="60" fill="#FFF0B8" ${SVG_ST}/><path d="M130 40V100M100 70H160" ${SVG_ST}/><text x="100" y="118" font-size="13">2 × 2 = 4 squares</text><text x="180" y="62" font-size="13">lengths × 2</text><text x="180" y="80" font-size="13" font-weight="700">area × 4</text></svg>`;
+
+// Topic help for practice-bank questions above Year 8 (matched on the question text)
+const PRACTICE_TOPICS = [
+  [/sine rule|cosine rule/i, "Label the triangle: each side is opposite its angle. Write the rule, then put in what you know.", L(["Sine rule: a ÷ sin A = b ÷ sin B", "Cosine rule: a² = b² + c² − 2bc cos A", "Side a sits OPPOSITE angle A."], "Two rules")],
+  [/\bsin\b|\bcos\b|\btan\b|SOH|CAH|TOA|SIN of|COS of|TAN of/i, "Name the sides first: Opposite (across from the angle), Adjacent (next to it), Hypotenuse (longest). Then pick SOH, CAH or TOA.", SVGV(svgSOH, "SOH: sin = O ÷ H · CAH: cos = A ÷ H · TOA: tan = O ÷ A")],
+  [/hypotenuse|Pythagoras|short sides|other short side/i, "Square the two short sides and add to find the long side. To find a short side, SUBTRACT the squares.", SVGV(svgRightTri("a", "b", "square of a", "square of b", "c"), "Long side: add the squares. Short side: take away.")],
+  [/factorise|expand|\(x [+−-] \d\)\(x|x² [+−-] \d+x|quadratic|discriminant/i, "Find two numbers that MULTIPLY to the last number and ADD to the middle number. Check by expanding.", G(["x", "+ ?"], ["x", "+ ?"], [["x²", "? x"], ["? x", "? × ?"]], "Area box: the two middle boxes add to the middle term.")],
+  [/pair|simultaneous/i, "Add or subtract the two equations so one letter disappears. Then put the answer back to find the other letter.", L(["x + y = 10", "x − y = 2", "ADD them: 2x = ?", "then x = ?, and y = 10 − x"], "Make one letter vanish")],
+  [/solve .*[<>]|inequalit/i, "Solve it like an equation. Only flip the sign when you multiply or divide by a NEGATIVE number.", L(["2x + 3 > 11", "take 3 from both sides: 2x > 8", "÷ 2: x > ?"], "Same steps as an equation")],
+  [/standard form|×\s*10/i, "Count how many places the decimal point moves. Big number: positive power. Small number: negative power.", L(["5 600 000 → 5.6", "the point moved 6 places left", "so 5.6 × 10 to the power 6"], "Move the point")],
+  [/∩|∪|A′|n\(A/i, "Draw the two circles. Fill each part with its count and keep the overlap in the middle.", SVGV(svgVenn, "A ∪ B counts every part once; the overlap is counted twice in n(A) + n(B).")],
+  [/independent|P\(A\)|probability|P\(not/i, "Probability is a fraction of the whole bar. For AND with independent events, multiply.", B([{ l: "Whole = 1", p: [[3, "event A", "k"], [7, "not A", "u"]] }], "", "P(A and B) = P(A) × P(B)")],
+  [/gradient|y = mx|midpoint|distance between|perpendicular|parallel lines/i, "Draw the two points and make a right triangle. Rise (up) over run (across) is the gradient.", SVGV(svgSlope, "Midpoint = average the x's and average the y's.")],
+  [/centre|semicircle|cyclic|tangent/i, "Think of the circle rules: centre angle is DOUBLE, semicircle angle is 90°, cyclic opposite angles add to 180°, tangent meets radius at 90°.", L(["centre angle = 2 × circumference angle", "angle in a semicircle = 90°", "cyclic quadrilateral: opposite angles add to 180°", "tangent ⟂ radius"], "Circle rules")],
+  [/sector|arc length/i, "Work out what fraction of the circle you have: angle ÷ 360. Then take that fraction of the circumference (arc) or of the area (sector).", SVGV(svgSector)],
+  [/enlarge|scale factor/i, "Lengths grow by k. Area grows by k × k. Volume grows by k × k × k.", SVGV(svgScale, "Volume: 2 × 2 × 2 = 8")],
+  [/pyramid|cone|sphere/i, "A pyramid or cone is one third of the prism or cylinder with the same base and height. A sphere has its own formula.", L(["cylinder: π r² h", "cone = ⅓ of that cylinder", "pyramid = ⅓ × base area × height"], "One third rule")],
+  [/interquartile|quartile|cumulative|frequency density|histogram/i, "Quartiles cut the data in four equal parts: Q1 at ¼, median at ½, Q3 at ¾. Histogram bar AREA shows frequency.", L(["Q1 at n ÷ 4", "median at n ÷ 2", "Q3 at 3n ÷ 4", "IQR = Q3 − Q1"], "Cutting into quarters")],
+  [/compound interest|percentage|increase|decrease|ORIGINAL/i, "A percentage change is a multiplier: +20% means × 1.2. To go back, divide.", B([{ l: "100%", p: [[5, "original", "k"], [1, "+20%", "u"]] }], "120% = 1.2 × original")]
+];
+const PRACTICE_AREA_HINT = {
+  f: "What is the question asking for? Write the formula, put the numbers in, and check the units.",
+  u: "Is the number going to a bigger unit (divide) or a smaller unit (multiply)? For area and volume, use the conversion twice or three times.",
+  c: "Estimate first so you know roughly what size the answer should be. Use brackets on the calculator."
+};
+function practiceHelpFor(item) {
+  for (const [re, h, v] of PRACTICE_TOPICS) if (re.test(item.q)) return { h, v };
+  return { h: PRACTICE_AREA_HINT[item.a] || "Take it one small step at a time.", v: null };
+}
+function practiceNeedsLadder(item) { return item.y === "Y9 Maths" || item.y === "Y10 Maths" || item.l >= 4; }
+
+/* ---------- answer choices (made automatically when not written by hand) ---------- */
+function autoChoices(ans) {
+  const s = String(ans).trim();
+  const out = [s];
+  const add = x => { x = String(x); if (x && !out.includes(x) && out.length < 4) out.push(x); };
+  const clean = s.replace(/,/g, "").replace(/−/g, "-");
+  const rnd = x => String(Math.round(x * 1e6) / 1e6);
+  if (/^-?\d*\.?\d+$/.test(clean)) {
+    const n = parseFloat(clean);
+    [n * 2, n + 1, n - 1, -n, n / 2, n * 10, n + 10, n * n, n + 2, n - 2, n * 3].forEach(x => { if (Number.isFinite(x) && x !== n) add(rnd(x)); });
+  } else if (/^-?\d*[a-z]$/i.test(s)) {
+    const m = s.match(/^(-?)(\d*)([a-z])$/i), c = m[2] === "" ? 1 : parseInt(m[2], 10), l = m[3], sg = m[1] ? -1 : 1;
+    const f = k => (k < 0 ? "-" : "") + (Math.abs(k) === 1 ? "" : Math.abs(k)) + l;
+    [-sg * c, sg * c * 2, sg * (c + 1), sg * (c * c), sg * Math.max(1, c - 1)].forEach(k => { if (k !== 0 && f(k) !== s) add(f(k)); });
+  } else if (/^\d+\/\d+$/.test(s)) {
+    const [a, b] = s.split("/").map(Number);
+    [a + "/" + (b + 1), (a + 1) + "/" + b, b + "/" + a, a + "/" + (b * 2)].forEach(add);
+  }
+  let k = 2; while (out.length < 3) add(String(k++) + (/\D/.test(s) ? "" : ""));
+  return out;
+}
+function shuffled(a) { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+
+/* ---------- the ladder itself ----------
+   cfg: answer, hint, vis (object), alg (bool), choices[], isRight(text), bridge (text), noCoin (bool),
+        onSolved(text), onReview()
+   Rungs: hint -> picture -> choices -> show the answer. Showing the answer is the only rung that costs the coin. */
+function helpLadder(host, cfg) {
+  const wrap = document.createElement("div");
+  wrap.className = "help-wrap";
+  const open = document.createElement("button");
+  open.type = "button"; open.className = "help-open"; open.textContent = "🆘 Stuck? Get help";
+  const panel = document.createElement("div");
+  panel.className = "help-panel"; panel.style.display = "none";
+  const rungs = [{ k: "hint", label: "💡 Give me a hint" }];
+  if (cfg.vis) rungs.push({ k: "pic", label: "🖼️ Show me a picture" });
+  rungs.push({ k: "choices", label: "🔤 Give me choices" });
+  rungs.push({ k: "answer", label: cfg.noCoin ? "👀 Show me the answer (no coin)" : "👀 Show me the answer" });
+  const list = document.createElement("div"); list.className = "help-rungs";
+  const out = document.createElement("div"); out.className = "help-out";
+  let next = 0, dead = false;
+  const btns = rungs.map((r, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "help-rung" + (i === rungs.length - 1 ? " help-rung-last" : "");
+    b.innerHTML = `<span class="help-n">${i + 1}</span><span>${r.label}</span>`;
+    b.onclick = () => use(i);
+    list.appendChild(b); return b;
+  });
+  function refresh() {
+    btns.forEach((b, i) => { b.disabled = dead || i !== next; b.classList.toggle("done", i < next); b.classList.toggle("ready", !dead && i === next); });
+  }
+  function add(el) { out.appendChild(el); try { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }
+  function use(i) {
+    if (dead || i !== next) return;
+    const k = rungs[i].k;
+    if (k === "hint") {
+      add(hvEl(`💡 ${escapeHtml(cfg.hint || "Take it one small step at a time.")}`, "help-card"));
+      next++;
+    } else if (k === "pic") {
+      const c = hvEl("", "help-card"); c.appendChild(renderHelpVis(cfg.vis, cfg.alg));
+      if (cfg.bridge) c.appendChild(hvEl("🌉 " + escapeHtml(cfg.bridge), "help-bridge"));
+      add(c); next++;
+    } else if (k === "choices") {
+      const c = hvEl("<div class='help-q'>Tap the one you think is right:</div>", "help-card");
+      const row = document.createElement("div"); row.className = "help-chips";
+      let opts = (cfg.choices && cfg.choices.length ? cfg.choices.slice() : autoChoices(cfg.answer)).map(String);
+      if (!opts.some(o => cfg.isRight ? cfg.isRight(o) : checkAnswer(o, cfg.answer))) opts[opts.length - 1] = String(cfg.answer);
+      shuffled(opts).forEach(o => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "help-chip"; b.textContent = o;
+        b.onclick = () => {
+          if (dead) return;
+          const ok = cfg.isRight ? cfg.isRight(o) : checkAnswer(o, cfg.answer);
+          if (ok) { b.classList.add("good"); dead = true; refresh(); row.querySelectorAll("button").forEach(x => x.disabled = true); cfg.onSolved && cfg.onSolved(o); }
+          else { b.classList.add("bad"); b.disabled = true; msg.textContent = "Not that one. Look at the picture again and try another."; }
+        };
+        row.appendChild(b);
+      });
+      const msg = hvEl("", "help-msg");
+      c.appendChild(row); c.appendChild(msg); add(c); next++;
+    } else if (k === "answer") {
+      const c = hvEl(`<div class='help-q'>Show the answer?${cfg.noCoin ? " This job will not earn a coin." : ""}</div>`, "help-card help-confirm");
+      const yes = document.createElement("button"); yes.type = "button"; yes.className = "stage-btn"; yes.textContent = "Yes, show it";
+      const no = document.createElement("button"); no.type = "button"; no.className = "stage-btn stage-btn-secondary"; no.textContent = "Keep trying";
+      no.onclick = () => c.remove();
+      yes.onclick = () => {
+        c.remove(); dead = true; next++; refresh();
+        add(hvEl(`🔑 The answer is <b>${escapeHtml(String(cfg.answer))}</b><div class="help-kind">🌱 That is okay. This one is above Year 8, so it is meant to be hard.${cfg.noCoin ? " No coin this time," : ""} but you have seen how it works. Come back and try it again another day, and you can do it on your own.</div>`, "help-card help-answer"));
+        cfg.onReview && cfg.onReview();
+      };
+      const r = document.createElement("div"); r.className = "btn-row"; r.appendChild(yes); r.appendChild(no); c.appendChild(r); add(c);
+      return;
+    }
+    refresh();
+  }
+  panel.appendChild(list); panel.appendChild(out);
+  open.onclick = () => { panel.style.display = panel.style.display === "none" ? "block" : "none"; };
+  wrap.appendChild(open); wrap.appendChild(panel);
+  refresh();
+  host.appendChild(wrap);
+  return { close(keep) { dead = true; refresh(); if (!keep) wrap.remove(); } };
+}
+
+function hvEl(html, cls) { const d = document.createElement("div"); d.className = cls || ""; d.innerHTML = html; return d; }
+
+/* ---------- hand-written help for each hard job ----------
+   steps[i] matches Build it step i; "try" matches Try one. h = hint, v = picture, ch = choices (must include the answer). */
+const HELP = {
+  "1-C1": { try: { h: "999 is just 1000 − 1. So 999 × 87 is 1000 lots of 87, take away one 87.", v: L(["1000 × 87 = 87 000", "take away one 87:", "87 000 − 87 = ?"], "Round up, then take the extra off"), ch: ["86913", "87087", "86013", "86903"] } },
+  "1-C2": { try: { h: "99 × 99 is nearly 100 × 100. Cut an L-shaped strip off the big square.", v: L(["100 × 100 = 10 000", "the L-shape is 100 + 99 = 199", "10 000 − 199 = ?"], "Big square minus an L-shape"), ch: ["9801", "9899", "9901", "9601"] } },
+  "1-C3": { try: { h: "Write each number as 1000 minus something: 996 = 1000 − 4 and 994 = 1000 − 6.", v: L(["1 000 000", "− 1000 × (4 + 6) = − 10 000", "+ 4 × 6 = + 24", "answer = ?"], "Both numbers just under 1000"), ch: ["990024", "990000", "990240", "989976"] } },
+  "1-C4": { try: { h: "101 is 100 + 1. Add a thin L-shape to the 100 × 100 square.", v: L(["100 × 100 = 10 000", "the L-shape is 100 + 101 = 201", "10 000 + 201 = ?"], "Big square plus an L-shape"), ch: ["10201", "10101", "10200", "11001"] } },
+  "1-C5": { try: { h: "203 and 197 are 3 above and 3 below 200. Use the pattern (n + 3)(n − 3) = n² − 9.", v: L(["200 × 200 = 40 000", "minus 3 × 3 = 9", "40 000 − 9 = ?"], "Same distance above and below"), ch: ["39991", "40009", "39999", "39981"] } },
+  "8-6": { try: { h: "Square each short side, add them, then take the square root of the total.", v: SVGV(svgRightTri(6, 8, "6 × 6 = 36", "8 × 8 = 64", "c = ?"), "36 + 64 = ?, then the square root"), ch: ["10", "14", "100", "28"] } },
+  "10-5": { try: { h: "Multiply along the branches: first Tails is ½ of the time, then Tails again is ½ of THAT.", v: B([{ l: "1st flip", p: [[1, "Heads", "k"], [1, "Tails", "u"]] }, { l: "2nd flip (of the Tails half)", p: [[1, "", "k"], [1, "", "k"], [2, "", "k"]] }], "", "Half of a half is a ?"), ch: ["1/4", "1/2", "1/3", "2"] } },
+  "13-1": {
+    bridge: "Practice Bay → Bridge Lab → Bridge 10 (area boxes)",
+    steps: [
+      { h: "21 and 35 are both in the 7 times table. Both terms also contain the letter a.", v: L(["21ax = ? × 3x", "35ab = ? × 5b", "The part that is the SAME in both is the common factor."], "Pull out what both share"), ch: ["7a", "7", "a", "21a"] },
+      { h: "You want the bracket (3x − 5b) again. What number times 3x gives −9x?", v: L(["−9x = ? × 3x", "+15b = ? × (−5b)", "Both questions have the same answer."], "Match the bracket"), ch: ["-3", "3", "-9", "5"] },
+      { h: "Put a = 1, b = 1 and x = 1 into each bracket separately, then multiply the two answers.", v: L(["(7 × 1 − 3) = ?", "(3 × 1 − 5 × 1) = ?", "multiply the two answers"], "Test with 1s"), ch: ["-8", "8", "-2", "4"] }
+    ],
+    try: { h: "Group in pairs: 4p(x + 2y) + 3q(x + 2y). The bracket is the same, so the numbers in front make the other bracket.", v: L(["4px + 8py = 4p(x + 2y)", "3qx + 6qy = ?q(x + 2y)", "(x + 2y)(4p + ?q)"], "Two pairs, one bracket"), ch: ["3", "2", "4", "6"] }
+  },
+  "13-2": {
+    bridge: "Practice Bay → Bridge Lab → Bridge 11 (look for a pattern)",
+    steps: [
+      { h: "First 7 × 13: 7 × 10 = 70 and 7 × 3 = 21. Then take it from 100.", v: L(["7 × 13 = 70 + 21 = 91", "10² = 100", "100 − 91 = ?"], "Work it out small first"), ch: ["9", "91", "3", "19"] },
+      { h: "Multiply with a grid: n × n, n × 3, −3 × n and −3 × 3. The two middle boxes cancel.", v: G(["n", "+ 3"], ["n", "− 3"], [["n²", "+ 3n"], ["− 3n", "− ?"]], "The 3n and −3n cancel, so only n² and the last box stay."), ch: ["9", "6", "3", "0"] },
+      { h: "The n² parts cancel. Be careful: minus a minus makes a plus.", v: L(["n² − (n² − 9)", "= n² − n² + 9", "= ?"], "Take away a bracket"), ch: ["9", "-9", "0", "17948"] }
+    ],
+    try: { h: "Let n = 505. Then 500 is n − 5 and 510 is n + 5, so the answer is 5 × 5.", v: G(["n", "+ 5"], ["n", "− 5"], [["n²", "+ 5n"], ["− 5n", "− ?"]], "Middle boxes cancel. 505² − 500 × 510 = n² − (n² − ?)"), ch: ["25", "5", "10", "50"] }
+  },
+  "13-3": {
+    bridge: "Practice Bay → Bridge Lab → Bridge 10 (area boxes)",
+    steps: [
+      { h: "Look at the last term, 9y². Which number times itself makes 9? Check: the middle term should be 2 times that number.", v: G(["x", "− ?y"], ["x", "− ?y"], [["x²", "− ?xy"], ["− ?xy", "+ ?²y²"]], "Last box = 9y², so ? × ? = 9. The two middle boxes together are −6xy."), ch: ["3", "6", "9", "2"] },
+      { h: "A square is zero only when the thing inside is zero. So x − 3y = 0. Move the 3y across.", v: L(["x − 3y = 0", "add 3y to both sides", "x = ?"], "Undo the minus"), ch: ["3y", "-3y", "3", "y/3"] },
+      { h: "x = 3y means x is 3 times as long as y. How many y-boxes fit into x?", v: B([{ l: "x", p: [[1, "y", "k"], [1, "y", "k"], [1, "y", "k"]] }, { l: "y", p: [[1, "y", "k"]] }], "", "x ÷ y = how many y-boxes in x?"), ch: ["3", "9", "1/3", "3y"] }
+    ],
+    try: { h: "(x − 4y)² = 0, so x = 4y. Look at 16y²: which number times itself is 16?", v: G(["x", "− ?y"], ["x", "− ?y"], [["x²", "− ?xy"], ["− ?xy", "+ 16y²"]], "? × ? = 16. Then x = ?y, so x ÷ y = ?"), ch: ["4", "8", "2", "16"] }
+  },
+  "13-4": {
+    bridge: "Practice Bay → Bridge Lab → Bridge 3 (units)",
+    steps: [
+      { h: "2 lots of (x − y)² make 128. How much is ONE lot?", v: B([{ l: "", p: [[1, "(x−y)²", "k"], [1, "(x−y)²", "k"]] }], "128 altogether", "2 equal boxes = 128, so 1 box = ?"), ch: ["64", "256", "126", "128"] },
+      { h: "4xy means 4 × (xy). You know xy is 20.", v: L(["xy = 20", "4xy = 4 × 20 = ?"], "Four lots of xy"), ch: ["80", "24", "20", "100"] },
+      { h: "(x + y)² is (x − y)² with 4xy added on. Add 64 and 80.", v: B([{ l: "(x + y)²", p: [[64, "(x − y)² = 64", "k"], [80, "4xy = 80", "u"]] }], "(x + y)² = ?"), ch: ["144", "16", "84", "5184"] },
+      { h: "You need 5 lots of (x + y)². What did you just find (x + y)² to be?", v: B([{ l: "5 lots", p: [[1, "144", "k"], [1, "144", "k"], [1, "144", "k"], [1, "144", "k"], [1, "144", "k"]] }], "5 × 144 = ?"), ch: ["720", "149", "144", "29"] }
+    ],
+    try: { h: "(x + y)² = (x − y)² + 4xy. First find 4xy when xy = 6.", v: B([{ l: "(x + y)²", p: [[25, "(x − y)² = 25", "k"], [24, "4xy = 4 × 6", "u"]] }], "(x + y)² = ?"), ch: ["49", "31", "19", "25"] }
+  },
+  "13-5": {
+    bridge: "Practice Bay → Bridge Lab → Bridge 10 (area boxes)",
+    steps: [
+      { h: "5² means 5 × 5.", v: L(["5² = 5 × 5 = ?"], "Square the right side"), ch: ["25", "10", "7", "3"] },
+      { h: "In the middle term, x times 2/x: the x on top and bottom cancel. Do it twice (two middle boxes) and mind the sign.", v: G(["x", "− 2/x"], ["x", "− 2/x"], [["x²", "x × (−2/x) = ?"], ["x × (−2/x) = ?", "+ 4/x²"]], "Both middle boxes are the same, so double it."), ch: ["-4", "4", "-2", "2"] },
+      { h: "Add 4 to both sides to get rid of the −4.", v: L(["x² − 4 + 4/x² = 25", "x² + 4/x² = 25 + ?"], "Move the −4 across"), ch: ["29", "21", "25", "4"] }
+    ],
+    try: { h: "Square both sides: x² − 2 + 1/x² = 9. Then add 2 to both sides.", v: G(["x", "− 1/x"], ["x", "− 1/x"], [["x²", "−1"], ["−1", "+ 1/x²"]], "x² − 2 + 1/x² = 9, so x² + 1/x² = 9 + ?"), ch: ["11", "7", "9", "10"] }
+  }
+};
+function helpFor(mission, kind, idx) {
+  const H = HELP[mission.id] || {};
+  const e = kind === "try" ? H.try : (H.steps && H.steps[idx]);
+  return { h: e && e.h, v: e && e.v, ch: e && e.ch, bridge: H.bridge };
+}
+
+/* ================================================================
+   BRIDGE LAB: Singapore bar model  ->  algebra
+   Each bridge: the Singapore way (from his book), the algebra way (same picture, x instead of ?), then practice.
+   Part tuple in bars: [width, text, colour, algebraText]
+   ================================================================ */
+const BRIDGES = [
+  { id: "br1", icon: "🧱", title: "Bar model → equation", book: "Bar models: addition and subtraction",
+    sg: "Ben and Andy have 90 toy cars. Andy has 60. How many does Ben have?",
+    vis: B([{ l: "", p: [[3, "60", "k"], [2, "?", "u", "x"]] }], "90 altogether"),
+    sgWork: ["90 − 60 = 30", "Ben has 30."],
+    alg: ["Call the ? box x.", "The two parts make the whole: 60 + x = 90", "Take 60 from both sides: x = 90 − 60 = 30"],
+    tip: "The ? in your bar model IS the x. Subtracting in the bar is the same as moving a number across the = sign.",
+    qs: [
+      { q: "A bar of 100 is split into 35 and x. Solve x + 35 = 100.", ok: 65, h: "What goes with 35 to make 100? Take 35 away from 100." },
+      { q: "Two buses carry 85 passengers. Bus A carries 48. Write 48 + x = 85. What is x?", ok: 37, h: "85 is the whole bar. 48 is one part. x is the other part." },
+      { q: "x + 126 = 300. What is x?", ok: 174, h: "Whole minus the known part: 300 − 126." },
+      { q: "Take 18 away from a bar x and 40 is left: x − 18 = 40. What is x?", ok: 58, h: "Undo the − 18 by adding 18 to the 40." }
+    ] },
+  { id: "br2", icon: "⚖️", title: "Comparison model", book: "Bar models: comparison",
+    sg: "Mr. Simons has 150 magazines and 110 books. How many more magazines than books?",
+    vis: B([{ l: "Magazines", p: [[5, "150", "k"]] }, { l: "Books", p: [[4, "110", "k"], [1, "?", "u", "x"]] }], "", "The ? is the difference."),
+    sgWork: ["150 − 110 = 40", "40 more magazines."],
+    alg: ["Smaller + difference = bigger.", "110 + x = 150", "x = 150 − 110 = 40"],
+    tip: "A comparison bar is an equation: the short bar plus the gap equals the long bar.",
+    qs: [
+      { q: "Tim has 72 stickers and Mia has 95. Mia has x more: 72 + x = 95. What is x?", ok: 23, h: "Long bar minus short bar." },
+      { q: "A bag costs $241 more than shoes that cost $109. Write b = 109 + 241. What is b?", ok: 350, h: "Short bar plus the gap equals the long bar." },
+      { q: "Cara has 45 marbles. That is 12 more than Ben: x + 12 = 45. What is x?", ok: 33, h: "Ben is the short bar. 45 is the long bar." },
+      { q: "A is 18 more than B. A is 70. How many is B?", ok: 52, h: "B + 18 = 70." }
+    ] },
+  { id: "br3", icon: "🔢", title: "Units and multiples", book: "Bar models: multiples",
+    sg: "Mrs. Drew buys 12 apples, 3 times as many oranges, and 3 times as many cherries as oranges. How many pieces of fruit altogether?",
+    vis: B([{ l: "Apples", p: [[1, "12", "k", "x"]] }, { l: "Oranges", p: [[1, "", "k", "x"], [1, "", "k", "x"], [1, "", "k", "x"]] }, { l: "Cherries", p: [[1, "", "k", "x"], [1, "", "k", "x"], [1, "", "k", "x"], [1, "", "k", "x"], [1, "", "k", "x"], [1, "", "k", "x"], [1, "", "k", "x"], [1, "", "k", "x"], [1, "", "k", "x"]] }], "", "Every box is the same size: 1 unit."),
+    sgWork: ["1 + 3 + 9 = 13 units", "13 × 12 = 156"],
+    alg: ["One box (unit) = x. Apples = x, oranges = 3x, cherries = 9x.", "x + 3x + 9x = 13x", "With x = 12: 13 × 12 = 156"],
+    tip: "'Units' in Singapore maths are just x. 3 units is 3x. Counting boxes is adding the numbers in front of x.",
+    qs: [
+      { q: "Zoe has x stickers and Yan has 4x. Together 5x = 60. What is x?", ok: 12, h: "5 boxes make 60. How much is one box?" },
+      { q: "x + 3x + 9x = 156. What is x?", ok: 12, h: "Add the boxes first: 13x. Then divide." },
+      { q: "Tom has x, Sue has 2x, Raj has 3x. Together 6x = 90. How many does Raj have (3x)?", ok: 45, h: "Find x first (90 ÷ 6), then multiply by 3." },
+      { q: "Two ribbons are x and 3x. Together they are 84 cm. What is x?", ok: 21, h: "4 equal boxes = 84." }
+    ] },
+  { id: "br4", icon: "🧩", title: "Making a whole (with a cut-out)", book: "Bar models: creating a whole",
+    sg: "Ellen, Giselle and Brenda bake 111 muffins. Giselle bakes twice as many as Brenda. Ellen bakes 9 fewer than Giselle. How many does Ellen bake?",
+    vis: B([{ l: "Brenda", p: [[1, "", "k", "x"]] }, { l: "Giselle", p: [[1, "", "k", "x"], [1, "", "k", "x"]] }, { l: "Ellen", p: [[1, "", "k", "x"], [1, "", "k", "x"], [1, "9", "r", "− 9"]] }], "111 altogether", "Ellen is 9 short of 2 units."),
+    sgWork: ["Add 9 back to make equal units: 111 + 9 = 120", "120 ÷ 5 = 24 (Brenda)", "Ellen: 2 × 24 − 9 = 39"],
+    alg: ["Brenda = x, Giselle = 2x, Ellen = 2x − 9.", "x + 2x + (2x − 9) = 111, so 5x − 9 = 111", "Add 9 to both sides: 5x = 120, so x = 24"],
+    tip: "'Add the 9 back' in the bar model is exactly 'add 9 to both sides' in algebra.",
+    qs: [
+      { q: "5x − 9 = 111. What is x?", ok: 24, h: "Add 9 to both sides first." },
+      { q: "4x − 6 = 30. What is x?", ok: 9, h: "Add 6 to both sides, then divide by 4." },
+      { q: "Ali has x, Bala has 3x, Chen has 3x + 5. Together 7x + 5 = 61. What is x?", ok: 8, h: "Take 5 from both sides, then divide by 7." },
+      { q: "6x − 12 = 60. What is x?", ok: 12, h: "Add 12 to both sides: 6x = 72." }
+    ] },
+  { id: "br5", icon: "🎯", title: "Ratio bars", book: "Bar models: ratio",
+    sg: "A tie and a belt cost in the ratio 2 : 5. Together they cost $539. What is the price of the tie?",
+    vis: B([{ l: "Tie", p: [[2, "2 units", "k", "2x"]] }, { l: "Belt", p: [[5, "5 units", "u", "5x"]] }], "$539 altogether", "7 equal units"),
+    sgWork: ["2 + 5 = 7 units", "$539 ÷ 7 = $77 (1 unit)", "Tie: 2 × $77 = $154"],
+    alg: ["One unit = x. Tie = 2x, belt = 5x.", "2x + 5x = 7x = 539", "x = 77, so the tie is 2x = 154"],
+    tip: "A ratio a : b is just ax and bx. Add them to get the total, then find x.",
+    qs: [
+      { q: "Share 56 in the ratio 3 : 4. Then 3x + 4x = 56. What is x?", ok: 8, h: "7x = 56." },
+      { q: "Share 56 in the ratio 3 : 4. How big is the SMALLER share (3x)?", ok: 24, h: "Find x first, then 3 × x." },
+      { q: "Share 75 in the ratio 2 : 3. What is x?", ok: 15, h: "2x + 3x = 5x = 75." },
+      { q: "Share 90 in the ratio 4 : 5. How big is the LARGER share (5x)?", ok: 50, h: "9x = 90, so x = 10." }
+    ] },
+  { id: "br6", icon: "🍕", title: "Fraction bars", book: "Bar models: fractions",
+    sg: "3 units of a 4-unit bar are worth 120. What is the whole bar?",
+    vis: B([{ l: "Whole", p: [[1, "40", "k", "x"], [1, "40", "k", "x"], [1, "40", "k", "x"], [1, "?", "u", "x"]] }], "", "3 of the 4 boxes make 120."),
+    sgWork: ["3 units = 120", "1 unit = 120 ÷ 3 = 40", "4 units = 160"],
+    alg: ["The whole is x. Three quarters of x is 120: (3/4)x = 120.", "Divide by 3, then multiply by 4 (undo the fraction).", "x = 120 ÷ 3 × 4 = 160"],
+    tip: "'Find one unit, then rebuild the whole' is how you undo a fraction of x.",
+    qs: [
+      { q: "(2/3)x = 80. What is x?", ok: 120, h: "2 units = 80, so 1 unit = 40. How many units in the whole?" },
+      { q: "(3/5)x = 45. What is x?", ok: 75, h: "3 units = 45. Find 1 unit, then 5 units." },
+      { q: "(1/4)x = 18. What is x?", ok: 72, h: "One unit is 18. The whole has 4 units." },
+      { q: "(5/6)x = 100. What is x?", ok: 120, h: "5 units = 100, so 1 unit = 20." }
+    ] },
+  { id: "br7", icon: "↩️", title: "Working backward", book: "Thinking skill: working backward",
+    sg: "Sarah cuts a ribbon into 4 equal parts, then each part into 3 smaller parts. Each small part is 35 cm. How long was the ribbon?",
+    vis: L(["ribbon → ÷ 4 → ÷ 3 → 35 cm", "go back:  35 → × 3 → × 4 → ribbon"], "Undo the steps in reverse order"),
+    sgWork: ["3 × 35 = 105", "4 × 105 = 420 cm"],
+    alg: ["Let the ribbon be x: x ÷ 4 ÷ 3 = 35", "Undo ÷ 3 with × 3, then undo ÷ 4 with × 4.", "x = 35 × 3 × 4 = 420"],
+    tip: "Working backward IS solving an equation: reverse order, opposite operations.",
+    qs: [
+      { q: "(x + 6) × 2 = 30. What is x?", ok: 9, h: "Undo × 2 first (÷ 2), then undo + 6." },
+      { q: "x ÷ 5 + 3 = 11. What is x?", ok: 40, h: "Undo + 3 first, then undo ÷ 5." },
+      { q: "3x − 4 = 20. What is x?", ok: 8, h: "Add 4, then divide by 3." },
+      { q: "(x − 7) ÷ 3 = 6. What is x?", ok: 25, h: "Multiply by 3, then add 7." }
+    ] },
+  { id: "br8", icon: "🎲", title: "Guess & check → simultaneous", book: "Thinking skills: guess and check, making supposition",
+    sg: "Jessica has 15 coins, some 10¢ and the rest 5¢. They add up to $1.25. How many of each?",
+    vis: L(["Suppose ALL 15 coins are 5¢: 15 × 5 = 75¢", "Short by 125 − 75 = 50¢", "Swapping one 5¢ for a 10¢ adds 5¢", "50 ÷ 5 = 10 swaps, so ten 10¢ coins"], "Making a supposition"),
+    sgWork: ["Ten 10¢ coins and five 5¢ coins."],
+    alg: ["x = number of 10¢ coins, y = number of 5¢ coins.", "x + y = 15 and 10x + 5y = 125", "Put y = 15 − x in: 10x + 75 − 5x = 125, so 5x = 50 and x = 10"],
+    tip: "A supposition ('suppose all are 5¢') is the same idea as substituting y = 15 − x.",
+    qs: [
+      { q: "10 heads and 28 legs: chickens (2 legs) and rabbits (4 legs). Suppose all chickens: 20 legs, 8 short. Each rabbit adds 2 legs. How many rabbits?", ok: 4, h: "8 ÷ 2." },
+      { q: "20 coins of 5¢ and 10¢ add up to 140¢. Suppose all are 5¢. How many 10¢ coins?", ok: 8, h: "All 5¢ = 100¢. Short by 40¢. Each swap adds 5¢." },
+      { q: "x + y = 12 and x − y = 4. What is x?", ok: 8, h: "Add the equations: 2x = 16." }
+    ] },
+  { id: "br9", icon: "🔁", title: "Patterns → nth term", book: "Thinking skills: sequencing, look for a pattern",
+    sg: "Find the 7th term of 1, 4, 7, 10, 13, 16, ...  And find 1 + 2 + 3 + ... + 100.",
+    vis: L(["+3 each time, so 16 + 3 = 19", "Pairs: 1 + 100 = 101, 2 + 99 = 101, ...", "50 pairs: 50 × 101 = 5050"], "Spot the rule"),
+    sgWork: ["7th term = 19", "Sum = 5050"],
+    alg: ["The rule '+3 each time' becomes 3n − 2.", "Check: n = 1 gives 1, n = 7 gives 19.", "Sum of 1 to n = n pairs ÷ 2: n(n + 1) ÷ 2. For 100: 100 × 101 ÷ 2 = 5050"],
+    tip: "'Add the same number each time' means the nth term starts with that number times n.",
+    qs: [
+      { q: "4, 7, 10, 13 ... has nth term 3n + 1. What is the 20th term?", ok: 61, h: "Put n = 20 in 3n + 1." },
+      { q: "2, 6, 10, 14 ... has nth term 4n − 2. What is the 15th term?", ok: 58, h: "4 × 15 − 2." },
+      { q: "Add 1 + 2 + 3 + ... + 20. Pair them: 10 pairs of 21.", ok: 210, h: "10 × 21." },
+      { q: "Add 1 + 2 + ... + 50. Pair them: 25 pairs of 51.", ok: 1275, h: "25 × 51." }
+    ] },
+  { id: "br10", icon: "🟦", title: "Area boxes (squares and brackets)", book: "Model drawing: area and visualization",
+    sg: "A square has sides of 3 + 2 = 5 units. Find its area by splitting it into boxes.",
+    vis: G(["3", "2"], ["3", "2"], [["9", "6"], ["6", "4"]], "9 + 6 + 6 + 4 = 25 = 5 × 5"),
+    sgWork: ["5 × 5 = 25", "9 + 6 + 6 + 4 = 25"],
+    alg: ["Same boxes with letters: (x + 3)(x + 2)", "x × x = x², x × 2 = 2x, 3 × x = 3x, 3 × 2 = 6", "= x² + 5x + 6. The two middle boxes add to the middle term."],
+    vis2: G(["x", "+ 3"], ["x", "+ 2"], [["x²", "3x"], ["2x", "6"]], "x² + 3x + 2x + 6"),
+    tip: "A perfect square like (x − 3y)² is a square split into 4 boxes. The last box is the number squared, and the two middle boxes are equal.",
+    qs: [
+      { q: "x² + 6x + 9 = (x + ?)². What number goes in place of ?", ok: 3, h: "? × ? = 9, and the middle term is 2 × ?." },
+      { q: "x² − 10x + 25 = (x − ?)². What number goes in place of ?", ok: 5, h: "? × ? = 25." },
+      { q: "x² − 6xy + 9y² = (x − ?y)². What number goes in place of ?", ok: 3, h: "? × ? = 9." },
+      { q: "4x² + 12x + 9 = (2x + ?)². What number goes in place of ?", ok: 3, h: "The last box is ? × ? = 9." },
+      { q: "(x + 5)(x + 2) = x² + ?x + 10. What number goes in place of ?", ok: 7, h: "The two middle boxes are 5x and 2x." }
+    ] },
+  { id: "br11", icon: "🔎", title: "Look for a pattern (nearly equal numbers)", book: "Thinking skill: look for a pattern, simplify the problem",
+    sg: "Work out 7 × 13 using the numbers 3 below and 3 above 10.",
+    vis: L(["7 × 13 = 91", "10 × 10 = 100", "100 − 3 × 3 = 91", "So (10 − 3)(10 + 3) = 10² − 3²"], "Same distance below and above"),
+    sgWork: ["Try small numbers first and find the pattern."],
+    alg: ["Use a letter n for the middle number.", "(n − 3)(n + 3) = n² − 9", "Works for ANY n: 99 × 101 = 100² − 1 = 9999"],
+    tip: "Test small numbers, spot the pattern, then use a letter to make it work for any size of number.",
+    qs: [
+      { q: "49 × 51 = 50² − 1² = ?", ok: 2499, h: "50 × 50 = 2500, then take away 1." },
+      { q: "98 × 102 = 100² − 2² = ?", ok: 9996, h: "10 000 − 4." },
+      { q: "(n − 4)(n + 4) = n² − ?", ok: 16, h: "4 × 4." },
+      { q: "205 × 195 = 200² − 5² = ?", ok: 39975, h: "40 000 − 25." }
+    ] }
+];
+BRIDGES.forEach(b => b.qs.forEach((q, i) => { q.id = b.id + "-" + (i + 1); q.t = "num"; q.n = q.ok; }));
+function bridgeStore() { const p = ensurePractice(); if (!p.bridge) p.bridge = {}; return p.bridge; }
+function bridgeDoneCount() { const s = bridgeStore(); return BRIDGES.filter(b => s[b.id] && s[b.id].done).length; }
+
+let bridgeSess = null;
+function bridgeRoot() { return practiceRootEl(); }
+function renderBridgeList() {
+  bridgeSess = null;
+  const root = bridgeRoot(); root.innerHTML = "";
+  const s = bridgeStore();
+  const top = document.createElement("div"); top.className = "pq-card";
+  top.innerHTML = `<div class="pq-top"><button class="back-btn pq-back" id="br-back">← Practice Bay</button></div>
+    <div class="pq-big">🌉 Bridge Lab</div>
+    <p class="section-sub">Singapore way first, then the same picture with algebra. ${bridgeDoneCount()} of ${BRIDGES.length} bridges built.</p>`;
+  root.appendChild(top);
+  document.getElementById("br-back").onclick = renderPractice;
+  BRIDGES.forEach((b, i) => {
+    const r = s[b.id], btn = document.createElement("button");
+    btn.className = "bridge-tile" + (r && r.done ? " done" : "");
+    btn.innerHTML = `<span class="pt-ic">${b.icon}</span><span class="pt-tx"><b>Bridge ${i + 1}: ${b.title}</b><small>SG ${b.book}</small></span><span class="pt-ct">${r && r.done ? "✅" : "›"}</span>`;
+    btn.onclick = () => startBridge(b);
+    root.appendChild(btn);
+  });
+}
+function startBridge(b) { bridgeSess = { b, page: 0, qi: 0, right: 0, reviewed: 0 }; renderBridgePage(); }
+function renderBridgePage() {
+  const S = bridgeSess, b = S.b, root = bridgeRoot(); root.innerHTML = "";
+  const card = document.createElement("div"); card.className = "pq-card";
+  const n = b.qs.length, total = 2 + n;
+  const idx = BRIDGES.indexOf(b) + 1;
+  card.innerHTML = `<div class="pq-top"><button class="back-btn pq-back" id="br-back">← Bridge Lab</button><span class="pq-count">${Math.min(S.page + 1, total)} of ${total}</span></div>
+    <div class="pq-tags"><span class="pq-area">🌉 Bridge ${idx}</span><span class="pq-level">${escapeHtml(b.title)}</span></div>`;
+  root.appendChild(card);
+  document.getElementById("br-back").onclick = renderBridgeList;
+  const body = document.createElement("div"); card.appendChild(body);
+  const nextBtn = (label, fn) => { const x = document.createElement("button"); x.className = "stage-btn"; x.style.marginTop = "12px"; x.textContent = label; x.onclick = fn; body.appendChild(x); return x; };
+  if (S.page === 0) {
+    body.innerHTML = `<div class="bridge-flag sg">SG Singapore way</div><div class="pq-q">${escapeHtml(b.sg)}</div>`;
+    body.appendChild(renderHelpVis(b.vis, false));
+    body.insertAdjacentHTML("beforeend", `<div class="bridge-work">${b.sgWork.map(l => `<div>${hvTxt(l)}</div>`).join("")}</div>`);
+    nextBtn("Now the algebra way →", () => { S.page = 1; renderBridgePage(); });
+  } else if (S.page === 1) {
+    body.innerHTML = `<div class="bridge-flag cam">CAM Algebra way (same picture)</div>`;
+    body.appendChild(renderHelpVis(b.vis, true));
+    if (b.vis2) body.appendChild(renderHelpVis(b.vis2, true));
+    body.insertAdjacentHTML("beforeend", `<div class="bridge-work alg">${b.alg.map(l => `<div>${hvTxt(l)}</div>`).join("")}</div><div class="bridge-tip">🌉 ${hvTxt(b.tip)}</div>`);
+    nextBtn("Your turn →", () => { S.page = 2; S.qi = 0; renderBridgePage(); });
+  } else if (S.qi < n) {
+    askBridgeQ(body, b, b.qs[S.qi]);
+  } else {
+    const need = Math.ceil(n * 0.6), good = S.right >= need;
+    if (good) { const st = bridgeStore(); st[b.id] = { done: true, right: S.right, of: n }; saveStore(); }
+    body.innerHTML = `<div class="pq-big">${good ? "🌉 Bridge built!" : "🌱 Nearly there"}</div>
+      <div class="pq-q">${S.right} of ${n} on your own.${S.reviewed ? ` You looked at ${S.reviewed} answer${S.reviewed > 1 ? "s" : ""}. That is fine: they will come back later.` : ""}</div>
+      <p class="section-sub">${good ? "You can go across this bridge now." : "Read the algebra way again, then have another go. You will get there."}</p>`;
+    nextBtn(good ? "Back to the Bridge Lab" : "Try this bridge again", good ? renderBridgeList : () => startBridge(b));
+    if (!good) { const bk = document.createElement("button"); bk.className = "stage-btn stage-btn-secondary"; bk.style.cssText = "margin:12px 0 0 8px"; bk.textContent = "Bridge Lab"; bk.onclick = renderBridgeList; body.appendChild(bk); }
+  }
+}
+function askBridgeQ(body, b, q) {
+  const S = bridgeSess;
+  body.innerHTML = `<div class="bridge-flag cam">✏️ Your turn</div><div class="pq-q">${escapeHtml(q.q)}</div>`;
+  const row = document.createElement("div"); row.className = "pq-input-row";
+  row.innerHTML = `<input type="text" id="br-input" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="your answer"><button class="stage-btn" id="br-check">Check</button>`;
+  body.appendChild(row);
+  const fb = document.createElement("div"); fb.id = "br-fb"; body.appendChild(fb);
+  const inp = row.querySelector("#br-input"), chk = row.querySelector("#br-check");
+  let first = true, ladder = null;
+  const finish = (right, reviewed) => {
+    inp.disabled = true; chk.disabled = true; if (ladder) ladder.close(reviewed);
+    if (right) S.right++;
+    if (reviewed) S.reviewed++;
+    fb.innerHTML = `<div class="pq-fb ${right ? "good" : "bad"}"><b>${right ? "✅ Yes!" : "Here is how it works"}</b><span>Answer: ${pFmt(q.ok)}. ${escapeHtml(q.h)}</span></div>`;
+    const nx = document.createElement("button"); nx.className = "stage-btn"; nx.style.marginTop = "10px";
+    nx.textContent = S.qi + 1 >= b.qs.length ? "Finish →" : "Next →";
+    nx.onclick = () => { S.qi++; S.page++; renderBridgePage(); };
+    fb.appendChild(nx);
+  };
+  const go = () => {
+    if (!inp.value.trim()) return;
+    const ok = practiceIsRight(q, inp.value);
+    if (first) { pRecord(q, ok); first = false; }
+    if (ok) finish(true, false);
+    else fb.innerHTML = `<div class="pq-fb hint">Not quite. Try again, or tap <b>Stuck? Get help</b> below.</div>`;
+  };
+  chk.onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
+  ladder = helpLadder(body, {
+    answer: q.ok, hint: q.h, vis: q.v || b.vis, alg: true, bridge: "Bridge " + (BRIDGES.indexOf(b) + 1) + ": " + b.title,
+    isRight: t => practiceIsRight(q, t),
+    onSolved: () => { if (first) { pRecord(q, true); first = false; } finish(true, false); },
+    onReview: () => { if (first) { pRecord(q, false); first = false; } finish(false, true); }
+  });
 }
 
 /* ================================================================
