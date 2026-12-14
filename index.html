@@ -1215,6 +1215,17 @@ hr.divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 16
 .bridge-work.alg { background: var(--cam-tint); border-radius: 12px; padding: 8px 12px; }
 .bridge-tip { margin-top: 10px; background: var(--gold-tint); border-radius: 12px; padding: 10px 12px; font-size: 17px; }
 .help-open-job { margin-top: 10px; }
+
+.gh-garage-name { font: 800 22px 'Barlow Semi Condensed', system-ui, sans-serif; margin-bottom: 4px; }
+.name-btn { width: 100%; margin: 10px 0 4px; min-height: 52px; font: 700 18px 'Barlow Semi Condensed', system-ui, sans-serif; background: var(--gold-tint); color: #6B5314; border: 2px solid var(--gold); border-radius: 14px; cursor: pointer; }
+.name-editor { background: var(--paper-raised); border: 2px solid var(--line); border-radius: 14px; padding: 12px; margin: 10px 0; }
+.ne-title { font-weight: 800; font-size: 19px; margin-bottom: 6px; }
+.ne-label { display: block; font-weight: 700; margin: 10px 0 4px; }
+.ne-input { width: 100%; box-sizing: border-box; font: 600 20px inherit; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.ne-num { max-width: 120px; }
+.ne-colors { display: flex; gap: 10px; flex-wrap: wrap; }
+.ne-color { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #1c2236; font-weight: 800; font-size: 20px; cursor: pointer; }
+.ne-color.on { box-shadow: 0 0 0 4px var(--gold); }
 </style>
 </head>
 <body>
@@ -4189,6 +4200,60 @@ function busLook() {
   return { paint: get("paint") || ITEMS[0], roof: get("roof"), sticker: get("sticker"), hub: get("hub"), scene: get("scene"), pal: get("pal"),
            deco: ITEMS.filter(i => i.slot === "garage" && eq.garage[i.id] && itemOwned(i)).map(i => i.id) };
 }
+/* ---------- NAME MY GARAGE + BUS TAGS ---------- */
+const TAG_COLORS = [
+  { id: "night", bg: "#1c2236", fg: "#ffe38a", label: "Night" }, { id: "sun", bg: "#ffd23f", fg: "#1c2236", label: "Sun" },
+  { id: "sky", bg: "#2d6fa8", fg: "#ffffff", label: "Sky" }, { id: "leaf", bg: "#3e8e4f", fg: "#ffffff", label: "Leaf" },
+  { id: "berry", bg: "#c81e3a", fg: "#ffffff", label: "Berry" }, { id: "snow", bg: "#ffffff", fg: "#1c2236", label: "Snow" }
+];
+function cleanGarageName(s) { return String(s || "").replace(/[<>&"`]/g, "").replace(/\s+/g, " ").trim().slice(0, 14); }
+function cleanBusNumber(s) { return String(s || "").replace(/\D/g, "").slice(0, 3); }
+function tagColor() { return TAG_COLORS.find(c => c.id === store.tagColor) || TAG_COLORS[0]; }
+function neonName() { const n = cleanGarageName(store.garageName); return n ? escapeHtml(n.toUpperCase()) : "GARAGE"; }
+function neonLen() { const n = cleanGarageName(store.garageName); return n.length > 8 ? ' textLength="96" lengthAdjust="spacingAndGlyphs"' : ""; }
+function busTags(n) {
+  const name = cleanGarageName(store.garageName), num = cleanBusNumber(store.busNumber), c = tagColor();
+  let s = "";
+  // roof sign: his bus number (or the old "BUS 12" once the bus is nearly done)
+  if (num && n >= 14) s += `<rect x="130" y="48" width="84" height="16" rx="4" fill="${c.bg}" stroke="#1c2236" stroke-width="2"/><text x="172" y="61" font-size="13" font-weight="700" text-anchor="middle" fill="${c.fg}">BUS ${escapeHtml(num)}</text>`;
+  else if (n >= 64) s += '<rect x="130" y="48" width="84" height="16" rx="4" fill="#1c2236"/><text x="172" y="61" font-size="13" font-weight="700" text-anchor="middle" fill="#ffe38a">BUS 12</text>';
+  // name tag under the roof line
+  if (name) {
+    const w = Math.min(130, 18 + name.length * 7);
+    s += `<rect x="${Math.round(165 - w / 2)}" y="65" width="${w}" height="11" rx="5.5" fill="${c.bg}" stroke="#1c2236" stroke-width="1.5"/><text x="165" y="73.5" font-size="9" font-weight="700" text-anchor="middle" fill="${c.fg}">${escapeHtml(name)}</text>`;
+  }
+  // number badge on the side
+  if (num) s += `<circle cx="58" cy="119" r="12" fill="${c.bg}" stroke="#1c2236" stroke-width="2"/><text x="58" y="${num.length > 2 ? 123 : 125}" font-size="${num.length > 2 ? 10 : 15}" font-weight="800" text-anchor="middle" fill="${c.fg}">${escapeHtml(num)}</text>`;
+  return s;
+}
+function renderNameEditor(host, onChange) {
+  const keep = { g: store.garageName, b: store.busNumber, c: store.tagColor };
+  const box = document.createElement("div");
+  box.className = "name-editor";
+  box.innerHTML = `<div class="ne-title">✏️ Name my garage and bus</div>
+    <label class="ne-label" for="ne-name">Garage name</label>
+    <input id="ne-name" class="ne-input" type="text" maxlength="14" autocomplete="off" autocorrect="off" placeholder="e.g. Tom's Garage">
+    <label class="ne-label" for="ne-num">Bus number (1 to 3 digits)</label>
+    <input id="ne-num" class="ne-input ne-num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="7">
+    <div class="ne-label">Tag colour</div><div class="ne-colors"></div>
+    <div class="btn-row"><button class="stage-btn" id="ne-save">Save</button><button class="stage-btn stage-btn-secondary" id="ne-cancel">Cancel</button></div>`;
+  host.appendChild(box);
+  const nm = box.querySelector("#ne-name"), nu = box.querySelector("#ne-num"), cols = box.querySelector(".ne-colors");
+  nm.value = store.garageName || ""; nu.value = store.busNumber || "";
+  const draw = () => { store.garageName = cleanGarageName(nm.value); store.busNumber = cleanBusNumber(nu.value); onChange(); };
+  nm.oninput = draw; nu.oninput = () => { nu.value = cleanBusNumber(nu.value); draw(); };
+  TAG_COLORS.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ne-color" + (store.tagColor === c.id ? " on" : ""); b.title = c.label; b.setAttribute("aria-label", c.label);
+    b.style.background = c.bg; b.style.color = c.fg; b.textContent = "7";
+    b.onclick = () => { store.tagColor = c.id; cols.querySelectorAll(".ne-color").forEach(x => x.classList.remove("on")); b.classList.add("on"); onChange(); };
+    cols.appendChild(b);
+  });
+  box.querySelector("#ne-save").onclick = () => { draw(); saveStore(); box.remove(); try { showToast(store.garageName ? "🏠 " + store.garageName + " is open!" : "✅ Saved"); } catch (e) {} renderMap(); };
+  box.querySelector("#ne-cancel").onclick = () => { store.garageName = keep.g; store.busNumber = keep.b; store.tagColor = keep.c; box.remove(); onChange(); };
+  nm.focus();
+}
+
 function busSvg(n, total) {
   const look = busLook();
   const paint = n >= 54, lit = n >= 34, body = look.paint.color, stripe = look.paint.stripe || "#e8702a";
@@ -4202,7 +4267,7 @@ function busSvg(n, total) {
   s += `<circle cx="60" cy="14" r="${lit ? 9 : 5}" fill="${lit ? "#ffe38a" : "#4a4f60"}"/><circle cx="300" cy="14" r="${lit ? 9 : 5}" fill="${lit ? "#ffe38a" : "#4a4f60"}"/>`;
   if (lit) s += '<path d="M50 20 L40 150 L80 150 L70 20Z M290 20 L280 150 L320 150 L310 20Z" fill="#ffe38a" opacity=".18"/>';
   }
-  if (look.deco.includes("gar-neon")) s += '<rect x="125" y="6" width="110" height="26" rx="7" fill="#14182a" stroke="#ff4fd8" stroke-width="3"/><text x="180" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#ff7ae6">GARAGE</text>';
+  if (look.deco.includes("gar-neon")) s += '<rect x="125" y="6" width="110" height="26" rx="7" fill="#14182a" stroke="#ff4fd8" stroke-width="3"/><text x="180" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#ff7ae6"' + neonLen() + '>' + neonName() + '</text>';
   if (look.deco.includes("gar-plant")) s += '<text x="8" y="182" font-size="30">🌿</text>';
   if (look.deco.includes("gar-cabinet")) s += '<text x="322" y="182" font-size="30">🧰</text>';
   look.deco.forEach(id => { const it = ITEMS.find(o => o.id === id); if (DECOR_ART[id]) s += `<g transform="translate(${it.pos === "R" ? 310 : 2},186)">${DECOR_ART[id]()}</g>`; });
@@ -4220,7 +4285,7 @@ function busSvg(n, total) {
   if (n < 14) s += '<path d="M80 78 l8 10 l-6 8 l10 5" stroke="#9aa4c4" stroke-width="2" fill="none"/>';
   s += n >= 24 ? '<rect x="238" y="76" width="26" height="62" rx="4" fill="#2d6fa8" stroke="#1c2236" stroke-width="2"/><line x1="251" y1="76" x2="251" y2="138" stroke="#1c2236" stroke-width="2"/>'
                : '<rect x="238" y="76" width="26" height="62" rx="4" fill="none" stroke="#1c2236" stroke-width="2" stroke-dasharray="5 4"/>';
-  if (n >= 64) s += '<rect x="130" y="48" width="84" height="16" rx="4" fill="#1c2236"/><text x="172" y="61" font-size="13" font-weight="700" text-anchor="middle" fill="#ffe38a">BUS 12</text>';
+  s += busTags(n);
   if (look.roof && look.roof.id === "roof-flag") s += '<line x1="60" y1="64" x2="60" y2="36" stroke="#1c2236" stroke-width="3"/><path d="M60 36 L88 45 L60 54Z" fill="#e8702a" stroke="#1c2236" stroke-width="2"/>';
   if (look.roof && look.roof.id === "roof-beacon") s += '<circle cx="258" cy="56" r="16" fill="#ff3b3b" opacity=".25"/><rect x="246" y="58" width="24" height="7" fill="#1c2236"/><path d="M250 58 a8 8 0 0 1 16 0z" fill="#ff3b3b" stroke="#1c2236" stroke-width="2"/>';
   if (look.roof && ROOF_ART[look.roof.id]) s += `<g transform="translate(78,64)">${ROOF_ART[look.roof.id]()}</g>`;
@@ -4447,6 +4512,9 @@ function loadStore() {
     s.dailySpecials = s.dailySpecials || null;
     s.practice = s.practice || { stats: {}, drill: null };
     s.reviewedJobs = s.reviewedJobs || {};
+    s.garageName = typeof s.garageName === "string" ? s.garageName : "";
+    s.busNumber = typeof s.busNumber === "string" ? s.busNumber : "";
+    s.tagColor = s.tagColor || "night";
     return s;
   } catch (e) {
     return { xp: 0, completedMissions: [], worldStars: {}, badges: [], notebook: [], strategyRaceDone: [], toolUsage: {}, patternProgress: {}, attemptLog: [], lastJob: null, bonusWrenches: 0, dailySpecials: null, practice: { stats: {}, drill: null } };
@@ -6392,12 +6460,22 @@ function renderAtlas(container) {
   const hero = document.createElement("div");
   hero.className = "garage-hero";
   hero.innerHTML = busSvg(n, total) + `<div class="garage-hero-foot">
+    ${cleanGarageName(store.garageName) ? `<div class="gh-garage-name">🏠 ${escapeHtml(cleanGarageName(store.garageName))}</div>` : ""}
     <div class="gh-row"><b>${ri.name}</b><span class="gh-chips"><span class="gh-wr gh-co">🪙 ${store.coins}</span><span class="gh-wr">🔧 ${wrenches}</span></span></div>
     <div class="gh-sub">${n} of ${total} jobs fixed</div>
     <div class="gh-bar"><i style="width:${ri.pct}%"></i></div>
     <div class="gh-sub" style="margin-top:8px">${n >= total ? "The bus is on the road! 🎉" : "Next part to fix: " + nextBusPart(n)}</div></div>`;
   hero.onclick = () => showToast(n >= total ? "🚌 The bus is on the road!" : "🔧 Next part to fix: " + nextBusPart(n));
   wrap.appendChild(hero);
+  const nameBtn = document.createElement("button");
+  nameBtn.className = "name-btn"; nameBtn.textContent = cleanGarageName(store.garageName) || store.busNumber ? "✏️ Change my garage name and bus number" : "✏️ Name my garage and bus";
+  nameBtn.onclick = () => {
+    if (wrap.querySelector(".name-editor")) return;
+    nameBtn.style.display = "none";
+    const holder = document.createElement("div"); nameBtn.after(holder);
+    renderNameEditor(holder, () => { const sv = hero.querySelector("svg"); if (sv) sv.outerHTML = busSvg(n, total); nameBtn.style.display = ""; if (!holder.querySelector(".name-editor")) holder.remove(); else nameBtn.style.display = "none"; });
+  };
+  wrap.appendChild(nameBtn);
   if (n >= total) setTimeout(() => { const g = document.getElementById("hero-bus-g"); if (g) g.classList.add("go"); }, 500);
 
   // 2. today's specials, then the big Continue button
